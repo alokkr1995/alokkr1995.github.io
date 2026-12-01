@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vantage data builder.
+"""Viralens data builder.
 
 python3 build_data.py RAW_DIR SITE_APP_DIR
   env VANTAGE_KEY = passphrase used to encrypt the app data (required)
@@ -437,7 +437,7 @@ f_ig0, f_yt0 = foll_at("instagram", midnight.isoformat()), foll_at("youtube", mi
 prev = [s for s in hist["snapshots"] if s["t"] < midnight.isoformat()]
 
 data = {
-    "app": "Vantage", "updated": NOW.isoformat(), "user": "Alok",
+    "app": "Viralens", "updated": NOW.isoformat(), "user": "Alok",
     "channels": [
         {"id": "kathalok", "name": "The Katha Lok", "native": "कथालोक", "status": "live", "tagline": "Indian mythology · Reels & Shorts",
          "accounts": [

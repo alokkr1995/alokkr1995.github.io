@@ -1,10 +1,10 @@
 {
-  "id": "/vantage/",
-  "name": "Vantage — Every channel. One view.",
-  "short_name": "Vantage",
+  "id": "/viralens/",
+  "name": "Viralens",
+  "short_name": "Viralens",
   "description": "Track every channel you run — views, audience, earnings and what's working — in one place.",
-  "start_url": "/vantage/?source=app",
-  "scope": "/vantage/",
+  "start_url": "/viralens/?source=app",
+  "scope": "/viralens/",
   "display": "standalone",
   "display_override": ["standalone"],
   "orientation": "any",
@@ -17,8 +17,8 @@
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Today", "url": "/vantage/#today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Content", "url": "/vantage/#content", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Compare", "url": "/vantage/#compare", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Today", "url": "/viralens/#today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Content", "url": "/viralens/#content", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Compare", "url": "/viralens/#compare", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
