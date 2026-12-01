@@ -17,22 +17,22 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050505;--bg2:#08080A;--s1:#0D0D0E;--s2:#121214;--s3:#19191C;
   --line:rgba(255,255,255,.065);--line2:rgba(255,255,255,.11);
-  --tx:#F3EFE7;--tx2:#A9A49A;--tx3:#6F6B64;
+  --tx:#F5F1E8;--tx2:#BDB7AC;--tx3:#8A857C;
   --gold:#D3B37A;--gold2:#EEDDB6;--gold3:#9A773F;--goldA:rgba(211,179,122,.11);
   --up:#A3CBA8;--down:#D99C8F;--mid:#C9C2B2;
   --c1:#D3B37A;--c2:#EDE6D6;--c3:#C98E7A;--c4:#8FB3A0;--c5:#8FA3C0;
-  --serif:'Cormorant Garamond','Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --hi:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;
+  --serif:'Manrope','Noto Sans Devanagari',system-ui,sans-serif;
+  --sans:'Manrope','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hi:'Noto Sans Devanagari','Manrope',sans-serif;
   --r:18px;--nav:64px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html,body{background:var(--bg);color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-size:14px}
 body{min-height:100dvh;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(1100px 560px at 88% -12%,rgba(211,179,122,.075),transparent 60%),radial-gradient(800px 480px at -10% 112%,rgba(211,179,122,.04),transparent 60%)}
@@ -57,7 +57,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stro
 }
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px var(--line2)}
-.brand b{font-family:var(--serif);font-weight:500;font-size:21px;letter-spacing:.3em}
+.brand b{font-weight:800;font-size:17px;letter-spacing:.22em}
 .brand small{display:block;white-space:nowrap;font-size:9px;letter-spacing:.22em;color:var(--tx3);text-transform:uppercase;margin-top:2px}
 .beta{font-size:9px;letter-spacing:.18em;color:var(--gold);border:1px solid rgba(211,179,122,.35);border-radius:99px;padding:2px 7px;margin-left:2px;vertical-align:middle}
 
@@ -74,12 +74,14 @@ main{flex:1;min-width:0;padding:calc(var(--st) + 6px) 16px calc(var(--nav) + var
 .chsel span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .eyebrow{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--tx3)}
-.h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.06;margin-top:8px}
-.h1 em{font-style:italic;color:var(--gold)}
+.h1{font-weight:700;font-size:clamp(24px,4vw,32px);line-height:1.15;letter-spacing:-.01em}
+.h1 em{font-style:normal;color:var(--gold)}
 .sub{color:var(--tx2);font-size:13px;margin-top:8px;line-height:1.55}
 .sec{margin-top:30px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
-.sec-h h2{font-family:var(--serif);font-weight:500;font-size:22px}
+.sec-h h2{font-weight:700;font-size:17px}
+.sec-h .link,button.link{font-size:12.5px;color:var(--gold);font-weight:600}
+.s{font-size:12px}
 .sec-h .link{font-size:12px;color:var(--gold)}
 .muted{color:var(--tx3)}
 .card{background:linear-gradient(180deg,var(--s1),var(--bg2));border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
@@ -87,10 +89,10 @@ main{flex:1;min-width:0;padding:calc(var(--st) + 6px) 16px calc(var(--nav) + var
 .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:18px 0}
 .hero{padding:24px 22px 22px;margin-top:20px}
 .hero::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(211,179,122,.13),transparent 65%);pointer-events:none}
-.big{font-family:var(--serif);font-weight:400;font-size:clamp(52px,10vw,86px);line-height:1;letter-spacing:-.02em;margin-top:10px;background:linear-gradient(180deg,#FFF7E6,#D7C196);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-weight:700;font-size:clamp(52px,10vw,86px);line-height:1;letter-spacing:-.02em;margin-top:10px;background:linear-gradient(180deg,#FFF7E6,#D7C196);-webkit-background-clip:text;background-clip:text;color:transparent}
 .row{display:flex;flex-wrap:wrap;gap:22px}
 .row>div{font-size:12px;color:var(--tx2)}
-.row b{display:block;font-family:var(--serif);font-size:25px;font-weight:500;color:var(--tx);margin-bottom:2px}
+.row b{display:block;font-size:22px;font-weight:700;color:var(--tx);margin-bottom:2px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap}
 .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -107,8 +109,8 @@ main{flex:1;min-width:0;padding:calc(var(--st) + 6px) 16px calc(var(--nav) + var
 @media(min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1100px){.kpis{grid-template-columns:repeat(6,1fr)}}
 .kpi{padding:16px}
-.kpi .l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3)}
-.kpi .n{font-family:var(--serif);font-size:30px;font-weight:500;margin-top:8px;line-height:1}
+.kpi .l{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.kpi .n{font-size:24px;font-weight:700;margin-top:8px;line-height:1}
 .kpi .d{font-size:11.5px;color:var(--tx2);margin-top:6px}
 
 .g2{display:grid;gap:12px}@media(min-width:980px){.g2{grid-template-columns:1.5fr 1fr}}
@@ -137,9 +139,9 @@ select.sel{appearance:none;-webkit-appearance:none;font-size:12px;color:var(--tx
 .item:last-child{border-bottom:0}
 .item:hover{background:rgba(255,255,255,.012)}
 .item .th{width:50px;height:68px;border-radius:9px;background:var(--s3) center/cover;box-shadow:0 0 0 1px var(--line)}
-.item .t{font-size:13.5px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .t{font-size:14px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .item .m{font-size:11.5px;color:var(--tx3);margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.item .vw{text-align:right;font-family:var(--serif);font-size:23px;line-height:1}
+.item .vw{text-align:right;font-size:19px;font-weight:700;line-height:1}
 .item .vw small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:var(--tx3);text-transform:uppercase;margin-top:5px}
 .item .vw .tg{font-family:var(--sans);font-size:11px;color:var(--up);margin-top:5px;letter-spacing:0;text-transform:none}
 .pfs{display:inline-flex;gap:4px;color:var(--tx3)}.pfs svg{width:12px;height:12px}
@@ -158,12 +160,12 @@ select.sel{appearance:none;-webkit-appearance:none;font-size:12px;color:var(--tx
 .acc:last-child{border-bottom:0}
 .acc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--gold)}
 .acc .nm{font-size:14px}.acc .hd{font-size:11.5px;color:var(--tx3);margin-top:3px}
-.acc .num{text-align:right;font-family:var(--serif);font-size:24px;line-height:1}
+.acc .num{text-align:right;font-size:21px;font-weight:700;line-height:1}
 .acc .num small{display:block;font-family:var(--sans);font-size:10px;color:var(--tx3);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
 .mini div{background:var(--s1);padding:12px}
 .mini span{font-size:10px;letter-spacing:.13em;color:var(--tx3);text-transform:uppercase}
-.mini b{display:block;font-family:var(--serif);font-size:21px;font-weight:500;margin-top:4px}
+.mini b{display:block;font-size:18px;font-weight:700;margin-top:4px}
 .hrs{display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:12px}
 .hrs .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .hrs .b i{width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--gold2),var(--gold3));opacity:.32;min-height:3px}
@@ -185,7 +187,7 @@ select.sel{appearance:none;-webkit-appearance:none;font-size:12px;color:var(--tx
 /* nav */
 .bottom{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--sb));z-index:20;height:var(--nav);display:flex;justify-content:space-around;align-items:center;border-radius:22px;
   background:rgba(12,12,13,.8);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.bottom button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--tx3);padding:8px 6px;min-width:56px}
+.bottom button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--tx3);padding:8px 6px;min-width:56px}
 .bottom button.on{color:var(--gold)}
 .bottom svg.i{width:20px;height:20px}
 
@@ -205,7 +207,7 @@ select.sel{appearance:none;-webkit-appearance:none;font-size:12px;color:var(--tx
   .sheet.show{transform:translate(-50%,-50%);opacity:1}}
 .sheet .grab{width:38px;height:4px;border-radius:4px;background:var(--line2);margin:-6px auto 16px}
 @media(min-width:980px){.sheet .grab{display:none}}
-.sheet h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15}
+.sheet h3{font-weight:700;font-size:22px;line-height:1.15}
 .sheet p,.sheet li{font-size:13.5px;color:var(--tx2);line-height:1.65}
 .sheet ol{padding-left:18px;margin-top:8px}
 .x{position:absolute;right:14px;top:14px}
@@ -216,7 +218,7 @@ select.sel{appearance:none;-webkit-appearance:none;font-size:12px;color:var(--tx
 .why div{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:13px;line-height:1.55;color:var(--tx2)}
 .why i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:1px}
 .why .p i{background:rgba(163,203,168,.14);color:var(--up)}.why .n i{background:rgba(217,156,143,.14);color:var(--down)}.why .z i{background:var(--s3);color:var(--tx3)}
-.script{font-family:var(--hi);font-size:15px;line-height:1.95;color:#E6DFD0;white-space:pre-wrap;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px;max-height:420px;overflow:auto}
+.script{font-family:var(--hi);font-size:15px;line-height:1.9;color:#E6DFD0;white-space:pre-wrap;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px;max-height:420px;overflow:auto}
 details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gold);padding:12px 0}
 details summary::-webkit-details-marker{display:none}
 .plinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -228,7 +230,7 @@ details summary::-webkit-details-marker{display:none}
 .lock::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 50% 20%,rgba(211,179,122,.09),transparent 70%)}
 .lockc{position:relative;width:100%;max-width:360px;text-align:center}
 .lockc img{width:84px;height:84px;border-radius:22px;box-shadow:0 0 0 1px var(--line2),0 30px 80px rgba(211,179,122,.12)}
-.lockc h1{font-family:var(--serif);font-weight:400;font-size:40px;letter-spacing:.24em;margin-top:22px;padding-left:.24em}
+.lockc h1{font-weight:800;font-size:30px;letter-spacing:.22em;margin-top:22px;padding-left:.24em}
 .lockc p{color:var(--tx2);font-size:13px;margin-top:6px}
 .lockc input{width:100%;margin-top:28px;text-align:center;font-size:16px;letter-spacing:.08em;background:var(--s1);border:1px solid var(--line2);border-radius:14px;padding:15px;outline:none}
 .lockc input:focus{border-color:var(--gold)}
@@ -241,6 +243,31 @@ details summary::-webkit-details-marker{display:none}
 .fade{animation:fade .45s cubic-bezier(.2,.8,.2,1) both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .note{font-size:11.5px;color:var(--tx3);margin-top:10px;line-height:1.55}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* v3 dashboard */
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ph .pill svg{width:13px;height:13px}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 18px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--tx2);white-space:nowrap;transition:.2s}
+.seg button svg{width:16px;height:16px}
+.seg button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#120E07}
+.seg button.off:not(.on){opacity:.45}
+@media(max-width:520px){.seg button svg{display:none}.seg button{padding:9px 4px;font-size:12.5px}.seg{gap:2px}}
+.kgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:900px){.kgrid{grid-template-columns:repeat(4,1fr)}}
+.kc{padding:16px 16px 15px}
+.kc .l{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.kc .n{font-size:clamp(26px,5.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:10px;color:var(--tx)}
+.kc .d{font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.45}
+.kc.gold{border-color:rgba(211,179,122,.35);background:linear-gradient(160deg,rgba(211,179,122,.14),var(--bg2) 70%)}
+.kc.gold .n{color:var(--gold2)}
+.tw{overflow-x:auto}
+.tbl .pn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.tbl .pn svg{width:15px;height:15px;color:var(--gold)}
+.tbl tr.clk{cursor:pointer}.tbl tr.clk:hover td{background:rgba(255,255,255,.02)}
+.nc{text-align:center;padding:34px 22px}.nc .ic{width:52px;height:52px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line2);color:var(--gold)}
+.nc h2{font-size:18px;font-weight:700}.nc p{color:var(--tx2);font-size:13.5px;margin:8px auto 18px;max-width:420px;line-height:1.6}
+.acc.pick{width:100%;cursor:pointer}.acc.pick.cur{background:var(--goldA);border-radius:12px;padding-left:10px;padding-right:10px}
 </style>
 </head>
 <body>
@@ -266,12 +293,13 @@ details summary::-webkit-details-marker{display:none}
   <main><div class="wrap">
     <header class="top">
       <div class="brand"><img src="icons/icon-192.png" alt=""></div>
-      <button class="chsel" id="chBtn"><span class="av">क</span><span>The Katha Lok</span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="chsel" id="chBtn"><span class="av" id="chAv">क</span><span id="chName">The Katha Lok</span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="sp"></div>
       <button class="ibtn" id="installBtn" title="Install" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></button>
       <button class="ibtn" id="refreshBtn" title="Refresh"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
       <button class="ibtn" id="infoBtn" title="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></button>
     </header>
+    <div class="seg" id="platBar"></div>
     <div id="view"></div>
   </div></main>
 </div>
@@ -281,44 +309,49 @@ details summary::-webkit-details-marker{display:none}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='2.1.1';
+const APP_VERSION='3.0.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
+ dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
  today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
- overview:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
  content:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M10 9.5l4 2.5-4 2.5z"/>',
  compare:'<path d="M6 20V10M12 20V4M18 20v-7"/>',
  earnings:'<path d="M7 5h10M7 9h10M7 5c5 0 5 8 0 8l7 7"/>',
 };
 const PF={
+ all:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>',
  instagram:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
  youtube:'<svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="currentColor"/></svg>',
  facebook:'<svg class="i" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>',
- threads:'<svg class="i" viewBox="0 0 24 24"><path d="M16.5 11.5c-.5-3-2.4-4.5-5-4.5-3 0-5 2.3-5 5.5S8.5 18 12 18c2.8 0 4.8-1.5 4.8-3.7 0-2-1.7-3.2-4.3-3.2-2 0-3.2.9-3.2 2.2"/></svg>',
- x:'<svg class="i" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>',
- tiktok:'<svg class="i" viewBox="0 0 24 24"><path d="M14 3v11a3.5 3.5 0 11-3.5-3.5M14 3c.5 2.5 2.5 4 5 4"/></svg>',
 };
-const PNAME={instagram:'Instagram',youtube:'YouTube',facebook:'Facebook'};
-const TABS=[['today','Today'],['overview','Overview'],['content','Content'],['compare','Compare'],['earnings','Earnings']];
+const PNAME={all:'All platforms',instagram:'Instagram',youtube:'YouTube',facebook:'Facebook'};
+const PCOL={instagram:'#D3B37A',youtube:'#8FA3C0',facebook:'#8FB3A0'};
+const TABS=[['dash','Dashboard'],['today','Today'],['content','Posts'],['compare','Compare'],['earnings','Earnings']];
 const VLABEL={viral:'Viral',strong:'Strong',average:'Average',weak:'Weak',early:'Too early'};
-const st={data:null,tab:(location.hash.slice(1)||'today'),plat:'all',series:'all',verdict:'all',sort:'newest',q:'',
-  chart:'views',metric:'avg',group:'series',race:null,h2h:[null,null],trendKey:'reach'};
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const startTab=(()=>{const h=location.hash.slice(1);return h==='overview'?'dash':TABS.some(t=>t[0]===h)?h:'dash'})();
+const st={data:null,tab:startTab,plat:store.get('vl.plat')||'all',channel:store.get('vl.ch')||'kathalok',series:'all',verdict:'all',sort:'newest',q:'',
+  metric:'avg',group:'series',race:null,h2h:[null,null],trendKey:'reach'};
 
 /* ---------- format ---------- */
 const nf=new Intl.NumberFormat('en-IN');
 function k(n){if(n==null||isNaN(n))return '—';n=+n;const a=Math.abs(n);
- if(a>=1e7)return(n/1e7).toFixed(a>=1e8?0:1).replace(/\.0$/,'')+'Cr';
- if(a>=1e5)return(n/1e5).toFixed(a>=1e6?0:1).replace(/\.0$/,'')+'L';
+ if(a>=1e7)return(n/1e7).toFixed(a>=1e8?0:1).replace(/\.0$/,'')+' Cr';
+ if(a>=1e5)return(n/1e5).toFixed(a>=1e6?1:2).replace(/\.?0+$/,'')+' L';
  if(a>=1e3)return(n/1e3).toFixed(a>=1e4?0:1).replace(/\.0$/,'')+'K';
  return nf.format(Math.round(n));}
+const full=n=>n==null||isNaN(n)?'—':nf.format(Math.round(n));
 const inr=n=>'₹'+nf.format(Math.round(n||0));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function ago(iso){const d=(Date.now()-new Date(iso))/1e3;if(d<60)return'just now';if(d<3600)return Math.floor(d/60)+'m ago';if(d<86400)return Math.floor(d/3600)+'h ago';return Math.floor(d/86400)+'d ago';}
+function ago(iso){const d=(Date.now()-new Date(iso))/1e3;if(d<60)return'just now';if(d<3600)return Math.floor(d/60)+' min ago';if(d<86400)return Math.floor(d/3600)+' h ago';return Math.floor(d/86400)+' days ago';}
 const dshort=iso=>new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const tshort=iso=>new Date(iso).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
 const icon=n=>`<svg class="i" viewBox="0 0 24 24">${I[n]}</svg>`;
 const greet=()=>{const h=new Date().getHours();return h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
-const pct=x=>x==null?'—':(+x).toFixed(1)+'%';
+const pct=x=>x==null||isNaN(x)?'—':(+x).toFixed(1)+'%';
+const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);const m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
 
 /* ---------- crypto ---------- */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -332,22 +365,16 @@ async function decryptBlob(key,blob){
   const ds=new Blob([pt]).stream().pipeThrough(new DecompressionStream('deflate'));
   return JSON.parse(await new Response(ds).text());
 }
-const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 async function savedKey(salt){const raw=store.get('vtg.key'),s=store.get('vtg.salt');if(!raw||s!==salt)return null;
   return crypto.subtle.importKey('raw',b64(raw),{name:'AES-GCM'},true,['decrypt']);}
 
 /* ---------- load ---------- */
 let blobCache=null;
-async function fetchBlob(){
-  const r=await fetch('data.enc.json?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error('http');return r.json();
-}
+async function fetchBlob(){const r=await fetch('data.enc.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('http');return r.json();}
 async function load(manual){
   const rb=$('#refreshBtn');rb.classList.add('spin');
-  try{
-    blobCache=await fetchBlob();
-    store.set('vtg.blob',JSON.stringify(blobCache));
-  }catch(e){ if(!blobCache){try{blobCache=JSON.parse(store.get('vtg.blob'))}catch(_){}} if(manual)toast('Offline — showing your last saved data',null); }
+  try{blobCache=await fetchBlob();store.set('vtg.blob',JSON.stringify(blobCache));}
+  catch(e){ if(!blobCache){try{blobCache=JSON.parse(store.get('vtg.blob'))}catch(_){}} if(manual)toast('Offline — showing your last saved data',null); }
   if(blobCache){
     const key=await savedKey(blobCache.salt);
     if(!key){showLock();rb.classList.remove('spin');$('#splash').classList.add('hide');return;}
@@ -356,7 +383,7 @@ async function load(manual){
   }
   rb.classList.remove('spin');
   render();
-  if(manual&&st.data)toast('Up to date · refreshed '+ago(st.data.updated),null);
+  if(manual&&st.data)toast('Up to date · data from '+ago(st.data.updated),null);
   $('#splash').classList.add('hide');
 }
 function showLock(msg){$('#lock').style.display='flex';$('#lockErr').textContent=msg||'';setTimeout(()=>$('#lockIn').focus(),200);}
@@ -375,16 +402,64 @@ $('#lockForm').onsubmit=async e=>{
 
 /* ---------- nav ---------- */
 function nav(){
-  const h=TABS.map(([id,l])=>`<button data-t="${id}" class="${st.tab===id?'on':''}">${icon(id)}${l}</button>`).join('');
+  const h=TABS.map(([id,l])=>`<button data-t="${id}" class="${st.tab===id?'on':''}">${icon(id)}<span>${l}</span></button>`).join('');
   $('#sideNav').innerHTML=h;$('#bottomNav').innerHTML=h;
   $$('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 }
 function go(t){st.tab=t;history.replaceState(null,'','#'+t);nav();render();window.scrollTo({top:0,behavior:'smooth'});}
-window.addEventListener('hashchange',()=>{const t=location.hash.slice(1)||'today';if(t!==st.tab&&TABS.some(x=>x[0]===t)){st.tab=t;nav();render();}});
+window.addEventListener('hashchange',()=>{let t=location.hash.slice(1)||'dash';if(t==='overview')t='dash';if(t!==st.tab&&TABS.some(x=>x[0]===t)){st.tab=t;nav();render();}});
+function setPlat(p){st.plat=p;store.set('vl.plat',p);st.series='all';st.race=null;st.h2h=[null,null];render();}
 
-/* ---------- helpers ---------- */
+/* ---------- data layer: everything below is computed for the chosen platform ---------- */
 const D=()=>st.data;
-const pieceById=id=>D().pieces.find(p=>p.id===id);
+const CH=()=>D().channels.find(c=>c.id===st.channel)||D().channels[0];
+const acct=pl=>(CH().accounts||[]).find(a=>a.platform===pl);
+const connected=pl=>pl==='all'?(CH().accounts||[]).some(a=>a.connected):!!(acct(pl)&&acct(pl).connected);
+let _pc={k:null,v:null};
+function PS(){
+  const d=D(),pl=st.plat,key=d.updated+'|'+pl;
+  if(_pc.k===key)return _pc.v;
+  let arr;
+  if(pl==='all')arr=d.pieces.map(p=>({...p}));
+  else{
+    arr=d.pieces.filter(p=>p.platforms[pl]&&p.platforms[pl].views!=null).map(p=>{const m=p.platforms[pl];const solo=Object.keys(p.platforms).filter(x=>x!=='facebook').length===1;
+      return {...p,views:m.views||0,likes:m.likes||0,comments:m.comments||0,shares:m.shares||0,saves:m.saves||0,
+        watchedPct:m.watchedPct??null,skipRate:m.skipRate??null,duration:m.duration??p.duration,
+        today:m.today!==undefined?m.today:(solo?p.today:null)};});
+    const mature=arr.filter(p=>p.ageH>=24).map(p=>p.views);const m0=Math.max(med(mature)||1,1);
+    arr.forEach(p=>{p.vsMedian=+(p.views/m0).toFixed(2);p.verdict=p.ageH<24?'early':p.vsMedian>=3?'viral':p.vsMedian>=1.4?'strong':p.vsMedian>=0.7?'average':'weak';});
+  }
+  _pc={k:key,v:arr};return arr;
+}
+const pieceById=id=>PS().find(p=>p.id===id)||D().pieces.find(p=>p.id===id);
+// headline numbers for one platform or all
+function headline(pl){
+  const d=D(),t=d.today,ig=acct('instagram'),yt=acct('youtube');
+  const one=p=>{const a=acct(p);if(!a||!a.connected)return null;
+    const pieces=d.pieces.filter(x=>x.platforms[p]&&x.platforms[p].views!=null);
+    const tracked=sum(pieces,x=>x.platforms[p].views);
+    const total=p==='instagram'?Math.max(a.views30||0,a.trackedViews||0,tracked):Math.max(a.views||0,a.trackedViews||0,tracked);
+    const days=d.daily.filter(x=>x[p]!=null);const last7=days.slice(-7);
+    return {followers:a.followers||0,total,today:t.byPlatform[p]||0,yesterday:(d.daily[d.daily.length-2]||{})[p],
+      week:last7.length?sum(last7,x=>x[p]):null,weekDays:last7.length,posts:a.posts||pieces.length,
+      likes:sum(pieces,x=>x.platforms[p].likes),comments:sum(pieces,x=>x.platforms[p].comments),
+      shares:sum(pieces,x=>x.platforms[p].shares),saves:sum(pieces,x=>x.platforms[p].saves),tracked,
+      fToday:t.followers[p],gained30:p==='instagram'?a.gained30:null,earn:(d.earnings.byPlatform||{})[p]||0};};
+  if(pl!=='all')return one(pl);
+  const parts=['instagram','youtube'].map(one).filter(Boolean);
+  const add=f=>parts.reduce((s,x)=>s+(x[f]||0),0);
+  const fT=parts.some(x=>x.fToday!=null)?add('fToday'):null;
+  return {followers:add('followers'),total:add('total'),today:add('today'),yesterday:t.yesterday,week:add('week'),weekDays:Math.max(...parts.map(x=>x.weekDays)),
+    posts:PS().length,likes:add('likes'),comments:add('comments'),shares:add('shares'),saves:add('saves'),tracked:add('tracked'),fToday:fT,gained30:ig&&ig.gained30,earn:d.earnings.total||0};
+}
+function seriesOf(){const g={};
+  PS().slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{const s=g[p.series]=g[p.series]||{name:p.series,pieces:0,views:0,shares:0,w:[],items:[]};
+    s.pieces++;s.views+=p.views;s.shares+=p.shares;if(p.watchedPct!=null)s.w.push(p.watchedPct);s.items.push({v:p.views,id:p.id});});
+  return Object.values(g).map(s=>({...s,median:med(s.items.map(i=>i.v)),watched:mean(s.w)})).sort((a,b)=>b.views-a.views);}
+function hoursOf(){const g={};PS().filter(p=>p.verdict!=='early').forEach(p=>{const h=new Date(p.date).getHours();(g[h]=g[h]||[]).push(p.views);});
+  return Object.entries(g).map(([h,v])=>({hour:+h,n:v.length,median:med(v)})).sort((a,b)=>a.hour-b.hour);}
+
+/* ---------- small UI helpers ---------- */
 const pfIcons=p=>`<span class="pfs">${Object.keys(p.platforms).map(x=>PF[x]||'').join('')}</span>`;
 const vpill=v=>`<span class="v ${v}">${VLABEL[v]||v}</span>`;
 function firstWhy(p,sign){const w=(p.why||[]).find(w=>w.s===sign);return w?w.t:'';}
@@ -397,244 +472,257 @@ function itemRow(p,opts={}){
       <div class="m">${pfIcons(p)}<span>${esc(p.series)}</span><span>${dshort(p.date)} · ${tshort(p.date)}</span>${vpill(p.verdict)}</div>${hint}</div>
     <div class="vw">${k(p.views)}<small>views</small>${extra}</div></div>`;
 }
+const kcard=(label,value,sub,cls='')=>`<div class="card kc ${cls}"><div class="l">${label}</div><div class="n">${value}</div>${sub?`<div class="d">${sub}</div>`:''}</div>`;
+const kpi=(l,n,d)=>`<div class="card kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="d">${d}</div></div>`;
+const platTag=()=>st.plat==='all'?'All platforms':PNAME[st.plat];
+function notConnected(){const a=acct(st.plat);const nm=st.plat==='all'?CH().name:PNAME[st.plat];
+  return `<div class="card pad sec nc"><div class="ic">${PF[st.plat]||PF.all}</div><h2>${esc(nm)} isn't connected yet</h2>
+  <p>${st.plat==='facebook'?'Facebook page numbers will show here once its insights are linked. Your Facebook post links are still listed in each post.':'Numbers for this channel will appear here once its accounts are linked.'}</p>
+  ${st.plat!=='all'?'<button class="btn" data-setplat="all">Show all platforms</button>':''}</div>`;}
 
 /* ---------- charts ---------- */
+const FONT="Manrope, system-ui, sans-serif";
 function lineChart(W,H,series,labels,opts={}){
-  // series: [{name,color,values:[..]}]
-  const P={l:opts.left??8,r:8,t:18,b:24};
+  const P={l:opts.left??8,r:8,t:20,b:26};
   const all=series.flatMap(s=>s.values.filter(v=>v!=null));const max=Math.max(...all,1);const L=v=>opts.log?Math.log10(Math.max(v,1)):v;const lmax=L(max)||1;
   const n=labels.length;const x=i=>P.l+(n<=1?0:i*(W-P.l-P.r)/(n-1)),y=v=>H-P.b-(L(v)/lmax)*(H-P.t-P.b);
   const gv=opts.log?[10,100,1000,1e4,1e5,1e6].filter(g=>g<=max*1.01):[.25,.5,.75,1].map(f=>max*f);
-  let out=gv.map(g=>`<text x="${W-P.r}" y="${y(g)-4}" fill="#4E4B46" font-size="9.5" text-anchor="end" font-family="Inter">${opts.log?k(g):''}</text><line x1="${P.l}" x2="${W-P.r}" y1="${y(g)}" y2="${y(g)}" stroke="rgba(255,255,255,.05)" stroke-dasharray="2 5"/>`).join('');
+  let out=gv.map(g=>`<text x="${W-P.r}" y="${y(g)-4}" fill="#77736B" font-size="10" text-anchor="end" font-family="${FONT}">${k(g)}</text><line x1="${P.l}" x2="${W-P.r}" y1="${y(g)}" y2="${y(g)}" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 5"/>`).join('');
   series.forEach((s,si)=>{
     let d='',started=false,pts=[];
     s.values.forEach((v,i)=>{if(v==null){started=false;return;}const X=x(i),Y=y(v);pts.push([X,Y]);
       if(!started){d+=`M${X},${Y}`;started=true;}else{const [X0,Y0]=pts[pts.length-2];const cx=(X0+X)/2;d+=` C${cx},${Y0} ${cx},${Y} ${X},${Y}`;}});
     if(opts.area&&si===0&&pts.length>1){out+=`<defs><linearGradient id="ga${si}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".32"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient></defs>
       <path d="${d} L${pts[pts.length-1][0]},${H-P.b} L${pts[0][0]},${H-P.b} Z" fill="url(#ga${si})"/>`;}
-    out+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${si===0?2:1.6}" stroke-linecap="round"/>`;
-    if(opts.dots)pts.forEach(([X,Y])=>out+=`<circle cx="${X}" cy="${Y}" r="2.6" fill="${s.color}"/>`);
+    out+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${si===0?2.2:1.7}" stroke-linecap="round"/>`;
+    if(opts.dots)pts.forEach(([X,Y])=>out+=`<circle cx="${X}" cy="${Y}" r="2.8" fill="${s.color}"/>`);
   });
-  if(opts.peak&&series[0]){const v=series[0].values;const m=Math.max(...v.filter(z=>z!=null));const i=v.indexOf(m);
-    out+=`<circle cx="${x(i)}" cy="${y(m)}" r="4" fill="#F6E7C4"/><text x="${Math.min(Math.max(x(i),30),W-30)}" y="${y(m)-9}" fill="#EEDDB6" font-size="11" text-anchor="middle" font-family="Inter">${k(m)}</text>`;}
+  if(opts.peak&&series[0]){const v=series[0].values;const vals=v.filter(z=>z!=null);if(vals.length){const m=Math.max(...vals);const i=v.indexOf(m);
+    out+=`<circle cx="${x(i)}" cy="${y(m)}" r="4" fill="#F6E7C4"/><text x="${Math.min(Math.max(x(i),30),W-30)}" y="${y(m)-9}" fill="#F3E6C8" font-size="11.5" font-weight="600" text-anchor="middle" font-family="${FONT}">${k(m)}</text>`;}}
   const step=Math.ceil(n/(W<480?4:7));
-  labels.forEach((l,i)=>{if(i%step===0||i===n-1)out+=`<text x="${x(i)}" y="${H-6}" fill="#6F6B64" font-size="10" font-family="Inter" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${esc(l)}</text>`;});
+  labels.forEach((l,i)=>{if((i%step===0&&n-1-i>=step*.6)||i===n-1)out+=`<text x="${x(i)}" y="${H-7}" fill="#8A857C" font-size="10.5" font-family="${FONT}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${esc(l)}</text>`;});
   return `<svg viewBox="0 0 ${W} ${H}">${out}</svg>`;
 }
 function stackBars(W,H,rows,keys,colors,labels){
-  const P={l:8,r:8,t:16,b:24};const tot=rows.map(r=>keys.reduce((s,k)=>s+(r[k]||0),0));const max=Math.max(...tot,1);
+  const P={l:8,r:8,t:18,b:26};const tot=rows.map(r=>keys.reduce((s,k)=>s+(r[k]||0),0));const max=Math.max(...tot,1);
   const n=rows.length,bw=Math.min(28,(W-P.l-P.r)/n*.62);let out='';
   rows.forEach((r,i)=>{const cx=P.l+(i+.5)*(W-P.l-P.r)/n;let yb=H-P.b;
-    if(tot[i]===0&&r[keys[0]]==null){out+=`<rect x="${cx-bw/2}" y="${H-P.b-2}" width="${bw}" height="2" fill="rgba(255,255,255,.08)"/>`;}
-    keys.forEach((kk,j)=>{const h=(r[kk]||0)/max*(H-P.t-P.b);if(h<=0)return;yb-=h;out+=`<rect x="${cx-bw/2}" y="${yb}" width="${bw}" height="${h}" rx="${j===keys.length-1||true?3:0}" fill="${colors[j]}" opacity="${i===n-1?1:.75}"/>`;});
-    if(i===n-1||tot[i]===max)out+=`<text x="${cx}" y="${yb-6}" fill="#EEDDB6" font-size="10.5" text-anchor="middle" font-family="Inter">${k(tot[i])}</text>`;
+    if(keys.every(kk=>r[kk]==null)){out+=`<rect x="${cx-bw/2}" y="${H-P.b-2}" width="${bw}" height="2" fill="rgba(255,255,255,.08)"/>`;}
+    keys.forEach((kk,j)=>{const h=(r[kk]||0)/max*(H-P.t-P.b);if(h<=0)return;yb-=h;out+=`<rect x="${cx-bw/2}" y="${yb}" width="${bw}" height="${h}" rx="3" fill="${colors[j]}" opacity="${i===n-1?1:.8}"/>`;});
+    if(tot[i]>0&&(i===n-1||tot[i]===max))out+=`<text x="${cx}" y="${yb-6}" fill="#F3E6C8" font-size="11" font-weight="600" text-anchor="middle" font-family="${FONT}">${k(tot[i])}</text>`;
   });
   const step=Math.ceil(n/(W<480?5:7));
-  labels.forEach((l,i)=>{if(i%step===0||i===n-1){const cx=P.l+(i+.5)*(W-P.l-P.r)/n;out+=`<text x="${cx}" y="${H-6}" fill="#6F6B64" font-size="10" text-anchor="middle" font-family="Inter">${esc(l)}</text>`;}});
+  labels.forEach((l,i)=>{if((i%step===0&&n-1-i>=step*.6)||i===n-1){const cx=P.l+(i+.5)*(W-P.l-P.r)/n;out+=`<text x="${cx}" y="${H-7}" fill="#8A857C" font-size="10.5" text-anchor="middle" font-family="${FONT}">${esc(l)}</text>`;}});
   return `<svg viewBox="0 0 ${W} ${H}">${out}</svg>`;
 }
-function drawCharts(){
-  $$('[data-chart]').forEach(el=>{const W=Math.max(el.clientWidth,260),H=Math.max(el.clientHeight,200);const fn=CHARTS[el.dataset.chart];if(fn)el.innerHTML=fn(W,H);});
-}
+function drawCharts(){$$('[data-chart]').forEach(el=>{const W=Math.max(el.clientWidth,260),H=Math.max(el.clientHeight,200);const fn=CHARTS[el.dataset.chart];if(fn)el.innerHTML=fn(W,H);});}
+const dailyKeys=()=>st.plat==='all'?['instagram','youtube']:[st.plat];
 const CHARTS={
-  daily:(W,H)=>{const d=D().daily;return stackBars(W,H,d.map(x=>({ig:x.instagram,yt:x.youtube})),['ig','yt'],['#D3B37A','#8FA3C0'],d.map(x=>dshort(x.date)));},
+  daily:(W,H)=>{const d=D().daily.filter((x,i,a)=>i>=a.findIndex(y=>y.instagram!=null||y.youtube!=null));const ks=dailyKeys();
+    return stackBars(W,H,d,ks,ks.map(x=>PCOL[x]),d.map(x=>dshort(x.date)));},
   trend:(W,H)=>{const t=D().igTrend;return lineChart(W,H,[{color:'#D3B37A',values:t.map(x=>x[st.trendKey])}],t.map(x=>dshort(x.date)),{area:true,peak:true});},
-  race:(W,H)=>{const sel=st.race;const cols=['#D3B37A','#EDE6D6','#C98E7A','#8FB3A0','#8FA3C0'];
-    const ss=D().series.filter(s=>sel.includes(s.name));const n=Math.max(...ss.map(s=>s.items.length),1);
-    return lineChart(W,H,ss.map((s,i)=>({color:cols[i],values:Array.from({length:n},(_,j)=>s.items[j]?s.items[j].v:null)})),Array.from({length:n},(_,j)=>'#'+(j+1)),{dots:true,log:true});},
+  race:(W,H)=>{const cols=['#D3B37A','#EDE6D6','#C98E7A','#8FB3A0','#8FA3C0'];
+    const ss=seriesOf().filter(s=>st.race.includes(s.name));const n=Math.max(...ss.map(s=>s.items.length),1);
+    return lineChart(W,H,ss.map(s=>({color:cols[st.race.indexOf(s.name)],values:Array.from({length:n},(_,j)=>s.items[j]?s.items[j].v:null)})),Array.from({length:n},(_,j)=>'#'+(j+1)),{dots:true,log:true});},
 };
 
-/* ---------- views ---------- */
+/* ---------- render ---------- */
+function platBar(){
+  const plats=['all','instagram','youtube','facebook'];
+  $('#platBar').innerHTML=plats.map(p=>{const off=p!=='all'&&!connected(p);
+    return `<button data-setplat="${p}" class="${st.plat===p?'on':''} ${off?'off':''}">${PF[p]}<span>${p==='all'?'All':PNAME[p]}</span></button>`;}).join('');
+}
 function render(){
   const v=$('#view');const d=D();
-  $('#sideFoot').innerHTML=d?`Data refreshed<br><span style="color:var(--tx2)">${ago(d.updated)}</span><br><br>v${APP_VERSION} · beta`:'';
-  if(!d){v.innerHTML='';return;}
-  v.innerHTML=(VIEWS[st.tab]||VIEWS.today)();
+  $('#sideFoot').innerHTML=d?`Data updated<br><span style="color:var(--tx2)">${ago(d.updated)}</span><br><br>v${APP_VERSION} · beta`:'';
+  if(!d){v.innerHTML='';$('#platBar').innerHTML='';return;}
+  const ch=CH();$('#chName').textContent=ch.name;$('#chAv').textContent=ch.native?ch.native[0]:ch.name[0];
+  platBar();
+  const needData=st.tab!=='earnings';
+  v.innerHTML=(needData&&!connected(st.plat))?`<section>${pageHead()}${notConnected()}</section>`:(VIEWS[st.tab]||VIEWS.dash)();
   v.firstElementChild&&v.firstElementChild.classList.add('fade');
   bind();requestAnimationFrame(drawCharts);
 }
+const pageHead=()=>{const t={dash:'Dashboard',today:'Today',content:'Posts',compare:'Compare',earnings:'Earnings'}[st.tab];
+  return `<div class="ph"><h1 class="h1">${t}</h1><span class="pill">${PF[st.plat]||''}${platTag()} · updated ${ago(D().updated)}</span></div>`;};
+
 const VIEWS={
-today(){
-  const d=D(),t=d.today;const now=new Date();
-  const posted=t.posted.map(pieceById).filter(Boolean);
-  const movers=d.pieces.filter(p=>p.today>0).sort((a,b)=>b.today-a.today).slice(0,5);
-  const recent=d.pieces.filter(p=>p.ageH<24*4);
-  const attention=recent.filter(p=>p.verdict==='weak').slice(0,4);
-  const winners=recent.filter(p=>p.verdict==='viral'||p.verdict==='strong').slice(0,3);
-  const ig=t.byPlatform.instagram||0,yt=t.byPlatform.youtube||0;
-  const diff=t.yesterday?((t.views/t.yesterday-1)*100):null;
-  const ftot=(t.followers.instagram??null)!=null||(t.followers.youtube??null)!=null?(t.followers.instagram||0)+(t.followers.youtube||0):null;
+dash(){
+  const d=D(),pl=st.plat,h=headline(pl),ps=PS();
+  const fLabel=pl==='youtube'?'Subscribers':pl==='all'?'Followers + subscribers':'Followers';
+  const ig=acct('instagram'),yt=acct('youtube');
+  const fSub=pl==='all'?`Instagram ${full(ig&&ig.followers)} · YouTube ${full(yt&&yt.followers)}`
+    :pl==='instagram'?(h.gained30?`+${full(h.gained30)} in the last 30 days`:'')
+    :`${full(Math.max(0,1000-h.followers))} more for YouTube ads`;
+  const fT=h.fToday!=null?` · <span class="up">+${full(h.fToday)} today</span>`:'';
+  const dy=h.yesterday!=null?(h.today>=h.yesterday?`<span class="up">Ahead of yesterday (${k(h.yesterday)})</span>`:`Yesterday: ${k(h.yesterday)}`):'';
+  const eng=h.tracked?((h.likes+h.comments+h.shares+h.saves)/h.tracked*100):null;
+  const avg=ps.length?h.tracked/ps.length:null;
+  const top=[...ps].sort((a,b)=>b.views-a.views).slice(0,5);
+  const latest=[...ps].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  const ser=seriesOf().filter(s=>s.name!=='Other');const maxV=Math.max(...ser.map(s=>s.views),1);
+  const hrs=hoursOf(),maxH=Math.max(...hrs.map(x=>x.median),1),best=[...hrs].filter(x=>x.n>=3).sort((a,b)=>b.median-a.median)[0];
+  const rows=['instagram','youtube','facebook'].map(p=>{const a=acct(p);const x=a&&a.connected?headline(p):null;
+    return `<tr data-setplat="${p}" class="clk"><td><span class="pn">${PF[p]}${PNAME[p]}</span></td>
+      <td>${x?full(x.followers):'—'}</td><td>${x?k(x.total):'—'}</td><td>${x?k(x.today):'—'}</td><td>${x?k(x.week):'—'}</td><td>${x?full(x.posts):'—'}</td></tr>`;}).join('');
   return `<section>
-    <div class="eyebrow">${greet()}, ${esc(d.user)}</div>
-    <h1 class="h1">${now.toLocaleDateString('en-IN',{weekday:'long'})}, <em>${now.toLocaleDateString('en-IN',{day:'numeric',month:'long'})}</em></h1>
-    <div class="sub">How today is going across your channels.</div>
-    <div class="card hero">
-      <div class="eyebrow">Views gained today</div>
-      <div class="big">${nf.format(t.views)}</div>
-      <div class="pills">
-        ${diff!=null?`<span class="pill ${diff>=0?'up':'down'}"><span class="dot"></span>${diff>=0?'Already ahead of':'So far vs'} yesterday's ${k(t.yesterday)}</span>`:''}
-        ${ftot!=null?`<span class="pill up">+${k(ftot)} followers today</span>`:''}
-        <span class="pill">${posted.length} posted today</span>
-      </div>
-      <div class="hair"></div>
-      <div class="row"><div><b>${k(ig)}</b>Instagram</div><div><b>${k(yt)}</b>YouTube</div><div><b>${k(d.totals.followers)}</b>Total audience</div><div><b>${inr(d.totals.earnings)}</b>Earned</div></div>
-      <div class="note">Counts views since midnight on reels we have a reading for. Refreshed ${ago(d.updated)}.</div>
+    ${pageHead()}
+    <div class="kgrid">
+      ${kcard(fLabel,full(h.followers),fSub+fT,'gold')}
+      ${kcard('Total views',full(h.total),pl==='all'?`Instagram ${k(headline('instagram')?.total)} · YouTube ${k(headline('youtube')?.total)}`:'All time','')}
+      ${kcard('Views today',full(h.today),dy)}
+      ${kcard(`Last ${h.weekDays||7} days`,full(h.week),'Views gained')}
     </div>
-
-    <div class="sec">
-      <div class="sec-h"><h2>Posted today</h2></div>
-      <div class="card list">${posted.length?posted.map(p=>itemRow(p,{today:true,hint:'~'})).join(''):'<div class="empty">Nothing has gone out yet today.</div>'}</div>
-    </div>
-
-    <div class="sec g2e">
-      <div><div class="sec-h"><h2>Moving fastest</h2><span class="muted" style="font-size:12px">views gained today</span></div>
-        <div class="card list">${movers.length?movers.map(p=>itemRow(p,{today:true})).join(''):'<div class="empty">No readings for today yet — check back after the next refresh.</div>'}</div></div>
-      <div><div class="sec-h"><h2>Needs attention</h2><span class="muted" style="font-size:12px">last 4 days</span></div>
-        <div class="card list">${attention.length?attention.map(p=>itemRow(p,{hint:'-'})).join(''):'<div class="empty">Nothing underperforming in the last 4 days.</div>'}</div></div>
-    </div>
-    ${winners.length?`<div class="sec"><div class="sec-h"><h2>What's working</h2><span class="muted" style="font-size:12px">last 4 days</span></div>
-      <div class="card list">${winners.map(p=>itemRow(p,{hint:'+'})).join('')}</div></div>`:''}
-  </section>`;
-},
-overview(){
-  const d=D(),t=d.totals,ch=d.channels[0];
-  const eng=t.trackedViews?((t.likes+t.comments+t.shares+t.saves)/t.trackedViews*100):0;
-  const ig=ch.accounts.find(a=>a.platform==='instagram'),yt=ch.accounts.find(a=>a.platform==='youtube');
-  const maxV=Math.max(...d.series.map(s=>s.views),1);
-  const hrs=d.hours,maxH=Math.max(...hrs.map(h=>h.median),1);
-  const best=[...hrs].filter(h=>h.n>=3).sort((a,b)=>b.median-a.median)[0];
-  return `<section>
-    <div class="eyebrow">Overview</div>
-    <h1 class="h1">The whole picture, <em>simply.</em></h1>
-    <div class="card hero">
-      <div class="eyebrow">Total audience</div>
-      <div class="big">${nf.format(t.followers)}</div>
-      <div class="pills"><span class="pill up"><span class="dot"></span>+${k(ig.gained30)} followers · 30 days</span><span class="pill">${t.pieces} pieces · ${t.posts} posts</span></div>
-      <div class="hair"></div>
-      <div class="row"><div><b>${k(t.views)}</b>Total views</div><div><b>${k(ig.views30)}</b>Instagram · 30d</div><div><b>${k(yt.views)}</b>YouTube · all time</div><div><b>${inr(t.earnings)}</b>Earnings</div></div>
-    </div>
-
-    <div class="sec g3">
-      ${ch.accounts.map(a=>`<a class="card pad" ${a.url?`href="${a.url}" target="_blank" rel="noopener"`:''} style="display:block">
-        <div class="acc" style="border:0;padding:0"><div class="ic">${PF[a.platform]}</div><div><div class="nm">${PNAME[a.platform]}</div><div class="hd">${esc(a.handle||'')}</div></div>
-        <div class="num">${a.connected?k(a.followers):'—'}<small>${a.platform==='youtube'?'subscribers':'followers'}</small></div></div>
-        <div class="hair" style="margin:14px 0"></div>
-        ${a.connected?`<div class="mini"><div><span>Views</span><b>${k(a.platform==='instagram'?a.views30:a.views)}</b></div><div><span>Posts</span><b>${k(a.posts)}</b></div><div><span>${a.platform==='instagram'?'Shares':'Tracked'}</span><b>${k(a.platform==='instagram'?a.shares30:a.trackedViews)}</b></div></div>`
-          :`<div class="sub" style="margin:0">Not connected yet — page stats will appear here once Facebook insights are linked.</div>`}
-      </a>`).join('')}
-    </div>
-
     <div class="sec kpis">
-      ${kpi('Views',k(t.trackedViews),'across tracked posts')}${kpi('Likes',k(t.likes),'all platforms')}${kpi('Comments',k(t.comments),'all platforms')}
-      ${kpi('Shares',k(t.shares),'Instagram')}${kpi('Saves',k(t.saves),'Instagram')}${kpi('Engagement',eng.toFixed(1)+'%','interactions per view')}
+      ${kpi('Posts',full(h.posts),pl==='all'?'unique reels':'on '+PNAME[pl])}${kpi('Avg views / post',k(avg),'tracked posts')}
+      ${kpi('Likes',k(h.likes),'tracked posts')}${kpi('Comments',k(h.comments),'tracked posts')}
+      ${kpi('Shares',k(h.shares),pl==='youtube'?'not reported':'tracked posts')}${kpi('Engagement',eng==null?'—':eng.toFixed(1)+'%','interactions ÷ views')}
     </div>
-
+    ${pl==='all'?`<div class="sec card pad"><div class="sec-h"><h2>By platform</h2><span class="muted s">tap a row to open it</span></div>
+      <div class="tw"><table class="tbl"><thead><tr><th>Platform</th><th>Followers</th><th>Total views</th><th>Today</th><th>7 days</th><th>Posts</th></tr></thead><tbody>${rows}</tbody></table></div></div>`:''}
     <div class="sec g2">
       <div class="card chart"><div class="sec-h" style="margin-bottom:4px"><h2>Views per day</h2></div>
         <div class="cv" data-chart="daily"></div>
-        <div class="legend"><span><i style="background:#D3B37A"></i>Instagram</span><span><i style="background:#8FA3C0"></i>YouTube</span><span class="muted">Earlier days only count reels in their first 24h</span></div></div>
-      <div class="card chart"><div class="sec-h" style="margin-bottom:4px"><h2>Instagram trend</h2>
-        <div class="chips"><button class="chip ${st.trendKey==='reach'?'on':''}" data-tk="reach">Reach</button><button class="chip ${st.trendKey==='followers'?'on':''}" data-tk="followers">Followers</button></div></div>
-        <div class="cv" data-chart="trend"></div><div class="legend"><span class="muted">Daily · Instagram reports the last 1–2 days late</span></div></div>
+        <div class="legend">${dailyKeys().map(x=>`<span><i style="background:${PCOL[x]}"></i>${PNAME[x]}</span>`).join('')}</div></div>
+      ${pl!=='youtube'?`<div class="card chart"><div class="sec-h" style="margin-bottom:4px"><h2>Instagram growth</h2>
+        <div class="chips"><button class="chip ${st.trendKey==='reach'?'on':''}" data-tk="reach">Reach</button><button class="chip ${st.trendKey==='followers'?'on':''}" data-tk="followers">New followers</button></div></div>
+        <div class="cv" data-chart="trend"></div><div class="legend"><span class="muted">Per day · Instagram reports the last 1–2 days late</span></div></div>`
+      :`<div class="card pad"><div class="sec-h"><h2>Road to YouTube money</h2></div>${d.earnings.milestones.map(m=>`<div class="prog" style="margin-bottom:18px"><div class="r2"><span style="color:var(--tx)">${esc(m.label)}</span><span>${full(m.have)} / ${full(m.need)}</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,m.have/m.need*100)}%"></div></div></div>`).join('')}</div>`}
     </div>
-
+    <div class="sec g2e">
+      <div><div class="sec-h"><h2>Top posts</h2><button class="link" data-t="content" data-sort="views">See all</button></div><div class="card list">${top.map(p=>itemRow(p)).join('')||'<div class="empty">No posts yet.</div>'}</div></div>
+      <div><div class="sec-h"><h2>Latest posts</h2><button class="link" data-t="content" data-sort="newest">See all</button></div><div class="card list">${latest.map(p=>itemRow(p,{today:true})).join('')||'<div class="empty">No posts yet.</div>'}</div></div>
+    </div>
     <div class="sec g2">
-      <div class="card pad"><div class="sec-h"><h2>Series ranking</h2><span class="muted" style="font-size:12px">total views</span></div>
-        <div class="bars">${d.series.filter(s=>s.name!=='Other').map((s,i)=>`<div class="bar"><div class="tt"><span>${i+1}. ${esc(s.name)}</span><span>${k(s.views)}</span></div>
+      <div class="card pad"><div class="sec-h"><h2>Series ranking</h2><span class="muted s">total views</span></div>
+        <div class="bars">${ser.map((s,i)=>`<div class="bar"><div class="tt"><span>${i+1}. ${esc(s.name)}</span><span>${k(s.views)}</span></div>
           <div class="tr"><div class="fl" style="width:${Math.max(1.5,s.views/maxV*100)}%;animation-delay:${i*50}ms"></div></div>
-          <div class="meta">${s.pieces} pieces · typical ${k(s.median)} · ${k(s.shares)} shares${s.watched!=null?' · '+pct(s.watched)+' watched':''}</div></div>`).join('')}</div></div>
+          <div class="meta">${s.pieces} posts · typical ${k(s.median)}${s.watched!=null?' · '+pct(s.watched)+' watched':''}</div></div>`).join('')||'<div class="empty">No series yet.</div>'}</div></div>
       <div class="card pad"><div class="sec-h"><h2>Best time to post</h2></div>
-        <div class="sub" style="margin-top:-6px">Typical (median) views by posting hour, IST</div>
-        <div class="hrs">${Array.from({length:24},(_,h)=>{const o=hrs.find(x=>x.hour===h);return o?`<div class="b ${best&&h===best.hour?'best':''} ${o.n<3?'thin':''}" title="${h}:00 · ${o.n} posts · typical ${k(o.median)}"><i style="height:${Math.max(4,o.median/maxH*100)}%"></i><span>${h}</span></div>`:''}).join('')}</div>
-        ${best?`<div class="hair"></div><div class="eyebrow" style="color:var(--gold)">Sweet spot</div><div style="font-size:15px;margin-top:6px">${String(best.hour).padStart(2,'0')}:00 – ${String(best.hour+1).padStart(2,'0')}:00</div><div class="note">Typical ${k(best.median)} views from ${best.n} posts. Faded bars have fewer than 3 posts, so they aren't ranked yet.</div>`:''}
+        <div class="sub" style="margin-top:-6px">Typical views by posting hour (IST)</div>
+        <div class="hrs">${Array.from({length:24},(_,x)=>{const o=hrs.find(y=>y.hour===x);return o?`<div class="b ${best&&x===best.hour?'best':''} ${o.n<3?'thin':''}" title="${x}:00 · ${o.n} posts · typical ${k(o.median)}"><i style="height:${Math.max(4,o.median/maxH*100)}%"></i><span>${x}</span></div>`:''}).join('')}</div>
+        ${best?`<div class="hair"></div><div class="eyebrow" style="color:var(--gold)">Sweet spot</div><div style="font-size:16px;font-weight:600;margin-top:6px">${String(best.hour).padStart(2,'0')}:00 – ${String(best.hour+1).padStart(2,'0')}:00</div><div class="note">Typical ${k(best.median)} views from ${best.n} posts. Faded bars have fewer than 3 posts.</div>`:'<div class="note">Needs at least 3 posts in one hour slot.</div>'}
       </div>
     </div>
   </section>`;
 },
-content(){
-  const d=D();const ser=[...new Set(d.pieces.map(p=>p.series))].sort();
-  const q=st.q.toLowerCase();
-  let ps=d.pieces.filter(p=>(st.plat==='all'||p.platforms[st.plat])&&(st.series==='all'||p.series===st.series)&&(st.verdict==='all'||p.verdict===st.verdict)&&(!q||p.title.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)));
-  const S={newest:(a,b)=>b.date.localeCompare(a.date),views:(a,b)=>b.views-a.views,engagement:(a,b)=>(b.likes+b.comments+b.shares+b.saves)-(a.likes+a.comments+a.shares+a.saves),watched:(a,b)=>(b.watchedPct??-1)-(a.watchedPct??-1),worst:(a,b)=>a.vsMedian-b.vsMedian};
-  ps.sort(S[st.sort]);
+today(){
+  const d=D(),pl=st.plat,h=headline(pl),ps=PS();const now=new Date();
+  const mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()).toISOString();
+  const posted=ps.filter(p=>new Date(p.date)>=new Date(mid)||d.today.posted.includes(p.id)).filter((p,i,a)=>a.indexOf(p)===i);
+  const movers=ps.filter(p=>p.today>0).sort((a,b)=>b.today-a.today).slice(0,6);
+  const recent=ps.filter(p=>p.ageH<24*4);
+  const attention=recent.filter(p=>p.verdict==='weak').slice(0,4);
+  const winners=recent.filter(p=>p.verdict==='viral'||p.verdict==='strong').slice(0,4);
   return `<section>
-    <div class="eyebrow">Content</div>
-    <h1 class="h1">Every post, <em>with its story.</em></h1>
-    <div class="sub">${ps.length} of ${d.pieces.length} · ${k(ps.reduce((s,p)=>s+p.views,0))} views · tap any post for numbers, the reasons and its script</div>
+    ${pageHead()}
+    <div class="sub">${greet()}, ${esc(d.user)} · ${now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</div>
+    <div class="kgrid" style="margin-top:16px">
+      ${kcard('Views today',full(h.today),h.yesterday!=null?`Yesterday full day: ${full(h.yesterday)}`:'','gold')}
+      ${kcard(pl==='youtube'?'New subscribers':'New followers',h.fToday!=null?'+'+full(h.fToday):'—',h.fToday!=null?'since midnight':'shows after the next refresh')}
+      ${kcard('Posted today',String(posted.length),posted.length?posted.map(p=>esc(p.id)).join(', '):'nothing yet')}
+      ${kcard(pl==='youtube'?'Subscribers':'Followers',full(h.followers),'right now')}
+    </div>
+    <div class="note">Views since midnight, from the last data refresh (${ago(d.updated)}). Data refreshes 4 times a day.</div>
+    <div class="sec"><div class="sec-h"><h2>Posted today</h2></div>
+      <div class="card list">${posted.length?posted.map(p=>itemRow(p,{today:true,hint:'~'})).join(''):'<div class="empty">Nothing has gone out yet today.</div>'}</div></div>
+    <div class="sec g2e">
+      <div><div class="sec-h"><h2>Moving fastest</h2><span class="muted s">views gained today</span></div>
+        <div class="card list">${movers.length?movers.map(p=>itemRow(p,{today:true})).join(''):'<div class="empty">No readings for today yet — check after the next refresh.</div>'}</div></div>
+      <div><div class="sec-h"><h2>Needs attention</h2><span class="muted s">last 4 days</span></div>
+        <div class="card list">${attention.length?attention.map(p=>itemRow(p,{hint:'-'})).join(''):'<div class="empty">Nothing underperforming in the last 4 days.</div>'}</div></div>
+    </div>
+    ${winners.length?`<div class="sec"><div class="sec-h"><h2>What's working</h2><span class="muted s">last 4 days</span></div>
+      <div class="card list">${winners.map(p=>itemRow(p,{hint:'+'})).join('')}</div></div>`:''}
+  </section>`;
+},
+content(){
+  const all=PS();const ser=[...new Set(all.map(p=>p.series))].sort();
+  if(st.series!=='all'&&!ser.includes(st.series))st.series='all';
+  const q=st.q.toLowerCase();
+  let ps=all.filter(p=>(st.series==='all'||p.series===st.series)&&(st.verdict==='all'||p.verdict===st.verdict)&&(!q||p.title.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)));
+  const S={newest:(a,b)=>b.date.localeCompare(a.date),views:(a,b)=>b.views-a.views,engagement:(a,b)=>(b.likes+b.comments+b.shares+b.saves)-(a.likes+a.comments+a.shares+a.saves),watched:(a,b)=>(b.watchedPct??-1)-(a.watchedPct??-1),worst:(a,b)=>a.vsMedian-b.vsMedian};
+  ps.sort(S[st.sort]||S.newest);
+  return `<section>
+    ${pageHead()}
+    <div class="sub">${ps.length} of ${all.length} posts · ${k(sum(ps,p=>p.views))} views${st.plat!=='all'?' on '+PNAME[st.plat]:''} · tap a post for its numbers, reasons and script</div>
     <div class="sec">
       <div class="filters"><input class="search" id="q" placeholder="Search title or ID…" value="${esc(st.q)}"></div>
       <div class="filters">
-        <div class="chips">${[['all','All'],['instagram','Instagram'],['youtube','YouTube']].map(([v,l])=>`<button class="chip ${st.plat===v?'on':''}" data-plat="${v}">${l}</button>`).join('')}</div>
-        <select class="sel" id="serSel"><option value="all">All series</option>${ser.map(s=>`<option ${st.series===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
+        <select class="sel" id="serSel"><option value="all">All series</option>${ser.map(s=>`<option value="${esc(s)}" ${st.series===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
         <select class="sel" id="verSel"><option value="all">All results</option>${Object.entries(VLABEL).map(([v,l])=>`<option value="${v}" ${st.verdict===v?'selected':''}>${l}</option>`).join('')}</select>
         <select class="sel" id="sortSel">${[['newest','Newest'],['views','Most views'],['engagement','Most engagement'],['watched','Best retention'],['worst','Weakest first']].map(([v,l])=>`<option value="${v}" ${st.sort===v?'selected':''}>${l}</option>`).join('')}</select>
+        ${st.series!=='all'||st.verdict!=='all'||st.q?'<button class="chip" id="clrF">Clear filters</button>':''}
       </div>
       <div class="card list">${ps.length?ps.map(p=>itemRow(p)).join(''):'<div class="empty">Nothing matches.</div>'}</div>
     </div>
   </section>`;
 },
 compare(){
-  const d=D();
+  const ps=PS();
   const M={avg:['Avg views',p=>p.views,'mean'],median:['Typical views',p=>p.views,'median'],views:['Total views',p=>p.views,'sum'],
     watched:['Watched %',p=>p.watchedPct,'mean'],skip:['Swipe-away %',p=>p.skipRate,'mean'],shares:['Shares / post',p=>p.shares,'mean'],
     saves:['Saves / post',p=>p.saves,'mean'],comments:['Comments / post',p=>p.comments,'mean']};
   const G={series:['Series',p=>p.series],format:['Format',p=>p.format],hour:['Posting hour',p=>String(new Date(p.date).getHours()).padStart(2,'0')+':00'],
     weekday:['Weekday',p=>new Date(p.date).toLocaleDateString('en-IN',{weekday:'short'})],length:['Reel length',p=>p.duration==null?null:p.duration<60?'< 60s':p.duration<90?'60–90s':p.duration<120?'90–120s':'120s+']};
   const [ml,mf,agg]=M[st.metric],[gl,gf]=G[st.group];
-  const groups={};d.pieces.filter(p=>p.verdict!=='early').forEach(p=>{const g=gf(p);const v=mf(p);if(g==null||v==null)return;(groups[g]=groups[g]||[]).push(v);});
-  const calc=a=>agg==='sum'?a.reduce((s,x)=>s+x,0):agg==='median'?[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)]:a.reduce((s,x)=>s+x,0)/a.length;
+  const groups={};ps.filter(p=>p.verdict!=='early').forEach(p=>{const g=gf(p);const v=mf(p);if(g==null||v==null)return;(groups[g]=groups[g]||[]).push(v);});
+  const calc=a=>agg==='sum'?a.reduce((s,x)=>s+x,0):agg==='median'?med(a):mean(a);
   let rows=Object.entries(groups).map(([g,a])=>({g,n:a.length,v:calc(a)}));
   rows.sort(st.group==='hour'?(a,b)=>a.g.localeCompare(b.g):st.metric==='skip'?(a,b)=>a.v-b.v:(a,b)=>b.v-a.v);
   const maxR=Math.max(...rows.map(r=>r.v),1);const isPct=st.metric==='watched'||st.metric==='skip';
-  if(!st.race)st.race=d.series.filter(s=>s.pieces>=3&&s.name!=='Other').slice(0,3).map(s=>s.name);
+  const ser=seriesOf().filter(s=>s.name!=='Other');
+  if(!st.race)st.race=ser.filter(s=>s.pieces>=3).slice(0,3).map(s=>s.name);
+  st.race=st.race.filter(n=>ser.some(s=>s.name===n));
   const cols=['#D3B37A','#EDE6D6','#C98E7A','#8FB3A0','#8FA3C0'];
-  const opts=d.pieces.map(p=>`<option value="${esc(p.id)}">${esc(p.id)} · ${esc(p.title.slice(0,46))}</option>`).join('');
-  const [a,b]=st.h2h.map(pieceById);
-  const row=(l,f,fmt=k,lowGood=false)=>{if(!a||!b)return'';const va=f(a),vb=f(b);const wa=va!=null&&vb!=null&&(lowGood?va<vb:va>vb),wb=va!=null&&vb!=null&&(lowGood?vb<va:vb>va);
+  const opts=[...ps].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<option value="${esc(p.id)}">${esc(p.id)} · ${esc(p.title.slice(0,46))}</option>`).join('');
+  st.h2h=st.h2h.map(id=>id&&ps.some(p=>p.id===id)?id:null);
+  const [a,b]=st.h2h.map(id=>id?ps.find(p=>p.id===id):null);
+  const row=(l,f,fmt=k,lowGood=false)=>{const va=f(a),vb=f(b);const wa=va!=null&&vb!=null&&(lowGood?va<vb:va>vb),wb=va!=null&&vb!=null&&(lowGood?vb<va:vb>va);
     return `<tr><td>${l}</td><td>${wa?`<span class="w">${fmt(va)}</span>`:fmt(va)}</td><td>${wb?`<span class="w">${fmt(vb)}</span>`:fmt(vb)}</td></tr>`;};
+  const noRet=st.plat==='youtube'&&isPct;
   return `<section>
-    <div class="eyebrow">Compare</div>
-    <h1 class="h1">Side by side, <em>at a glance.</em></h1>
-    <div class="sub">Pick what to measure and how to group it. Posts under 24 hours old are left out so they don't drag averages down.</div>
+    ${pageHead()}
+    <div class="sub">Pick what to measure and how to group it. Posts under 24 hours old are left out.</div>
     <div class="sec card pad">
       <div class="eyebrow" style="margin-bottom:8px">Measure</div>
       <div class="chips">${Object.entries(M).map(([kk,[l]])=>`<button class="chip ${st.metric===kk?'on':''}" data-metric="${kk}">${l}</button>`).join('')}</div>
       <div class="eyebrow" style="margin:16px 0 8px">Group by</div>
       <div class="chips">${Object.entries(G).map(([kk,[l]])=>`<button class="chip ${st.group===kk?'on':''}" data-group="${kk}">${l}</button>`).join('')}</div>
       <div class="hair"></div>
-      <div class="bars">${rows.map((r,i)=>`<div class="bar"><div class="tt"><span>${esc(r.g)} <span class="muted" style="font-size:11px">· ${r.n}</span></span><span>${isPct?pct(r.v):k(r.v)}</span></div>
-        <div class="tr"><div class="fl" style="width:${Math.max(1.5,r.v/maxR*100)}%;animation-delay:${i*40}ms"></div></div></div>`).join('')||'<div class="empty">No data for this combination yet.</div>'}</div>
-      ${st.metric==='skip'?'<div class="note">Lower is better — fewer people swiped away in the first seconds.</div>':''}
+      <div class="sec-h" style="margin-bottom:14px"><h2 style="font-size:16px">${ml} by ${gl.toLowerCase()}</h2><span class="muted s">${platTag()}</span></div>
+      <div class="bars">${rows.map((r,i)=>`<div class="bar"><div class="tt"><span>${esc(r.g)} <span class="muted" style="font-size:11.5px">· ${r.n} posts</span></span><span>${isPct?pct(r.v):k(r.v)}</span></div>
+        <div class="tr"><div class="fl" style="width:${Math.max(1.5,r.v/maxR*100)}%;animation-delay:${i*40}ms"></div></div></div>`).join('')||`<div class="empty">${noRet?'YouTube doesn’t share watch % or swipe-away for Shorts here — switch to Instagram or All.':'No data for this combination yet.'}</div>`}</div>
+      ${st.metric==='skip'&&rows.length?'<div class="note">Lower is better — fewer people swiped away in the first seconds.</div>':''}
     </div>
-
     <div class="sec card chart">
-      <div class="sec-h"><h2>Series race</h2><span class="muted" style="font-size:12px">views per episode, in order</span></div>
-      <div class="chips" style="margin-bottom:10px">${d.series.filter(s=>s.name!=='Other').map(s=>{const i=st.race.indexOf(s.name);return `<button class="chip ${i>=0?'ring':''}" data-race="${esc(s.name)}">${i>=0?`<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${cols[i]};margin-right:6px"></i>`:''}${esc(s.name)}</button>`}).join('')}</div>
+      <div class="sec-h"><h2>Series race</h2><span class="muted s">views per episode, in order</span></div>
+      <div class="chips" style="margin-bottom:10px">${ser.map(s=>{const i=st.race.indexOf(s.name);return `<button class="chip ${i>=0?'ring':''}" data-race="${esc(s.name)}">${i>=0?`<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${cols[i]};margin-right:6px"></i>`:''}${esc(s.name)}</button>`}).join('')}</div>
       <div class="cv" data-chart="race" style="min-height:240px"></div>
-      <div class="note">Pick up to 5 series. The scale is logarithmic so a viral episode doesn't flatten the rest.</div>
+      <div class="note">Pick up to 5 series. The scale is logarithmic so one viral episode doesn't flatten the rest.</div>
     </div>
-
     <div class="sec card pad">
       <div class="sec-h"><h2>Head to head</h2></div>
       <div class="cmp"><select class="sel" id="h2a"><option value="">Choose a post…</option>${opts}</select><select class="sel" id="h2b"><option value="">Choose a post…</option>${opts}</select></div>
-      ${a&&b?`<table class="tbl" style="margin-top:14px"><thead><tr><th></th><th>${esc(a.id)}</th><th>${esc(b.id)}</th></tr></thead><tbody>
+      ${a&&b?`<div class="tw"><table class="tbl" style="margin-top:14px"><thead><tr><th></th><th>${esc(a.id)}</th><th>${esc(b.id)}</th></tr></thead><tbody>
         ${row('Views',p=>p.views)}${row('Likes',p=>p.likes)}${row('Comments',p=>p.comments)}${row('Shares',p=>p.shares)}${row('Saves',p=>p.saves)}
         ${row('Watched',p=>p.watchedPct,pct)}${row('Swiped away',p=>p.skipRate,pct,true)}<tr><td>Length</td><td>${a.duration?a.duration+'s':'—'}</td><td>${b.duration?b.duration+'s':'—'}</td></tr>
-        <tr><td>Result</td><td>${vpill(a.verdict)}</td><td>${vpill(b.verdict)}</td></tr></tbody></table>`:'<div class="note">Choose two posts to see them side by side. Better number is highlighted.</div>'}
+        <tr><td>Result</td><td>${vpill(a.verdict)}</td><td>${vpill(b.verdict)}</td></tr></tbody></table></div>`:'<div class="note">Choose two posts to see them side by side. The better number is highlighted.</div>'}
     </div>
   </section>`;
 },
 earnings(){
   const e=D().earnings;const plats=['youtube','instagram','facebook','brand deals'];
   return `<section>
-    <div class="eyebrow">Earnings</div>
-    <h1 class="h1">What the work <em>returns.</em></h1>
-    <div class="card hero"><div class="eyebrow">Total earned</div><div class="big">${inr(e.total)}</div><div class="hair"></div>
-      <div class="row">${plats.map(p=>`<div><b>${inr(e.byPlatform[p]||0)}</b>${p[0].toUpperCase()+p.slice(1)}</div>`).join('')}</div></div>
+    ${pageHead()}
+    <div class="kgrid">
+      ${kcard('Total earned',inr(e.total),'all platforms','gold')}
+      ${plats.slice(0,3).map(p=>kcard(PNAME[p],inr(e.byPlatform[p]||0),'')).join('')}
+    </div>
     <div class="sec g2e">
       <div class="card pad"><div class="sec-h"><h2>Road to monetisation</h2></div>
-        ${e.milestones.map(m=>`<div class="prog" style="margin-bottom:18px"><div class="r2"><span style="color:var(--tx)">${esc(m.label)}</span><span>${nf.format(m.have)} / ${nf.format(m.need)} subs</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,m.have/m.need*100)}%"></div></div></div>`).join('')}
-        <div class="note">YouTube also needs enough Shorts views in the last 90 days alongside subscribers. For Instagram and Facebook, income usually comes from brand deals.</div></div>
+        ${e.milestones.map(m=>`<div class="prog" style="margin-bottom:18px"><div class="r2"><span style="color:var(--tx)">${esc(m.label)}</span><span>${full(m.have)} / ${full(m.need)} subs</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,m.have/m.need*100)}%"></div></div></div>`).join('')}
+        <div class="note">YouTube also needs enough Shorts views in the last 90 days. On Instagram and Facebook, income usually comes from brand deals.</div></div>
       <div class="card pad"><div class="sec-h"><h2>Ledger</h2></div>
         ${e.entries.length?e.entries.map(x=>`<div class="kv"><span>${esc(x.date)} · ${esc(x.platform)}${x.note?' · '+esc(x.note):''}</span><b>${inr(x.amount)}</b></div>`).join('')
           :`<div class="empty">No earnings logged yet.<br>When money comes in — a brand deal, AdSense, anything — tell Claude and it shows up here.</div>`}</div>
@@ -642,36 +730,38 @@ earnings(){
   </section>`;
 },
 };
-const kpi=(l,n,d)=>`<div class="card kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="d">${d}</div></div>`;
 
 /* ---------- detail ---------- */
 function openPiece(id){
-  const p=pieceById(id);if(!p)return;const d=D();const sc=d.scripts[p.id];const b=d.benchmarks;
+  const p=D().pieces.find(x=>x.id===id);if(!p)return;const d=D();const sc=d.scripts[p.id];const b=d.benchmarks;
+  const v=pieceById(id);
   const plats=Object.entries(p.platforms);
   sheet(`<button class="ibtn x" onclick="closeSheet()"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dhead"><div class="th" style="background-image:url('${esc(p.thumb||'')}')"></div>
       <div><div class="eyebrow">${esc(p.series)} · ${esc(p.id)}</div><div class="t" style="margin-top:8px">${esc(p.title)}</div>
-      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">${vpill(p.verdict)}${p.verdict!=='early'?`<span class="muted" style="font-size:12px">${p.vsMedian}× your typical post</span>`:''}</div>
-      <div class="muted" style="font-size:12px;margin-top:8px">${new Date(p.date).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</div></div></div>
-    <div class="plinks">${plats.filter(([,v])=>v.url).map(([pl,v])=>`<a href="${esc(v.url)}" target="_blank" rel="noopener">${PF[pl]||''}Open on ${PNAME[pl]||pl}</a>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">${vpill(v.verdict)}${v.verdict!=='early'?`<span class="muted" style="font-size:12.5px">${v.vsMedian}× your typical post${st.plat!=='all'?' on '+PNAME[st.plat]:''}</span>`:''}</div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px">${new Date(p.date).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</div></div></div>
+    <div class="plinks">${plats.filter(([,x])=>x.url).map(([pl,x])=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${PF[pl]||''}Open on ${PNAME[pl]||pl}</a>`).join('')}</div>
     <div class="hair"></div>
-    <div class="mini"><div><span>Views</span><b>${k(p.views)}</b></div><div><span>Likes</span><b>${k(p.likes)}</b></div><div><span>Comments</span><b>${k(p.comments)}</b></div>
-      <div><span>Shares</span><b>${k(p.shares)}</b></div><div><span>Saves</span><b>${k(p.saves)}</b></div><div><span>Today</span><b>${p.today==null?'—':'+'+k(p.today)}</b></div></div>
+    <div class="eyebrow" style="margin-bottom:8px">All platforms combined</div>
+    <div class="mini"><div><span>Views</span><b>${full(p.views)}</b></div><div><span>Likes</span><b>${full(p.likes)}</b></div><div><span>Comments</span><b>${full(p.comments)}</b></div>
+      <div><span>Shares</span><b>${full(p.shares)}</b></div><div><span>Saves</span><b>${full(p.saves)}</b></div><div><span>Today</span><b>${p.today==null?'—':'+'+full(p.today)}</b></div></div>
     ${p.watchedPct!=null?`<div class="mini" style="margin-top:10px"><div><span>Watched</span><b>${pct(p.watchedPct)}</b></div><div><span>Swiped away</span><b>${pct(p.skipRate)}</b></div><div><span>Length</span><b>${p.duration?p.duration+'s':'—'}</b></div></div>
       <div class="note">Your usual: ${pct(b.watched)} watched · ${pct(b.skip)} swiped away · typical post ${k(b.views)} views.</div>`:''}
-    <div class="sec" style="margin-top:22px"><div class="eyebrow" style="margin-bottom:10px">${p.verdict==='weak'?'Why it struggled':p.verdict==='viral'||p.verdict==='strong'?'Why it worked':'What the numbers say'}</div>
+    <div class="sec" style="margin-top:22px"><div class="eyebrow" style="margin-bottom:6px">By platform</div><div class="tw"><table class="tbl"><thead><tr><th>Platform</th><th>Views</th><th>Likes</th><th>Comments</th><th>Today</th></tr></thead><tbody>
+      ${plats.map(([pl,x])=>`<tr><td><span class="pn">${PF[pl]||''}${PNAME[pl]||pl}</span></td><td>${x.views==null?'—':full(x.views)}</td><td>${x.likes==null?'—':full(x.likes)}</td><td>${x.comments==null?'—':full(x.comments)}</td><td>${x.today==null?'—':'+'+full(x.today)}</td></tr>`).join('')}</tbody></table></div>
+      ${p.platforms.facebook?'<div class="note">Facebook numbers appear once Facebook insights are connected.</div>':''}</div>
+    <div class="sec" style="margin-top:22px"><div class="eyebrow" style="margin-bottom:10px">${v.verdict==='weak'?'Why it struggled':v.verdict==='viral'||v.verdict==='strong'?'Why it worked':'What the numbers say'}</div>
       <div class="why">${(p.why||[]).map(w=>`<div class="${w.s==='+'?'p':w.s==='-'?'n':'z'}"><i>${w.s==='+'?'↑':w.s==='-'?'↓':'·'}</i><span>${esc(w.t)}</span></div>`).join('')||'<div class="z"><i>·</i><span>Nothing unusual — in line with your typical post.</span></div>'}</div></div>
-    ${plats.length>1?`<div class="sec" style="margin-top:22px"><div class="eyebrow" style="margin-bottom:6px">By platform</div><table class="tbl"><thead><tr><th>Platform</th><th>Views</th><th>Likes</th><th>Comments</th></tr></thead><tbody>
-      ${plats.map(([pl,v])=>`<tr><td>${PNAME[pl]||pl}</td><td>${v.views==null?'—':k(v.views)}</td><td>${v.likes==null?'—':k(v.likes)}</td><td>${v.comments==null?'—':k(v.comments)}</td></tr>`).join('')}</tbody></table>
-      ${p.platforms.facebook?'<div class="note">Facebook numbers appear once Facebook insights are connected.</div>':''}</div>`:''}
-    <div class="sec" style="margin-top:18px">${sc?`<details ${p.verdict==='weak'?'open':''}><summary><span>Script</span><span class="muted" style="font-size:11px">${esc(sc.src.split('/').slice(-2).join('/'))}</span></summary><div class="script">${esc(sc.text)}</div></details>`
+    <div class="sec" style="margin-top:18px">${sc?`<details ${v.verdict==='weak'?'open':''}><summary><span>Script</span><span class="muted" style="font-size:11.5px">${esc(sc.src.split('/').slice(-2).join('/'))}</span></summary><div class="script">${esc(sc.text)}</div></details>`
       :'<div class="note">No script linked to this post yet.</div>'}</div>`);
 }
 
 /* ---------- binders ---------- */
 function bind(){
-  $$('[data-p]').forEach(el=>el.onclick=()=>openPiece(el.dataset.p));
-  $$('[data-plat]').forEach(b=>b.onclick=()=>{st.plat=b.dataset.plat;render()});
+  $$('#view [data-p]').forEach(el=>el.onclick=()=>openPiece(el.dataset.p));
+  $$('#view [data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.sort)st.sort=b.dataset.sort;st.series='all';st.verdict='all';st.q='';go(b.dataset.t)});
+  $$('[data-setplat]').forEach(b=>b.onclick=()=>setPlat(b.dataset.setplat));
   $$('[data-tk]').forEach(b=>b.onclick=()=>{st.trendKey=b.dataset.tk;render()});
   $$('[data-metric]').forEach(b=>b.onclick=()=>{st.metric=b.dataset.metric;render()});
   $$('[data-group]').forEach(b=>b.onclick=()=>{st.group=b.dataset.group;render()});
@@ -680,6 +770,7 @@ function bind(){
   on('#serSel',e=>{st.series=e.target.value;render()});on('#verSel',e=>{st.verdict=e.target.value;render()});on('#sortSel',e=>{st.sort=e.target.value;render()});
   on('#h2a',e=>{st.h2h[0]=e.target.value||null;render()});on('#h2b',e=>{st.h2h[1]=e.target.value||null;render()});
   if($('#h2a')){$('#h2a').value=st.h2h[0]||'';$('#h2b').value=st.h2h[1]||'';}
+  const c=$('#clrF');if(c)c.onclick=()=>{st.series='all';st.verdict='all';st.q='';render()};
   const q=$('#q');if(q){q.oninput=e=>{st.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(()=>{const pos=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos);},250)};}
 }
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawCharts,150)});
@@ -694,17 +785,20 @@ $('#scrim').onclick=closeSheet;document.addEventListener('keydown',e=>{if(e.key=
 
 $('#chBtn').onclick=()=>{const d=D();if(!d)return;
   sheet(`<button class="ibtn x" onclick="closeSheet()"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3>Your channels</h3><p style="margin-top:4px">Beta tracks The Katha Lok. More channels join as they're connected.</p><div class="hair"></div>
-  ${d.channels.map(c=>`<div class="acc"><div class="ic" style="font-family:var(--hi)">${c.native?esc(c.native[0]):esc(c.name[0])}</div><div><div class="nm">${esc(c.name)}</div><div class="hd">${esc(c.tagline)}</div>
-    <div class="hd">${c.accounts.map(a=>`<span class="pfs" style="margin-right:6px">${PF[a.platform]||''}</span>`).join('')}</div></div>
-    <span class="v ${c.status==='live'?'strong':'early'}">${c.status==='live'?'Live':c.status==='coming'?'Coming':'Not connected'}</span></div>`).join('')}
+  <h3>Your channels</h3><p style="margin-top:4px">Pick a channel. Channels that aren't linked yet show what's missing.</p><div class="hair"></div>
+  ${d.channels.map(c=>`<button class="acc pick ${c.id===st.channel?'cur':''}" data-ch="${esc(c.id)}"><div class="ic" style="font-family:var(--hi)">${c.native?esc(c.native[0]):esc(c.name[0])}</div><div style="text-align:left"><div class="nm">${esc(c.name)}</div><div class="hd">${esc(c.tagline)}</div>
+    <div class="hd">${(c.accounts||[]).map(a=>`<span class="pfs" style="margin-right:6px">${PF[a.platform]||''}</span>`).join('')}</div></div>
+    <span class="v ${c.status==='live'?'strong':'early'}">${c.id===st.channel?'Open':c.status==='live'?'Live':c.status==='coming'?'Coming':'Not linked'}</span></button>`).join('')}
   <div class="hair"></div>
-  <div class="acc" style="border:0;opacity:.6"><div class="ic">+</div><div><div class="nm">Connect an account</div><div class="hd">Instagram · YouTube · Facebook · Threads · X · TikTok — coming in a later version</div></div></div>`);};
+  <div class="acc" style="border:0;opacity:.6"><div class="ic">+</div><div><div class="nm">Connect an account</div><div class="hd">Instagram · YouTube · Facebook · Threads · X · TikTok — coming in a later version</div></div></div>`);
+  $$('[data-ch]').forEach(b=>b.onclick=()=>{st.channel=b.dataset.ch;store.set('vl.ch',st.channel);st.series='all';st.race=null;closeSheet();render();});
+};
 
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isAndroidApp=/ViralensAndroid/.test(navigator.userAgent);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone||isAndroidApp;
 let deferred=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').style.display='';});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!isAndroidApp)$('#installBtn').style.display='';});
 if(isIOS&&!standalone)$('#installBtn').style.display='';
 $('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').style.display='none';return;}sheet(installHelp());};
 function installHelp(){return `<h3>Install Viralens</h3><p style="margin-top:6px">${isIOS?'On iPhone / iPad (in Safari):':'In Chrome or Edge:'}</p><ol>${isIOS
@@ -712,9 +806,9 @@ function installHelp(){return `<h3>Install Viralens</h3><p style="margin-top:6px
  :'<li>Tap the <b>install icon</b> in the address bar, or the ⋮ menu.</li><li>Choose <b>Install app</b> / <b>Add to Home screen</b>.</li>'}</ol><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="closeSheet()">Got it</button><a class="btn ghost" href="install.html" target="_blank">All devices guide</a></div>`;}
 $('#infoBtn').onclick=()=>{const d=D()||{};
   sheet(`<button class="ibtn x" onclick="closeSheet()"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3>Viralens <span class="beta">BETA</span></h3><p style="margin:4px 0 12px">See what goes viral — and why. Data refreshes through the day; the app updates itself when a new version ships.</p>
+  <h3>Viralens <span class="beta">BETA</span></h3><p style="margin:4px 0 12px">See what goes viral — and why. Data refreshes 4 times a day; the app updates itself when a new version ships.</p>
   <div class="kv"><span>App version</span><b>v${APP_VERSION}</b></div>
-  <div class="kv"><span>Data refreshed</span><b>${d.updated?new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—'}</b></div>
+  <div class="kv"><span>Data updated</span><b>${d.updated?new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—'}</b></div>
   <div class="kv"><span>Installed as app</span><b>${standalone?'Yes':'No'}</b></div>
   <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn" id="chkUpd">Check for update</button>
   ${standalone?'':'<button class="btn ghost" id="howInst">How to install</button>'}<button class="btn ghost" id="lockNow">Lock this device</button></div>`);

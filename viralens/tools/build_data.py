@@ -383,6 +383,10 @@ for pc in P:
     ks = [("ig:" if pl == "instagram" else "yt:") + str(v.get("id")) for pl, v in pc["platforms"].items() if pl in ("instagram", "youtube")]
     known = [today_per[k] for k in ks if k in today_per]
     pc["today"] = sum(known) if known else None
+    for pl, v in pc["platforms"].items():
+        if pl in ("instagram", "youtube"):
+            kk = ("ig:" if pl == "instagram" else "yt:") + str(v.get("id"))
+            v["today"] = today_per.get(kk)
 
 daily = []
 for i in range(13, -1, -1):
