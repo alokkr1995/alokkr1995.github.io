@@ -281,7 +281,7 @@ details summary::-webkit-details-marker{display:none}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='2.1.0';
+const APP_VERSION='2.1.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -709,7 +709,7 @@ if(isIOS&&!standalone)$('#installBtn').style.display='';
 $('#installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').style.display='none';return;}sheet(installHelp());};
 function installHelp(){return `<h3>Install Viralens</h3><p style="margin-top:6px">${isIOS?'On iPhone / iPad (in Safari):':'In Chrome or Edge:'}</p><ol>${isIOS
  ?'<li>Tap <b>Share</b> (square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>'
- :'<li>Tap the <b>install icon</b> in the address bar, or the ⋮ menu.</li><li>Choose <b>Install app</b> / <b>Add to Home screen</b>.</li>'}</ol><div style="margin-top:18px"><button class="btn" onclick="closeSheet()">Got it</button></div>`;}
+ :'<li>Tap the <b>install icon</b> in the address bar, or the ⋮ menu.</li><li>Choose <b>Install app</b> / <b>Add to Home screen</b>.</li>'}</ol><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="closeSheet()">Got it</button><a class="btn ghost" href="install.html" target="_blank">All devices guide</a></div>`;}
 $('#infoBtn').onclick=()=>{const d=D()||{};
   sheet(`<button class="ibtn x" onclick="closeSheet()"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h3>Viralens <span class="beta">BETA</span></h3><p style="margin:4px 0 12px">See what goes viral — and why. Data refreshes through the day; the app updates itself when a new version ships.</p>

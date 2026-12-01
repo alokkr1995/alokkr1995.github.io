@@ -1,10 +1,10 @@
 /* Viralens service worker — bump VERSION on every release so installed apps update */
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 const SHELL = `viralens-shell-${VERSION}`;
 const RUNTIME = 'viralens-runtime';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './favicon.png',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon-180.png', './icons/logo.svg'
+  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/icon-180.png', './icons/logo.svg', './install.html'
 ];
 
 self.addEventListener('install', e => {
