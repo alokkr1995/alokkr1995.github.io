@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAZAR</title>
+<meta name="description" content="All your channels in one place.">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NAZAR">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#09090A; --s1:#0D0D0E; --s2:#121213; --s3:#18181A;
+  --line:rgba(255,255,255,.065); --line2:rgba(255,255,255,.11);
+  --tx:#F3EFE7; --tx2:#A8A399; --tx3:#6E6A63;
+  --gold:#D2B47E; --gold2:#EBD9B0; --gold3:#9C7A45; --goldA:rgba(210,180,126,.12);
+  --up:#9FC9A4; --down:#D69A8E;
+  --serif:'Cormorant Garamond','Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hi:'Tiro Devanagari Hindi',serif;
+  --r:18px; --nav:64px;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(210,180,126,.07),transparent 60%),
+             radial-gradient(900px 500px at -10% 110%,rgba(210,180,126,.04),transparent 60%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{position:relative;z-index:1;display:flex;min-height:100dvh}
+
+/* ---------- Sidebar (desktop) ---------- */
+.side{display:none}
+@media(min-width:960px){
+  .side{display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;width:248px;flex:none;
+    padding:28px 18px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.012),transparent)}
+  .side .brand{margin:0 10px 36px}
+  .side nav{display:flex;flex-direction:column;gap:4px}
+  .side nav button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;color:var(--tx2);font-size:14px;letter-spacing:.01em;transition:.2s}
+  .side nav button:hover{color:var(--tx);background:rgba(255,255,255,.025)}
+  .side nav button.on{color:var(--tx);background:var(--goldA)}
+  .side nav button.on svg{color:var(--gold)}
+  .side .foot{margin-top:auto;padding:0 10px;font-size:11.5px;color:var(--tx3);line-height:1.7}
+  .bottom{display:none!important}
+  .top .brand{display:none}
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px var(--line2)}
+.brand b{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.32em;color:var(--tx)}
+.brand small{display:block;font-size:9.5px;letter-spacing:.28em;color:var(--tx3);text-transform:uppercase;margin-top:1px}
+
+/* ---------- Main ---------- */
+main{flex:1;min-width:0;padding:calc(var(--st) + 8px) 18px calc(var(--nav) + var(--sb) + 28px)}
+@media(min-width:960px){main{padding:28px 44px 60px}}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 18px}
+.top .acts{display:flex;gap:8px}
+.ibtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--s1);color:var(--tx2);transition:.2s}
+.ibtn:hover{color:var(--gold);border-color:var(--line2)}
+.ibtn.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.eyebrow{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--tx3)}
+.h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.005em;margin-top:8px}
+.h1 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--tx2);font-size:13px;margin-top:8px}
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sec-h h2{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.01em}
+.sec-h .link{font-size:12px;color:var(--gold);letter-spacing:.04em}
+
+.card{background:linear-gradient(180deg,var(--s1),var(--bg2));border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden}
+.card.pad{padding:20px}
+.hair{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:18px 0}
+
+/* Hero */
+.hero{padding:26px 22px 22px;margin-top:22px}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(210,180,126,.13),transparent 65%);pointer-events:none}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(52px,10vw,84px);line-height:1;letter-spacing:-.02em;margin-top:10px;
+  background:linear-gradient(180deg,#FFF7E6,#D9C49A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .row{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+.hero .row div{font-size:12px;color:var(--tx2)}
+.hero .row b{display:block;font-family:var(--serif);font-size:24px;font-weight:500;color:var(--tx);margin-bottom:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--tx2)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.pill.up{color:var(--up)}
+
+/* KPI grid */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.kpis{grid-template-columns:repeat(6,1fr)}}
+.kpi{padding:16px 16px 14px}
+.kpi .l{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3)}
+.kpi .v{font-family:var(--serif);font-size:30px;font-weight:500;margin-top:8px;line-height:1}
+.kpi .d{font-size:11.5px;color:var(--tx2);margin-top:6px}
+
+/* Chart */
+.chart{padding:18px 18px 10px}
+.chart{display:flex;flex-direction:column}.chart .cv{flex:1;min-height:200px;position:relative}.chart svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.legend{display:flex;gap:16px;font-size:11.5px;color:var(--tx2);margin-top:4px}
+.legend i{display:inline-block;width:14px;height:2px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);color:var(--tx2);background:var(--s1);transition:.2s;white-space:nowrap}
+.chip.on{color:#0A0907;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;font-weight:500}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+
+/* Grids */
+.g2{display:grid;gap:12px}
+@media(min-width:960px){.g2{grid-template-columns:1.55fr 1fr}}
+.g3{display:grid;gap:12px}
+@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}}
+
+/* Insights */
+.ins{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ins .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ins .v{font-size:14px;line-height:1.45;color:var(--tx)}
+.ins .n{font-family:var(--serif);font-size:22px;color:var(--tx2)}
+
+/* Post list */
+.posts{display:flex;flex-direction:column}
+.post{display:grid;grid-template-columns:auto 52px 1fr auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.post:last-child{border-bottom:0}
+.post .rk{font-family:var(--serif);font-size:18px;color:var(--tx3);width:20px;text-align:center}
+.post .th{width:52px;height:70px;border-radius:9px;background:var(--s3) center/cover;box-shadow:0 0 0 1px var(--line)}
+.post .t{font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .m{font-size:11.5px;color:var(--tx3);margin-top:5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.post .vw{text-align:right;font-family:var(--serif);font-size:22px;line-height:1}
+.post .vw small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--tx3);text-transform:uppercase;margin-top:4px}
+.pf{display:inline-flex;align-items:center;gap:5px}
+.pf svg{width:12px;height:12px}
+.list-card{padding:6px 16px}
+.post.norank{grid-template-columns:52px 1fr auto}
+
+/* Series bars */
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar .top2{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.bar .top2 span:last-child{color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar .tr{height:6px;border-radius:6px;background:rgba(255,255,255,.04);overflow:hidden}
+.bar .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold3),var(--gold2));transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.bar .meta{font-size:11px;color:var(--tx3);margin-top:6px}
+
+/* Channel cards */
+.ch{padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:.25s}
+.ch:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ch .nm{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.1}
+.ch .nm span{font-family:var(--hi);font-size:17px;color:var(--gold);margin-left:8px}
+.ch .tg{font-size:12px;color:var(--tx2)}
+.ch .stat{display:flex;gap:22px}
+.ch .stat div{font-size:11px;color:var(--tx3);letter-spacing:.08em;text-transform:uppercase}
+.ch .stat b{display:block;font-family:var(--serif);font-size:24px;color:var(--tx);letter-spacing:0;text-transform:none;font-weight:500}
+.ch.off{opacity:.55;cursor:default}
+.ch.off:hover{transform:none}
+
+.plat{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.plat:last-child{border-bottom:0}
+.plat .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--gold)}
+.plat .ic svg{width:19px;height:19px}
+.plat .nm{font-size:14px}
+.plat .hd{font-size:11.5px;color:var(--tx3);margin-top:3px}
+.plat .num{text-align:right;font-family:var(--serif);font-size:24px;line-height:1}
+.plat .num small{display:block;font-family:var(--sans);font-size:10px;color:var(--tx3);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
+.mini div{background:var(--s1);padding:12px}
+.mini span{font-size:10px;letter-spacing:.14em;color:var(--tx3);text-transform:uppercase}
+.mini b{display:block;font-family:var(--serif);font-size:20px;font-weight:500;margin-top:4px}
+
+/* Hours chart */
+.hrs{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:10px}
+.hrs .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.hrs .b i{width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--gold2),var(--gold3));opacity:.35;min-height:2px}
+.hrs .b.best i{opacity:1;box-shadow:0 0 18px rgba(210,180,126,.35)}
+.hrs .b span{font-size:10px;color:var(--tx3)}
+
+/* Earnings */
+.earn-big{font-family:var(--serif);font-size:clamp(48px,9vw,72px);line-height:1;margin-top:10px}
+.prog{margin-top:12px}
+.prog .tr{height:8px;border-radius:8px;background:rgba(255,255,255,.04);overflow:hidden;margin-top:8px}
+.prog .fl{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));border-radius:8px;animation:grow 1s both}
+.prog .row2{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2)}
+.empty{padding:26px 18px;text-align:center;color:var(--tx3);font-size:13px;line-height:1.6}
+
+/* Bottom nav (mobile) */
+.bottom{position:fixed;left:12px;right:12px;bottom:calc(10px + var(--sb));z-index:20;height:var(--nav);
+  display:flex;justify-content:space-around;align-items:center;border-radius:22px;
+  background:rgba(12,12,13,.78);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
+  border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.bottom button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;letter-spacing:.06em;color:var(--tx3);padding:8px 12px;transition:.2s}
+.bottom button.on{color:var(--gold)}
+.bottom svg.i{width:20px;height:20px}
+
+/* Toast / sheet */
+.toast{visibility:hidden;position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 26px);transform:translateX(-50%) translateY(20px);opacity:0;z-index:40;
+  display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;border-radius:16px;background:#141415;border:1px solid var(--line2);
+  box-shadow:0 18px 50px rgba(0,0,0,.7);font-size:13px;transition:.35s cubic-bezier(.2,.8,.2,1);pointer-events:none;white-space:nowrap}
+.toast.show{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+@media(min-width:960px){.toast{bottom:28px}}
+.btn{padding:9px 16px;border-radius:11px;font-size:12.5px;font-weight:500;color:#0A0907;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.btn.ghost{color:var(--tx);background:var(--s2);border:1px solid var(--line2);font-weight:400}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:50;opacity:0;pointer-events:none;transition:.3s}
+.sheet-bg.show{opacity:1;pointer-events:auto}
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:520px;margin:0 auto;background:#0E0E0F;border:1px solid var(--line2);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:22px 22px calc(26px + var(--sb));transform:translateY(105%);transition:.4s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{transform:none;visibility:visible}
+.sheet h3{font-family:var(--serif);font-weight:500;font-size:26px}
+.sheet p,.sheet li{font-size:13.5px;color:var(--tx2);line-height:1.65}
+.sheet ol{padding-left:18px;margin-top:10px}
+.sheet .grab{width:38px;height:4px;border-radius:4px;background:var(--line2);margin:-8px auto 16px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--tx2)}
+.kv b{color:var(--tx);font-weight:500}
+
+.fade{animation:fade .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--s1),var(--s3),var(--s1));background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .5s}
+.splash img{width:86px;height:86px;border-radius:22px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6;transform:scale(.97)}}
+.splash.hide{opacity:0;pointer-events:none}
+.muted{color:var(--tx3)}
+.right{text-align:right}
+select.sel{appearance:none;-webkit-appearance:none;font:inherit;font-size:12px;color:var(--tx2);background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:7px 30px 7px 13px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23A8A399' fill='none' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="splash" id="splash"><img src="icons/icon-192.png" alt=""></div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="icons/icon-192.png" alt=""><div><b>NAZAR</b><small>Channel Command</small></div></div>
+    <nav id="sideNav"></nav>
+    <div class="foot" id="sideFoot"></div>
+  </aside>
+
+  <main><div class="wrap">
+    <header class="top">
+      <div class="brand"><img src="icons/icon-192.png" alt=""><div><b>NAZAR</b></div></div>
+      <div style="flex:1"></div>
+      <div class="acts">
+        <button class="ibtn" id="installBtn" title="Install app" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></button>
+        <button class="ibtn" id="refreshBtn" title="Refresh"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
+        <button class="ibtn" id="infoBtn" title="About"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+      </div>
+    </header>
+    <div id="view"></div>
+  </div></main>
+</div>
+
+<nav class="bottom" id="bottomNav"></nav>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button class="btn" id="toastBtn">Update</button></div>
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+
+<script>
+const APP_VERSION = '1.0.0';
+const $ = s => document.querySelector(s);
+const ICONS = {
+  overview:'<path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+  channels:'<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/>',
+  content:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M10 9.5l4 2.5-4 2.5z"/>',
+  earnings:'<path d="M7 5h10M7 9h10M7 5c5 0 5 8 0 8l7 7"/>',
+};
+const PF = {
+  instagram:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+  youtube:'<svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="currentColor"/></svg>',
+  facebook:'<svg class="i" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>',
+};
+const TABS = [['overview','Overview'],['channels','Channels'],['content','Content'],['earnings','Earnings']];
+const st = { data:null, tab:(location.hash.slice(1)||'overview').split('/')[0], plat:'all', series:'all', sort:'newest', chart:'reach' };
+
+/* ---------- formatting ---------- */
+const nf = new Intl.NumberFormat('en-IN');
+function k(n){ if(n==null||isNaN(n)) return '—'; n=+n; const a=Math.abs(n);
+  if(a>=1e7) return (n/1e7).toFixed(a>=1e8?0:1).replace(/\.0$/,'')+'Cr';
+  if(a>=1e5) return (n/1e5).toFixed(a>=1e6?0:1).replace(/\.0$/,'')+'L';
+  if(a>=1e3) return (n/1e3).toFixed(a>=1e4?0:1).replace(/\.0$/,'')+'K';
+  return nf.format(Math.round(n)); }
+const inr = n => '₹' + nf.format(Math.round(n||0));
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(iso){ const d=(Date.now()-new Date(iso))/1000;
+  if(d<60) return 'just now'; if(d<3600) return Math.floor(d/60)+'m ago'; if(d<86400) return Math.floor(d/3600)+'h ago';
+  return Math.floor(d/86400)+'d ago'; }
+function dshort(iso){ return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+function greet(){ const h=new Date().getHours(); return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening'; }
+const icon = (n,cls='i') => `<svg class="${cls}" viewBox="0 0 24 24">${ICONS[n]}</svg>`;
+
+/* ---------- nav ---------- */
+function nav(){
+  $('#sideNav').innerHTML = TABS.map(([id,l])=>`<button data-t="${id}" class="${st.tab===id?'on':''}">${icon(id)}${l}</button>`).join('');
+  $('#bottomNav').innerHTML = TABS.map(([id,l])=>`<button data-t="${id}" class="${st.tab===id?'on':''}">${icon(id)}${l}</button>`).join('');
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
+}
+function go(t){ st.tab=t; history.replaceState(null,'','#'+t); nav(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ---------- data ---------- */
+async function load(manual){
+  const rb=$('#refreshBtn'); rb.classList.add('spin');
+  try{
+    const r = await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    const d = await r.json();
+    if(d && d.posts){ st.data=d; try{localStorage.setItem('nazar.data',JSON.stringify(d))}catch(e){} }
+  }catch(e){
+    if(!st.data){ try{ st.data=JSON.parse(localStorage.getItem('nazar.data')) }catch(_){} }
+    if(manual) toast('Offline — showing last saved data', null);
+  }
+  rb.classList.remove('spin');
+  render();
+  if(manual && st.data) toast('Updated · data from '+ago(st.data.updated), null);
+  $('#splash').classList.add('hide');
+}
+
+/* ---------- views ---------- */
+function render(){
+  const v=$('#view'); const d=st.data;
+  $('#sideFoot').innerHTML = d ? `Data refreshed<br><span style="color:var(--tx2)">${ago(d.updated)}</span><br><br>v${APP_VERSION}` : '';
+  if(!d){ v.innerHTML='<div class="sec"><div class="skel" style="width:40%"></div><div class="skel" style="margin-top:14px;height:120px"></div></div>'; return; }
+  v.innerHTML = ({overview,channels,content,earnings}[st.tab]||overview)(d);
+  v.firstElementChild && v.firstElementChild.classList.add('fade');
+  bind();
+}
+
+function postRow(p,i){
+  const eng = p.likes+p.comments+p.shares+p.saves;
+  return `<a class="post ${i==null?'norank':''}" href="${esc(p.url)}" target="_blank" rel="noopener">
+    ${i!=null?`<div class="rk">${i+1}</div>`:''}
+    <div class="th" style="background-image:url('${esc(p.thumb)}')"></div>
+    <div><div class="t">${esc(p.title)}</div>
+      <div class="m"><span class="pf">${PF[p.platform]}${p.platform==='instagram'?'Reel':'Short'}</span><span>${esc(p.series)}</span><span>${dshort(p.date)}</span>${eng?`<span>♥ ${k(p.likes)} · ↗ ${k(p.shares)}</span>`:''}</div></div>
+    <div class="vw">${k(p.views)}<small>views</small></div></a>`;
+}
+
+function areaChart(pts, key, W=600, H=200){
+  const P=8; if(!pts.length) return '';
+  const vals=pts.map(p=>p[key]); const max=Math.max(...vals,1);
+  const x=i=>P+i*(W-2*P)/Math.max(pts.length-1,1), y=v=>H-24-(v/max)*(H-44);
+  let line='',area='';
+  pts.forEach((p,i)=>{ const X=x(i),Y=y(p[key]);
+    if(i===0){line=`M${X},${Y}`;} else { const X0=x(i-1),Y0=y(pts[i-1][key]),cx=(X0+X)/2; line+=` C${cx},${Y0} ${cx},${Y} ${X},${Y}`; } });
+  area = line+` L${x(pts.length-1)},${H-24} L${x(0)},${H-24} Z`;
+  const labels = pts.map((p,i)=> (i%Math.ceil(pts.length/(W<500?4:6))===0||i===pts.length-1)?`<text x="${x(i)}" y="${H-6}" fill="#6E6A63" font-size="10" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}" font-family="Inter">${dshort(p.date)}</text>`:'').join('');
+  const mi = vals.indexOf(max);
+  const grid=[.25,.5,.75,1].map(f=>`<line x1="${P}" x2="${W-P}" y1="${y(max*f)}" y2="${y(max*f)}" stroke="rgba(255,255,255,.05)" stroke-dasharray="2 5"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}">
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2B47E" stop-opacity=".35"/><stop offset="1" stop-color="#D2B47E" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#9C7A45"/><stop offset="1" stop-color="#F3E2BC"/></linearGradient></defs>
+    ${grid}<path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="url(#gl)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <circle cx="${x(mi)}" cy="${y(max)}" r="4" fill="#F3E2BC"/><text x="${Math.min(Math.max(x(mi),40),W-40)}" y="${y(max)-10}" fill="#EBD9B0" font-size="11" text-anchor="middle" font-family="Inter">${k(max)}</text>
+    ${labels}</svg>`;
+}
+
+function overview(d){
+  const t=d.totals, kl=d.channels[0], ig=kl.platforms.instagram, yt=kl.platforms.youtube;
+  const top=[...d.posts].sort((a,b)=>b.views-a.views).slice(0,5);
+  const eng = t.views? ((t.likes+t.comments+t.shares+t.saves)/t.views*100):0;
+  return `<section>
+    <div class="eyebrow">${greet()}, Alok</div>
+    <h1 class="h1">Your empire, <em>at a glance.</em></h1>
+    <div class="sub">${d.channels.filter(c=>c.status==='live').length} live channel · ${t.posts} posts tracked · refreshed ${ago(d.updated)}</div>
+
+    <div class="card hero">
+      <div class="eyebrow">Total audience</div>
+      <div class="big">${nf.format(t.followers)}</div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="pill up"><span class="dot"></span>+${k(ig.gained30)} followers · 30 days</span>
+        <span class="pill">${k(t.views7d)} views this week</span>
+      </div>
+      <div class="hair"></div>
+      <div class="row">
+        <div><b>${k(ig.followers)}</b>Instagram</div>
+        <div><b>${k(yt.subscribers)}</b>YouTube</div>
+        <div><b>${k(t.views)}</b>Views · 30d</div>
+        <div><b>${inr(t.earnings)}</b>Earnings</div>
+      </div>
+    </div>
+
+    <div class="sec kpis">
+      ${kpi('Views · 30d',k(t.views),'IG + YouTube')}
+      ${kpi('Reach · 30d',k(ig.reach30),'unique accounts')}
+      ${kpi('Likes',k(t.likes),'all platforms')}
+      ${kpi('Shares',k(t.shares),'Instagram')}
+      ${kpi('Saves',k(t.saves),'Instagram')}
+      ${kpi('Engagement',eng.toFixed(1)+'%','per view')}
+    </div>
+
+    <div class="sec g2">
+      <div class="card chart">
+        <div class="sec-h" style="margin-bottom:6px"><h2>Momentum</h2>
+          <div class="tabs"><button class="chip ${st.chart==='reach'?'on':''}" data-chart="reach">Reach</button><button class="chip ${st.chart==='followers'?'on':''}" data-chart="followers">New followers</button></div></div>
+        <div class="cv" id="cv"></div>
+        <div class="legend"><span><i style="background:var(--gold)"></i>Instagram · daily</span><span class="muted">Instagram reports the last 1–2 days late</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${d.insights.map(x=>`<div class="card ins"><div class="k">${esc(x.k)}</div><div class="v">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.v)}</a>`:esc(x.v)}</div>${x.n!=null?`<div class="n">${k(x.n)}</div>`:''}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Top performers</h2><button class="link" data-go="content">See all →</button></div>
+      <div class="card list-card"><div class="posts">${top.map(postRow).join('')}</div></div>
+    </div>
+  </section>`;
+}
+const kpi=(l,v,d)=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+
+function channels(d){
+  const live=d.channels[0], ig=live.platforms.instagram, yt=live.platforms.youtube;
+  const maxV=Math.max(...live.series.map(s=>s.views),1);
+  const hrs=live.hours||[]; const maxH=Math.max(...hrs.map(h=>h.avg),1);
+  const bestH = (d.insights.find(i=>i.k.startsWith('Best posting'))||{}).v||'';
+  const bestHour = parseInt(bestH);
+  return `<section>
+    <div class="eyebrow">Channels</div>
+    <h1 class="h1">Every page, <em>one view.</em></h1>
+    <div class="sec g3">
+      ${d.channels.map(c=>c.status==='live'
+        ? `<div class="card ch"><div><div class="nm">${esc(c.name)}<span>${esc(c.native)}</span></div><div class="tg">${esc(c.tagline)}</div></div>
+            <div class="stat"><div><b>${k(ig.followers+yt.subscribers)}</b>Audience</div><div><b>${k(ig.views30+yt.views)}</b>Views</div></div>
+            <span class="pill"><span class="dot"></span>Live · Instagram, YouTube</span></div>`
+        : `<div class="card ch off"><div><div class="nm">${esc(c.name)}</div><div class="tg">${esc(c.tagline)}</div></div>
+            <div class="tg">${Object.values(c.handles||{}).map(esc).join(' · ')||'&nbsp;'}</div>
+            <span class="pill">${c.status==='setting up'?'Setting up':'Not connected yet'}</span></div>`).join('')}
+    </div>
+
+    <div class="sec g2">
+      <div class="card pad">
+        <div class="sec-h"><h2>The Katha Lok <span style="font-family:var(--hi);color:var(--gold);font-size:17px">कथालोक</span></h2></div>
+        <a class="plat" href="${ig.url}" target="_blank" rel="noopener"><div class="ic">${PF.instagram}</div><div><div class="nm">Instagram</div><div class="hd">${esc(ig.handle)} · ${ig.posts} posts</div></div><div class="num">${k(ig.followers)}<small>followers</small></div></a>
+        <div class="mini"><div><span>Views 30d</span><b>${k(ig.views30)}</b></div><div><span>Reach</span><b>${k(ig.reach30)}</b></div><div><span>Comments</span><b>${k(ig.comments30)}</b></div>
+          <div><span>Likes</span><b>${k(ig.likes30)}</b></div><div><span>Shares</span><b>${k(ig.shares30)}</b></div><div><span>Saves</span><b>${k(ig.saves30)}</b></div></div>
+        <div style="height:8px"></div>
+        <a class="plat" href="${yt.url}" target="_blank" rel="noopener"><div class="ic">${PF.youtube}</div><div><div class="nm">YouTube</div><div class="hd">${esc(yt.handle)} · ${yt.videos} videos · ${k(yt.views)} views</div></div><div class="num">${k(yt.subscribers)}<small>subscribers</small></div></a>
+        <div class="plat"><div class="ic">${PF.facebook}</div><div><div class="nm">Facebook</div><div class="hd">Kathalok page · not tracked yet</div></div><div class="num muted">—</div></div>
+      </div>
+      <div class="card pad">
+        <div class="sec-h"><h2>Best time to post</h2></div>
+        <div class="sub" style="margin-top:-6px">Typical (median) Instagram views by posting hour, IST</div>
+        <div class="hrs">${Array.from({length:24},(_,h)=>{const o=hrs.find(x=>x.hour===h);return o?`<div class="b ${h===bestHour?'best':''}" title="${h}:00 · ${o.posts} posts · avg ${k(o.avg)}"><i style="height:${Math.max(4,o.avg/maxH*100)}%"></i><span>${h}</span></div>`:'';}).join('')}</div>
+        <div class="hair"></div>
+        <div class="ins" style="padding:0"><div class="k">Sweet spot</div><div class="v">${esc(bestH)}</div><div class="sub" style="margin-top:0">Based on median views, so one viral reel doesn't skew it.</div></div>
+      </div>
+    </div>
+
+    <div class="sec card pad">
+      <div class="sec-h"><h2>Series ranking</h2><span class="muted" style="font-size:12px">total views · all platforms</span></div>
+      <div class="bars">${live.series.filter(s=>s.name!=='Other').map((s,i)=>`<div class="bar">
+        <div class="top2"><span>${i+1}. ${esc(s.name)}</span><span>${k(s.views)}</span></div>
+        <div class="tr"><div class="fl" style="width:${Math.max(1.5,s.views/maxV*100)}%;animation-delay:${i*60}ms"></div></div>
+        <div class="meta">${s.posts} posts · avg ${k(s.avg)} / post · ${k(s.shares)} shares · ${k(s.saves)} saves</div></div>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function content(d){
+  const ser=[...new Set(d.posts.map(p=>p.series))].sort();
+  let ps=d.posts.filter(p=>(st.plat==='all'||p.platform===st.plat)&&(st.series==='all'||p.series===st.series));
+  const sorts={newest:(a,b)=>b.date.localeCompare(a.date),views:(a,b)=>b.views-a.views,engagement:(a,b)=>(b.likes+b.comments+b.shares+b.saves)-(a.likes+a.comments+a.shares+a.saves)};
+  ps.sort(sorts[st.sort]);
+  const tv=ps.reduce((s,p)=>s+p.views,0);
+  return `<section>
+    <div class="eyebrow">Content</div>
+    <h1 class="h1">Every reel, <em>measured.</em></h1>
+    <div class="sub">${ps.length} posts · ${k(tv)} views</div>
+    <div class="sec">
+      <div class="filters">
+        <div class="chips">${[['all','All'],['instagram','Instagram'],['youtube','YouTube']].map(([v,l])=>`<button class="chip ${st.plat===v?'on':''}" data-plat="${v}">${l}</button>`).join('')}</div>
+        <select class="sel" id="serSel"><option value="all">All series</option>${ser.map(s=>`<option ${st.series===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
+        <select class="sel" id="sortSel">${[['newest','Newest'],['views','Most views'],['engagement','Most engagement']].map(([v,l])=>`<option value="${v}" ${st.sort===v?'selected':''}>${l}</option>`).join('')}</select>
+      </div>
+      <div class="card list-card"><div class="posts">${ps.length?ps.map(p=>postRow(p,null)).join(''):'<div class="empty">Nothing here yet.</div>'}</div></div>
+    </div>
+  </section>`;
+}
+
+function earnings(d){
+  const e=d.earnings;
+  const plats=['youtube','instagram','facebook','brand deals'];
+  return `<section>
+    <div class="eyebrow">Earnings</div>
+    <h1 class="h1">What the work <em>returns.</em></h1>
+    <div class="card hero">
+      <div class="eyebrow">Total earned</div>
+      <div class="earn-big">${inr(e.total)}</div>
+      <div class="hair"></div>
+      <div class="row">${plats.map(p=>`<div><b>${inr(e.byPlatform[p]||0)}</b>${p[0].toUpperCase()+p.slice(1)}</div>`).join('')}</div>
+    </div>
+    <div class="sec g2">
+      <div class="card pad">
+        <div class="sec-h"><h2>Road to monetisation</h2></div>
+        ${e.milestones.map(m=>`<div style="margin-bottom:18px"><div class="sub" style="margin:0 0 4px;color:var(--tx)">${esc(m.label)}</div>
+          ${m.items.map(it=>`<div class="prog"><div class="row2"><span>${esc(it.label)}</span><span>${nf.format(it.have)} / ${nf.format(it.need)}</span></div>
+          <div class="tr"><div class="fl" style="width:${Math.min(100,it.have/it.need*100)}%"></div></div></div>`).join('')}</div>`).join('')}
+        <div class="sub">YouTube also needs Shorts watch-volume in the last 90 days alongside subscribers. Instagram and Facebook income for this channel will most likely come from brand deals.</div>
+      </div>
+      <div class="card pad">
+        <div class="sec-h"><h2>Ledger</h2></div>
+        ${e.entries.length?e.entries.map(x=>`<div class="kv"><span>${esc(x.date)} · ${esc(x.platform)}${x.note?' · '+esc(x.note):''}</span><b>${inr(x.amount)}</b></div>`).join('')
+          :`<div class="empty">No earnings logged yet.<br>When money comes in — a brand deal, AdSense, anything — just tell Claude and it will appear here.</div>`}
+      </div>
+    </div>
+  </section>`;
+}
+
+function bind(){
+  const cv=$('#cv'); if(cv && st.data){ const draw=()=>{cv.innerHTML=areaChart(st.data.channels[0].platforms.instagram.trend, st.chart, Math.max(cv.clientWidth,280), Math.max(cv.clientHeight,200));}; draw(); }
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  document.querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>{st.chart=b.dataset.chart;render()});
+  document.querySelectorAll('[data-plat]').forEach(b=>b.onclick=()=>{st.plat=b.dataset.plat;render()});
+  const s1=$('#serSel'); if(s1) s1.onchange=e=>{st.series=e.target.value;render()};
+  const s2=$('#sortSel'); if(s2) s2.onchange=e=>{st.sort=e.target.value;render()};
+}
+
+/* ---------- toast & sheet ---------- */
+let toastT;
+function toast(msg, action, label='Update'){
+  $('#toastMsg').textContent=msg; const b=$('#toastBtn');
+  b.style.display=action?'':'none'; b.textContent=label; b.onclick=action;
+  $('#toast').classList.add('show'); clearTimeout(toastT);
+  if(!action) toastT=setTimeout(()=>$('#toast').classList.remove('show'),2600);
+}
+function sheet(html){ $('#sheetBody').innerHTML=html; $('#sheet').classList.add('show'); $('#sheetBg').classList.add('show'); }
+function closeSheet(){ $('#sheet').classList.remove('show'); $('#sheetBg').classList.remove('show'); }
+$('#sheetBg').onclick=closeSheet;
+
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').style.display='';});
+if(isIOS && !standalone) $('#installBtn').style.display='';
+$('#installBtn').onclick=async()=>{
+  if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; $('#installBtn').style.display='none'; return; }
+  sheet(installHelp());
+};
+function installHelp(){
+  return `<h3>Install NAZAR</h3>
+  <p style="margin-top:6px">${isIOS?'On iPhone / iPad (open this link in Safari):':'In Chrome or Edge:'}</p>
+  <ol>${isIOS?'<li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. NAZAR now opens full-screen like any app.</li>'
+    :'<li>Tap the <b>install icon</b> in the address bar, or open the ⋮ menu.</li><li>Choose <b>Install app</b> / <b>Add to Home screen</b>.</li><li>NAZAR gets its own icon and window.</li>'}</ol>
+  <div style="margin-top:18px"><button class="btn" onclick="closeSheet()">Got it</button></div>`;
+}
+$('#infoBtn').onclick=()=>{
+  const d=st.data||{};
+  sheet(`<h3>NAZAR <span style="color:var(--gold);font-family:var(--hi);font-size:20px">नज़र</span></h3>
+  <p style="margin:4px 0 12px">Your channels, watched over. Data refreshes automatically through the day; the app updates itself when a new version ships.</p>
+  <div class="kv"><span>App version</span><b>v${APP_VERSION}</b></div>
+  <div class="kv"><span>Data refreshed</span><b>${d.updated?new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—'}</b></div>
+  <div class="kv"><span>Installed as app</span><b>${standalone?'Yes':'No'}</b></div>
+  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+    <button class="btn" id="chkUpd">Check for update</button>
+    ${standalone?'':'<button class="btn ghost" onclick="$(\'#sheetBody\').innerHTML=installHelp()">How to install</button>'}
+    <button class="btn ghost" onclick="closeSheet()">Close</button></div>`);
+  $('#chkUpd').onclick=checkUpdate;
+};
+$('#refreshBtn').onclick=()=>load(true);
+
+/* ---------- auto-update ---------- */
+let reg;
+async function checkUpdate(){
+  try{
+    const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}); const v=await r.json();
+    if(reg) await reg.update();
+    if(v.version && v.version!==APP_VERSION){ closeSheet(); toast('New version v'+v.version+' is ready', applyUpdate); }
+    else toast('You have the latest version', null);
+  }catch(e){ toast('Could not check — are you offline?', null); }
+}
+function applyUpdate(){
+  if(reg && reg.waiting){ reg.waiting.postMessage('SKIP_WAITING'); }
+  else location.reload();
+}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(r=>{
+    reg=r;
+    const watch=w=>w&&w.addEventListener('statechange',()=>{ if(w.state==='installed' && navigator.serviceWorker.controller) toast('A new version of NAZAR is ready', applyUpdate); });
+    if(r.waiting && navigator.serviceWorker.controller) toast('A new version of NAZAR is ready', applyUpdate);
+    r.addEventListener('updatefound',()=>watch(r.installing));
+    setInterval(()=>r.update(), 30*60*1000);
+  });
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!reloaded){ reloaded=true; location.reload(); } });
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ load(false); reg&&reg.update(); } });
+setInterval(()=>load(false), 15*60*1000);
+
+window.addEventListener('hashchange',()=>{const t=location.hash.slice(1)||'overview'; if(t!==st.tab){st.tab=t;nav();render();}});
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(()=>{const cv=$('#cv'); if(cv) bind();},150);});
+nav(); load(false);
+</script>
+</body>
+</html>

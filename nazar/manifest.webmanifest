@@ -1,0 +1,23 @@
+{
+  "id": "/nazar/",
+  "name": "NAZAR — Channel Command",
+  "short_name": "NAZAR",
+  "description": "All your channels — followers, views, earnings and top content — in one place.",
+  "start_url": "/nazar/?source=app",
+  "scope": "/nazar/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "categories": ["business", "productivity", "social"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Content", "url": "/nazar/#content", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Earnings", "url": "/nazar/#earnings", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
