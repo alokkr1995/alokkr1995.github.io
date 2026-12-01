@@ -1,0 +1,66 @@
+name: Build Viralens APK
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ "android/**", ".github/workflows/viralens-apk.yml" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Restore signing key (kept between builds so updates install over the old app)
+        uses: actions/cache@v4
+        with:
+          path: ~/.viralens-signing
+          key: viralens-signing-v1
+
+      - name: Prepare signing key
+        env:
+          KS_B64: ${{ secrets.VIRALENS_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.VIRALENS_KEY_PASS }}
+        run: |
+          mkdir -p ~/.viralens-signing
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > ~/.viralens-signing/release.keystore
+            echo "$KS_PASS" > ~/.viralens-signing/pass
+          elif [ ! -f ~/.viralens-signing/release.keystore ]; then
+            head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9 > ~/.viralens-signing/pass
+            keytool -genkeypair -keystore ~/.viralens-signing/release.keystore -alias viralens -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$(cat ~/.viralens-signing/pass)" -keypass "$(cat ~/.viralens-signing/pass)" -dname "CN=Viralens, O=Viralens, C=IN"
+          fi
+          echo "VIRALENS_KEYSTORE=$HOME/.viralens-signing/release.keystore" >> "$GITHUB_ENV"
+          echo "::add-mask::$(cat ~/.viralens-signing/pass)"
+          echo "VIRALENS_KEY_PASS=$(cat ~/.viralens-signing/pass)" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        working-directory: android
+        run: gradle assembleRelease --stacktrace
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk Viralens.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: viralens-build-${{ github.run_number }}
+          name: Viralens for Android (build ${{ github.run_number }})
+          body: "Install on Android: open this page on the phone, tap Viralens.apk, allow Chrome to install unknown apps, Install. Updates to the app's content arrive by themselves; a new APK is only needed for app-shell changes."
+          files: Viralens.apk
+          make_latest: true
