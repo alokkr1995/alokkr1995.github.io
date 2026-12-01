@@ -1,5 +1,5 @@
 /* Viralens service worker — bump VERSION on every release so installed apps update */
-const VERSION = '3.0.0';
+const VERSION = '4.0.0';
 const SHELL = `viralens-shell-${VERSION}`;
 const RUNTIME = 'viralens-runtime';
 const ASSETS = [

@@ -9,7 +9,12 @@ RAW_DIR (any missing file is skipped):
   ig_posts.json     raw vidiq_instagram_my_post_analytics (mediaType=all) result  -> lifetime views/likes/... per post
   ig_reels.json     raw vidiq_instagram_my_post_analytics (default reels) result   -> watch %, skip rate, duration
   yt.json           {"channel":{...},"videos":[[id,publishedAt,views,likes,comments,title],...]}
-  earnings.json     {"entries":[{"date","platform","amount","note"}]}
+  earnings.json     {"entries":[{"date","platform","amount","source","note"}]}
+  yt_daily.json     {"rows":[[day,views,subsGained,subsLost,minutesWatched,likes,comments],...],"split":{"shorts":[views,minutes],"long":[views,minutes]},"long":[[id,date,views,likes,comments,title],...]}
+  comments.json     {"youtube":[vidiq_video_comments threads],"instagram":{"<shortcode>":"<vidiq_instagram_comment_list text>"}}
+  brands.json       {"items":[{"from","subject","date","snippet","url"}]}   (Gmail, brand / collab mail only)
+  ads.json          {"connected":bool,"spent","impressions","reach","clicks","campaigns":[...]}
+  (yt_daily/comments/brands/ads are cached in tools/extras.enc.json, so a run may skip them)
   post_log.csv      (local only) Kathalok post log: reel ids + links per platform
   scripts.json      (local only) [{"key","date","src","mtime","text"}] script candidates from E:
   hourly_performance.csv (local only, used once to seed history)
@@ -440,6 +445,49 @@ def foll_at(platform, before):
 f_ig0, f_yt0 = foll_at("instagram", midnight.isoformat()), foll_at("youtube", midnight.isoformat())
 prev = [s for s in hist["snapshots"] if s["t"] < midnight.isoformat()]
 
+# ---------------- extras: YouTube analytics, comments, brand mail, ads (cached between runs) ----------------
+ext_path = os.path.join(TOOLS, "extras.enc.json")
+extras = {}
+if os.path.exists(ext_path):
+    try:
+        extras = dec(rj(ext_path))
+    except Exception as e:
+        print("WARN: could not decrypt extras:", e)
+for name in ("yt_daily", "comments", "brands", "ads", "connect"):
+    v = rj(os.path.join(RAW, name + ".json"))
+    if v is not None:
+        v["_at"] = NOW.isoformat()
+        extras[name] = v
+wj(ext_path, enc(extras))
+
+by_ig = {v["id"]: pc for pc in P for pl, v in pc["platforms"].items() if pl == "instagram" and v.get("id")}
+by_yt = {v["id"]: pc for pc in P for pl, v in pc["platforms"].items() if pl == "youtube" and v.get("id")}
+comments_out = []
+cm = extras.get("comments") or {}
+for t in cm.get("youtube", []):
+    top = t.get("topComment") or {}
+    if top.get("byChannelOwner"):
+        continue
+    pc = by_yt.get(t.get("videoId"))
+    comments_out.append({"platform": "youtube", "piece": pc["id"] if pc else None, "post": (pc or {}).get("title") or t.get("videoTitle"),
+        "author": top.get("author"), "text": top.get("text", "").replace("&quot;", '"').replace("&#39;", "'").replace("&amp;", "&"),
+        "likes": top.get("likeCount", 0), "date": top.get("publishedAt"), "replies": t.get("replyCount", 0),
+        "replied": any(r.get("byChannelOwner") for r in t.get("replies", [])),
+        "reply": next((r.get("text", "").replace("&quot;", '"') for r in t.get("replies", []) if r.get("byChannelOwner")), None),
+        "url": "https://www.youtube.com/watch?v=%s&lc=%s" % (t.get("videoId"), t.get("commentId"))})
+CM_RE = re.compile(r'^- "(.*)" \((\d+) likes, (\d+) replies, (\d{4}-\d\d-\d\d)(, liked by creator)?\)\s*$')
+for code, txt in (cm.get("instagram") or {}).items():
+    pc = by_ig.get(code)
+    for line in str(txt).splitlines():
+        m = CM_RE.match(line.strip())
+        if not m:
+            continue
+        comments_out.append({"platform": "instagram", "piece": pc["id"] if pc else None, "post": (pc or {}).get("title"),
+            "author": None, "text": m.group(1), "likes": int(m.group(2)), "date": m.group(4), "replies": int(m.group(3)),
+            "replied": int(m.group(3)) > 0, "liked": bool(m.group(5)), "url": "https://www.instagram.com/reel/%s/" % code})
+comments_out.sort(key=lambda c: c["date"] or "", reverse=True)
+ytd = extras.get("yt_daily") or {}
+
 data = {
     "app": "Viralens", "updated": NOW.isoformat(), "user": "Alok",
     "channels": [
@@ -486,6 +534,11 @@ data = {
                  "milestones": [{"label": "YouTube · fan-funding tier", "have": foll_yt, "need": 500},
                                 {"label": "YouTube · ad-revenue tier", "have": foll_yt, "need": 1000}]},
     "scripts": {k: v for k, v in catalog["scripts"].items() if k in pieces},
+    "ytDaily": [{"date": r[0], "views": r[1], "subsGained": r[2], "subsLost": r[3], "minutes": r[4], "likes": r[5], "comments": r[6]} for r in ytd.get("rows", [])],
+    "ytSplit": ytd.get("split"), "ytLong": ytd.get("long", []), "ytDailyAt": ytd.get("_at"),
+    "comments": comments_out, "commentsAt": cm.get("_at"),
+    "brands": (extras.get("brands") or {}).get("items", []), "brandsAt": (extras.get("brands") or {}).get("_at"),
+    "ads": extras.get("ads"), "connect": extras.get("connect") or {},
 }
 
 wj(cat_path, enc(catalog))
