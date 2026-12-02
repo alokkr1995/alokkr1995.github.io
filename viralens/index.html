@@ -630,6 +630,9 @@ body.editing .wg-out>*{animation:wgout .26s ease-in forwards!important}
 .kpis .kpi{padding:12px 14px}.kpis .kpi .n{font-size:20px}
 .ibtn.cust{display:grid;place-items:center;padding:0}.ibtn.cust svg{width:18px;height:18px;display:block;margin:0}
 body.flipping [data-wg]>*{animation:none!important}
+
+.tiles .tile.lead,.kpis .kpi.lead{flex-basis:calc((100% - (var(--cols) - 1)*var(--gp))/var(--cols)*var(--span) + (var(--span) - 1)*var(--gp))!important;flex-grow:0!important}
+.tiles .tile:not(.lead),.kpis .kpi:not(.lead){flex-grow:0!important}
 </style>
 </head>
 <body>
@@ -672,7 +675,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.4.0';
+const APP_VERSION='5.5.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -1085,7 +1088,9 @@ function layoutGroups(){const w=innerWidth;
   const MAX={big:w<700?2:w<1100?2:4,mid:w<700?2:w<1100?3:4,kpis:w<700?2:w<1100?3:6,wrow:w<980?1:2};
   $$('#view .tiles,#view .kpis,#view .wrow').forEach(g=>{const kind=g.classList.contains('kpis')?'kpis':g.classList.contains('wrow')?'wrow':g.classList.contains('tbig')?'big':'mid';
     const n=[...g.querySelectorAll(':scope>.wg>*:first-child,:scope>.tile,:scope>.kpi,:scope>.card')].filter(x=>!x.classList.contains('wx')).length;
-    if(!n)return;const mx=MAX[kind];const rows=Math.ceil(n/mx);g.style.setProperty('--cols',Math.ceil(n/rows));});}
+    if(!n)return;const mx=MAX[kind];const rows=Math.ceil(n/mx);const cols=Math.ceil(n/rows);g.style.setProperty('--cols',cols);
+    const items=[...g.querySelectorAll(':scope>.wg>*:first-child,:scope>.tile,:scope>.kpi,:scope>.card')];items.forEach(x=>x.classList.remove('lead'));
+    const extra=cols*rows-n;if(extra>0&&kind!=='wrow'&&items[0]){items[0].classList.add('lead');items[0].style.setProperty('--span',extra+1);}});}
 let FLIP_ON=false;
 function flipRender(fn){
   const before={};$$('#view [data-wg]').forEach(w=>{const el=w.firstElementChild;if(el)before[w.dataset.wg]=el.getBoundingClientRect();});
@@ -1213,10 +1218,10 @@ dash(){
       ${W('k-shares','Shares',kpi('Shares',k(h.shares),pl==='youtube'?'not reported':'tap for top posts',{k:'metric',m:'shares'},'share'))}
       ${W('k-eng','Engagement',kpi('Engagement',eng==null?'—':eng.toFixed(1)+'%','interactions ÷ views',{k:'metric',m:'eng'},'spark'))}
     </div>
-    <div class="sec g2 wrow">${W('c-daily','Chart: views per day',chartCard('daily'))}${pl==='youtube'?W('c-yt','Chart: YouTube views per day',chartCard('ytviews')):W('c-fol','Chart: new followers per day',chartCard('fgain'))}</div>
     ${(pl==='all'||pl==='instagram')&&SPL()?W('stories','Instagram stories card',`<div class="sec">${storiesCard()}</div>`):''}
     ${W('top','Top posts',sec('Top posts',rail(top,{ranked:true}),more('See all',{k:'metric',m:'views'})))}
     ${W('latest','Latest posts',sec('Latest posts',rail(latest,{today:true}),`<button class="link" data-t="content">All posts ${icon('chev')}</button>`))}
+    <div class="sec g2 wrow">${W('c-daily','Chart: views per day',chartCard('daily'))}${pl==='youtube'?W('c-yt','Chart: YouTube views per day',chartCard('ytviews')):W('c-fol','Chart: new followers per day',chartCard('fgain'))}</div>
     ${pl!=='instagram'&&pl!=='facebook'&&longs.length?W('longs','YouTube long videos',sec('Long videos',`<div class="rail">${longs.map(ytPoster).join('')}</div>`,more('All',{k:'library'}))):''}
     <div class="sec g2 wrow">
       ${W('series','Series ranking',`<div class="card pad"><div class="sec-h"><h2>Series ranking</h2><span class="muted s">total views · tap one</span></div>
