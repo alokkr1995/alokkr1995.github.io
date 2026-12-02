@@ -671,29 +671,22 @@ body.flipping [data-wg]>*{animation:none!important}
   .dashsec>[data-wg="top"]{order:2}.dashsec>.tmid{order:3}.dashsec>.kpis{order:4}.dashsec>[data-wg="latest"]{order:5}
 }
 
-/* ---- v5.7: compact phone header, first screen always ends cleanly ---- */
-.tile .brk{margin-top:auto}.tile .spk+.brk{margin-top:0}
-.tile.ffspk .spk{display:block!important;flex:1 1 0;min-height:44px;position:relative}
-.tile.ffspk .spk svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - var(--g2));max-height:90px}
-.uw{font-style:normal}.fffit .poster{width:var(--pw)!important}
-.fffit.fill .poster{flex:1 1 0;width:auto!important;min-width:0}.fffit.fill .poster .ph{aspect-ratio:auto;height:var(--ph)}
-.fffit.nocap .poster .pt,.fffit.nocap .poster .pd{display:none}
-.tbig.ffsnug .tile{min-height:0!important;padding-top:var(--g2)!important;padding-bottom:var(--g2)!important}
-.tbig.ffsnug .tile .n{margin-top:var(--g1)!important}.tbig.ffsnug3 .tile .brk{gap:2px}.tbig.ffsnug3 .tile .br{line-height:1.1;min-height:0}.tbig.ffsnug3 .tile .d{font-size:11.5px;line-height:1.25}.tbig.ffsnug2 .tile .split{display:none}.tbig.ffsnug2 .tile .brk{padding-top:var(--g1)}.tbig.ffsnug2 .tile .th2{margin-bottom:-2px}.tbig.ffsnug .tile .brk{padding-top:var(--g2)}.tbig.ffsnug .tile .br{line-height:1.25}
-.fffit .poster .ov b{font-size:clamp(15px,calc(var(--pw) * .13),30px)!important}
+/* ---- v5.7.1: phone header in fewer lines, icon-only refresh, big boxes always fully visible ---- */
+.uw{font-style:normal}
 @media(max-width:699px){
   .top{flex-wrap:nowrap!important;padding:var(--g1) 0 var(--g2)!important;gap:var(--g1)!important}
   .top::after{display:none!important}.top .brand div{display:none}.top .brand img{width:36px;height:36px}
   .top .chsel{order:0!important;flex:0 1 auto;min-width:0;max-width:none;height:38px}
-  .seg{margin-bottom:var(--g1)!important}.seg button{padding:7px 4px}
-  .swhint{margin:0 0 var(--g2)}
-  .ph{flex-wrap:nowrap;margin-bottom:var(--g2)!important;gap:var(--g1)}
-  .ph .h1{font-size:24px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .ph{flex-wrap:nowrap;gap:var(--g1)}
+  .ph .h1{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .phr{flex-wrap:nowrap;gap:6px;flex:none}
   .pill.upd .uw{display:none}.pill.upd{padding:6px 9px}
-  .updnow{padding:7px 10px}
+  .updnow .unw{display:none}.updnow{width:34px;height:34px;padding:0;justify-content:center;border-radius:11px}.updnow svg{width:16px;height:16px}
 }
-@media(max-width:389px){.ph .h1{font-size:22px}.pill.upd svg{display:none}.pill.upd{padding:6px 8px}.updnow{padding:7px 9px}.updnow svg{display:none}}
+.tbig.snug1 .tile{min-height:0!important;padding-top:var(--g2)!important;padding-bottom:var(--g2)!important}
+.tbig.snug1 .tile .n{margin-top:var(--g1)!important}.tbig.snug1 .tile .brk{padding-top:var(--g2)}.tbig.snug1 .tile .br{line-height:1.25}
+.tbig.snug2 .tile .split{display:none}.tbig.snug2 .tile .brk{padding-top:var(--g1)}
+.tbig.snug3 .tile .brk{gap:2px}.tbig.snug3 .tile .br{line-height:1.1}.tbig.snug3 .tile .d{font-size:11.5px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -736,7 +729,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.7.0';
+const APP_VERSION='5.7.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -1153,60 +1146,15 @@ function layoutGroups(){const w=innerWidth;
     const items=[...g.querySelectorAll(':scope>.wg>*:first-child,:scope>.tile,:scope>.kpi,:scope>.card')];items.forEach(x=>x.classList.remove('lead'));
     const extra=cols*rows-n;if(extra>0&&kind!=='wrow'&&items[0]){items[0].classList.add('lead');items[0].style.setProperty('--span',extra+1);}});}
 
-/* ---------- first screen fits exactly ----------
-   Whatever is on screen when a page opens must end cleanly above the floating menu: nothing half-cut peeking
-   from below. Top posts shrink/grow to fit if they are the row that crosses the line; otherwise that row moves
-   just below the screen and the big boxes above stretch (their trend line fills the extra room). */
-function fitFold(){
-  const sec=$('#view>section');if(!sec)return;
-  sec.querySelectorAll('.ffpush').forEach(e=>{e.classList.remove('ffpush');e.style.marginTop='';});
-  sec.querySelectorAll('.ffgrow').forEach(e=>{e.classList.remove('ffgrow','ffspk');e.style.minHeight='';});
-  sec.querySelectorAll('.ffsnug').forEach(e=>e.classList.remove('ffsnug','ffsnug2','ffsnug3'));sec.querySelectorAll('.fffit').forEach(e=>{e.classList.remove('fffit','nocap','fill');e.style.removeProperty('--ph');e.style.removeProperty('--pw');});
-  if(st.page||!WPAGES[st.tab]||st.edit||!D())return;
-  const vh=innerHeight,nav=$('#bottomNav'),nr=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect():null;
-  const G=innerWidth<700?13:21,limitV=(nr&&nr.height?nr.top:vh)-G;
-  const base=$('#view').getBoundingClientRect().top+scrollY,s0=sec.getBoundingClientRect().top;
-  const Y=el=>{const r=el.getBoundingClientRect();return {t:base+(r.top-s0),b:base+(r.bottom-s0),h:r.height};};
-  const limit=limitV;  // page coordinates of the first screen == viewport coordinates at scroll 0
-  const kids=[...sec.children].filter(e=>e.offsetParent!==null&&e.getBoundingClientRect().height>0).sort((a,b)=>Y(a).t-Y(b).t);
-  const i=kids.findIndex(e=>Y(e).b>limit+1);if(i<1)return;
-  const E=kids[i];if(Y(E).t>=vh)return;
-  const pushBelow=el=>{if(!el)return;for(let k=0;k<3;k++){const t=Y(el).t;if(t>=vh+1)break;el.classList.add('ffpush');el.style.marginTop=(parseFloat(getComputedStyle(el).marginTop)||0)+(vh+2-t)+'px';}};
-  // 1) a strip of posters (Top posts, Posted today…) crossing the line: size the posters so the strip ends exactly at the line
-  if(E.querySelectorAll('.rail').length===1&&!E.classList.contains('tiles')){const rail=E.querySelector('.rail'),p=rail.querySelector('.poster'),ph=p&&p.querySelector('.ph');
-    if(rail&&p&&ph){const cap=p.offsetHeight-ph.offsetHeight,pad=parseFloat(getComputedStyle(rail).paddingBottom)||0;
-      const h=limit-Y(rail).t-cap-pad,cur=ph.offsetHeight,min=innerWidth<700?170:150;
-      const fit=(hh,nc)=>{E.classList.add('fffit');E.classList.toggle('nocap',nc);let w=Math.floor(Math.min(hh,cur*1.35)*9/16);E.style.setProperty('--pw',w+'px');
-        for(let k=0;k<3;k++){const over=Y(E).b-limit;if(over<=0.5)break;w=Math.floor(w-over*9/16)-1;E.style.setProperty('--pw',w+'px');}
-        E.classList.remove('fill');const np=rail.querySelectorAll('.poster').length;if(rail.scrollWidth<=rail.clientWidth+2&&np*w>=rail.clientWidth*.6){const phh=E.querySelector('.poster .ph').offsetHeight;E.style.setProperty('--ph',phh+'px');E.classList.add('fill');}
-        pushBelow(kids[i+1]);};
-      if(h>=min){fit(h,false);return;}
-      if(h+cap>=min){fit(h+cap,true);return;}}}
-  // 0) the big boxes themselves cross the line (short phones): tighten them a little
-  if(E.classList.contains('tbig')){for(const c of ['ffsnug','ffsnug2','ffsnug3']){E.classList.add(c);if(Y(E).b<=limit+1){pushBelow(kids[i+1]);return;}}
-    E.classList.remove('ffsnug','ffsnug2','ffsnug3');return;}
-  // 2) otherwise the crossing row (or the rows of a box group that don't fit) moves below the screen
-  //    and the boxes above take the room
-  const grpAbove=kids.slice(0,i).reverse().find(e=>e.classList.contains('tiles'));
-  let grow=grpAbove?[...grpAbove.querySelectorAll('.tile')]:[],vb=Y(kids[i-1]).b,pushRow=null,ends=[kids[i-1]];
-  if(E.classList.contains('tiles')||E.classList.contains('kpis')){
-    const items=[...E.children].map(x=>x.classList.contains('wg')?x.firstElementChild:x).filter(x=>x&&x.getBoundingClientRect().height>0),vis=items.filter(x=>Y(x).b<=limit+1);
-    if(vis.length){vb=Math.max(...vis.map(x=>Y(x).b));ends=vis;vis.forEach(x=>grow.push(x));
-      const rest=items.filter(x=>!vis.includes(x)),t0=Math.min(...rest.map(x=>Y(x).t));pushRow=rest.filter(x=>Math.abs(Y(x).t-t0)<2);}}
-  if(!grow.length)return;
-  const rows=new Set(grow.map(t=>Math.round(Y(t).t))).size,extra=limit-vb,per=extra/rows;
-  const th=Math.min(...grow.map(t=>t.getBoundingClientRect().height));
-  if(per<0||per>th*1.05)return;          // too much room to fill nicely: leave the page as it is
-  const hs=grow.map(t=>t.getBoundingClientRect().height);
-  grow.forEach((t,j)=>{t.classList.add('ffgrow');t.classList.toggle('ffspk',per>=60);t.style.minHeight=(hs[j]+per)+'px';});
-  const bot=()=>Math.max(...ends.map(t=>Y(t).b));
-  for(let k=0;k<3;k++){const over=bot()-limit;if(Math.abs(over)<1)break;
-    if(over>1&&k>=1)grow.forEach(t=>t.classList.remove('ffspk'));
-    grow.forEach(t=>{t.style.minHeight=Math.max(0,parseFloat(t.style.minHeight)-over/rows)+'px';});}
-  if(pushRow){const t=Math.min(...pushRow.map(x=>Y(x).t));if(t<vh+2)pushRow.forEach(x=>{x.classList.add('ffpush');x.style.marginTop=(vh+2-t)+'px';});}
-  else pushBelow(E);
+/* phone: the four big boxes must be fully visible above the floating menu — if they'd cross it, tighten them (no gaps added) */
+function fitBig(){
+  const g=$('#view .tbig');if(!g)return;g.classList.remove('snug1','snug2','snug3');
+  if(innerWidth>=700||st.page)return;
+  const nav=$('#bottomNav');if(!nav||getComputedStyle(nav).display==='none')return;
+  const lim=nav.getBoundingClientRect().top-8-(g.getBoundingClientRect().top+scrollY-g.getBoundingClientRect().top);
+  for(const c of ['snug1','snug2','snug3']){if(g.getBoundingClientRect().bottom+scrollY<=nav.getBoundingClientRect().top-8)return;g.classList.add(c);}
 }
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitFold();}catch(e){}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitBig();}catch(e){}});
 let FLIP_ON=false;
 function flipRender(fn){
   const before={};$$('#view [data-wg]').forEach(w=>{const el=w.firstElementChild;if(el)before[w.dataset.wg]=el.getBoundingClientRect();});
@@ -1219,7 +1167,7 @@ function flipRender(fn){
     el.style.transition='transform .52s cubic-bezier(.32,.72,0,1)';el.style.transform='';});
   setTimeout(()=>{$$('#view [data-wg]>*').forEach(el=>{el.style.transition='';el.style.transformOrigin='';});document.body.classList.remove('flipping');},560);
 }
-function drawCharts(){layoutGroups();fitFold();
+function drawCharts(){layoutGroups();fitBig();
   $$('[data-chart]').forEach(el=>{if(el.dataset.big){const top=el.getBoundingClientRect().top+window.scrollY;const nav=($('#bottomNav').offsetHeight||70)+28;
       el.style.height=Math.max(300,Math.round(innerHeight-top-nav-64))+'px';}
     const W=Math.max(el.clientWidth,260),H=Math.max(el.clientHeight,200);const c=CHARTS[el.dataset.chart];if(!c)return;
@@ -1275,10 +1223,10 @@ function render(){
   if(st.edit&&!st.page&&WPAGES[st.tab])html=html.replace('</h1>','</h1>').replace(/(<div class="ph">[\s\S]*?<\/div><\/div>)/,'$1'+editBar());
   v.innerHTML=html;
   v.firstElementChild&&v.firstElementChild.classList.add('fade');
-  bind();layoutGroups();fitFold();requestAnimationFrame(drawCharts);
+  bind();layoutGroups();fitBig();requestAnimationFrame(drawCharts);
 }
 const TITLES={dash:'Dashboard',today:'Today',content:'Posts',inbox:'Inbox',compare:'Compare',earnings:'Earnings'};
-const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span><em class="uw">${platTag()} · updated </em>${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span>${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button></div></div>`;
+const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span><em class="uw">${platTag()} · updated </em>${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span class="unw">${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button></div></div>`;
 const backHead=(t,sub)=>`<div class="bh"><button class="backbtn" data-back>${icon('back')}<span>Back</span></button><div><h1 class="h1">${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
 function notConnected(p){const c=(D().connect||{})[p];
   return `<div class="card pad sec nc ${p}"><div class="ic">${PF[p]||PF.all}</div><h2>${PNAME[p]} isn't connected yet</h2>
@@ -1301,7 +1249,7 @@ dash(){
   const tsplit=pl==='all'?livePlats().map(p=>({l:PNAME[p],v:headline(p).today,c:PCOL[p]})):null;
   const eng=h.tracked?((h.likes+h.comments+h.shares+h.saves)/h.tracked*100):null;
   const avg=ps.length?h.tracked/ps.length:null;
-  const top=[...ps].sort((a,b)=>b.views-a.views).slice(0,20);
+  const top=[...ps].sort((a,b)=>b.views-a.views).slice(0,10);
   const latest=[...ps].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
   const cm=comments(),open=cm.filter(c=>!c.replied).length;
   const e=d.earnings,ads=d.ads||{};
