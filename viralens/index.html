@@ -633,6 +633,43 @@ body.flipping [data-wg]>*{animation:none!important}
 
 .tiles .tile.lead,.kpis .kpi.lead{flex-basis:calc((100% - (var(--cols) - 1)*var(--gp))/var(--cols)*var(--span) + (var(--span) - 1)*var(--gp))!important;flex-grow:0!important}
 .tiles .tile:not(.lead),.kpis .kpi:not(.lead){flex-grow:0!important}
+
+/* ---- v5.6: one spacing scale (golden ratio 8 · 13 · 21 · 34), tidier header, phone-friendly boxes ---- */
+:root{--g1:8px;--g2:13px;--g3:21px;--g4:34px}
+.top{gap:var(--g2)!important;padding:var(--g2) 0 var(--g3)!important}
+.seg{margin-bottom:var(--g2)!important}
+.ph{margin-bottom:var(--g3)!important;gap:var(--g2)}
+.sec{margin-top:var(--g3)}
+@media(min-width:700px){.sec{margin-top:var(--g4)}}
+.tiles,.kpis,.wrow{--gp:var(--g2)!important}
+@media(min-width:1100px){.tiles,.kpis,.wrow{--gp:var(--g3)!important}}
+.tile{padding:var(--g3)!important}
+.tile .th2{gap:var(--g1)}.tile .n{margin-top:var(--g2)!important}.tile .d{margin-top:var(--g1)!important}
+.tile .spk{padding-top:var(--g2);margin-top:auto}.tile .brk{padding-top:var(--g3);gap:var(--g1)}
+.tile .spk+.brk{padding-top:var(--g2)}
+.tiles.tmid .tile{padding:var(--g2) var(--g3)!important}
+.kpis .kpi{padding:var(--g2) var(--g3)!important}
+.kpi .n{margin-top:var(--g1)!important}.kpi .d{margin-top:5px}
+.card.pad,.card.chart{padding:var(--g3)}
+.sec-h{margin-bottom:var(--g2)}
+.rail,.pgrid{gap:var(--g2)}
+#custBtn{display:grid;place-items:center}#custBtn svg{width:18px;height:18px;display:block}
+#custBtn.dim{opacity:.35;pointer-events:none}
+#custBtn.on{background:var(--acg);color:var(--acink);border-color:transparent}#custBtn.on circle{fill:transparent!important}
+@media(max-width:699px){
+  .tile{padding:var(--g2) var(--g2) var(--g2) 15px!important}
+  .tiles.tmid .tile{padding:var(--g2) 15px!important}
+  .kpis .kpi{padding:var(--g2) 15px!important}
+  .tile .spk{display:none}
+}
+/* phone held upright: icons are enough, names take too much room */
+@media(max-width:560px) and (orientation:portrait){.br>span:nth-child(2){display:none}.br{gap:var(--g1)}.br b{margin-left:auto}}
+/* tablet + desktop: Top posts right under the four big boxes */
+@media(min-width:700px){
+  .dashsec{display:flex;flex-direction:column}
+  .dashsec>*{order:10}.dashsec>.ph,.dashsec>.editbar{order:0}.dashsec>.tbig{order:1}
+  .dashsec>[data-wg="top"]{order:2}.dashsec>.tmid{order:3}.dashsec>.kpis{order:4}.dashsec>[data-wg="latest"]{order:5}
+}
 </style>
 </head>
 <body>
@@ -661,7 +698,7 @@ body.flipping [data-wg]>*{animation:none!important}
       <button class="chsel" id="chBtn"><span class="av" id="chAv">क</span><span id="chName">The Katha Lok</span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="sp"></div>
       <button class="ibtn" id="installBtn" title="Install" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></button>
-      <button class="ibtn mob" id="refreshBtn" title="Refresh now"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
+      <button class="ibtn" id="custBtn" title="Customise this page"><svg class="i" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="15" r="2.3" style="fill:var(--s1)"/><circle cx="12" cy="9" r="2.3" style="fill:var(--s1)"/><circle cx="18" cy="15" r="2.3" style="fill:var(--s1)"/></svg></button><span id="refreshBtn" hidden></span>
       <button class="ibtn mob" id="infoBtn" title="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></button>
     </header>
     <div class="seg" id="platBar"></div>
@@ -675,7 +712,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.5.0';
+const APP_VERSION='5.6.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -1150,7 +1187,7 @@ function render(){
   nav();
   if(!d){v.innerHTML='';$('#platBar').innerHTML='';return;}
   const ch=CH();$('#chName').textContent=ch.name;$('#chAv').textContent=ch.native?ch.native[0]:ch.name[0];
-  platBar();drawSwipeHint();
+  platBar();drawSwipeHint();{const cb=$('#custBtn');if(cb){cb.classList.toggle('dim',!!st.page||!WPAGES[st.tab]);cb.classList.toggle('on',!!st.edit);}}
   let html;
   if(!chLive()&&!(st.page&&st.page.k==='connect'))html=`<section>${pageHead()}${channelNotLinked(ch)}</section>`;
   else if(st.page)html=`<section>${(PAGES[st.page.k]||PAGES.missing)(st.page)}</section>`;
@@ -1162,7 +1199,7 @@ function render(){
   bind();layoutGroups();requestAnimationFrame(drawCharts);
 }
 const TITLES={dash:'Dashboard',today:'Today',content:'Posts',inbox:'Inbox',compare:'Compare',earnings:'Earnings'};
-const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span>${platTag()} · updated ${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span>${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button>${WPAGES[st.tab]?`<button class="ibtn cust" data-cust title="Choose what this page shows">${icon('sliders')}</button>`:''}</div></div>`;
+const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span>${platTag()} · updated ${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span>${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button></div></div>`;
 const backHead=(t,sub)=>`<div class="bh"><button class="backbtn" data-back>${icon('back')}<span>Back</span></button><div><h1 class="h1">${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
 function notConnected(p){const c=(D().connect||{})[p];
   return `<div class="card pad sec nc ${p}"><div class="ic">${PF[p]||PF.all}</div><h2>${PNAME[p]} isn't connected yet</h2>
@@ -1193,18 +1230,18 @@ dash(){
   const hrs=hoursOf(),maxH=Math.max(...hrs.map(x=>x.median),1),best=[...hrs].filter(x=>x.n>=3).sort((a,b)=>b.median-a.median)[0];
   const lib=D().ytLibrary||[],longs=lib.filter(v=>v.type==='long'),pub=longs.filter(v=>v.status==='public');
   const sv=spv('views','STORY');
-  return `<section>
+  return `<section class="dashsec">
     ${pageHead()}
     <div class="tiles tbig">
       ${W('t-fol','Followers / subscribers',tile({icon:'users',label:fLabel,value:full(h.followers),sub:(h.gained30?`<span class="up">+${full(h.gained30)}</span> in 30 days`:'')+(h.fToday?` · <span class="up">+${full(h.fToday)} today</span>`:''),brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).followers,l:PNAME[p]+(p==='youtube'?' subs':'')})):null,open:{k:'followers'},cls:'hero'}))}
-      ${W('t-views','Total views',tile({icon:'eye',label:'Total views',value:full(h.total),sub:pl==='youtube'&&d.ytSplit?`Shorts ${full(d.ytSplit.shorts[0])} · Long videos ${full(sum(longs,v=>v.views))}`:'All time',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).total})):null,open:{k:'views'}}))}
-      ${W('t-today','Views today',tile({icon:'bolt',label:'Views today',value:full(h.today),sub:h.yesterday!=null?(h.today>=h.yesterday?`<span class="up">Ahead of yesterday (${full(h.yesterday)})</span>`:`Yesterday: ${full(h.yesterday)}`):'',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).today})):null,open:{k:'todayv'}}))}
+      ${W('t-views','Total views',tile({icon:'eye',label:'Total views',value:full(h.total),spark:(()=>{let c=0;return dr.map(r=>c+=sum(plats(),p=>r[p]||0));})(),sub:pl==='youtube'&&d.ytSplit?`Shorts ${full(d.ytSplit.shorts[0])} · Long videos ${full(sum(longs,v=>v.views))}`:'All time',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).total})):null,open:{k:'views'}}))}
+      ${W('t-today','Views today',tile({icon:'bolt',label:'Views today',value:full(h.today),spark:vsp.slice(-14),sub:h.yesterday!=null?(h.today>=h.yesterday?`<span class="up">Ahead of yesterday (${full(h.yesterday)})</span>`:`Yesterday: ${full(h.yesterday)}`):'',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).today})):null,open:{k:'todayv'}}))}
       ${W('t-earn','Earnings',tile({icon:'earnings',label:'Earnings',value:inr(pl==='all'?e.total:(e.byPlatform||{})[pl]||0),sub:e.entries.length?`${e.entries.length} payments`:'Nothing earned yet',brk:pl==='all'?['youtube','instagram','facebook'].map(p=>({p,v:(e.byPlatform||{})[p]||0,f:inr})):null,open:{k:'earn'}}))}
     </div>
     <div class="sec tiles tmid">
-      ${W('t-week','Last 7 days',tile({icon:'cal',label:`Last ${h.weekDays||7} days`,value:full(h.week),sub:'views gained',open:{k:'week'}}))}
+      ${W('t-week','Last 7 days',tile({icon:'cal',label:`Last ${h.weekDays||7} days`,value:full(h.week),sub:'views gained',spark:vsp.slice(-7),open:{k:'week'}}))}
       ${W('t-cmt','Comment inbox',tile({icon:'chat',label:'Comment inbox',value:full(cm.length),sub:cm.length?(open?`<span class="warn">${open} not replied</span>`:'<span class="up">all replied</span>'):'—',open:{k:'inbox',t:'comments'}}))}
-      ${pl!=='youtube'&&SPL()?W('t-story','Instagram stories',tile({icon:'spark',label:'Stories · 30 days',value:full(sv),sub:`${full(spv('reach','STORY'))} reached · ${full(spv('replies'))} replies`,open:{k:'stories'}})):''}
+      ${pl==='instagram'&&SPL()?W('t-story','Instagram stories',tile({icon:'spark',label:'Stories · 30 days',value:full(sv),sub:`${full(spv('reach','STORY'))} reached · ${full(spv('replies'))} replies`,open:{k:'stories'}})):''}
       ${pl!=='instagram'&&pl!=='facebook'?W('t-long','YouTube long videos',tile({icon:'film',label:'Long videos',value:full(longs.length),sub:`${pub.length} public · ${wh(sum(longs,v=>(ytStat(v.id)||{}).minutes||0))} watched`,open:{k:'library'}})):''}
       ${W('t-dm','Messages (DMs)',tile({icon:'dm',label:'Messages',value:'—',sub:'<span class="warn">needs Instagram link</span>',open:{k:'inbox',t:'dms'}}))}
       ${W('t-brand','Brand emails',tile({icon:'mail',label:'Brand emails',value:full((d.brands||[]).length),sub:(d.brands||[]).length?'collab / sponsorship mail':'none yet',open:{k:'inbox',t:'brands'}}))}
@@ -1218,7 +1255,7 @@ dash(){
       ${W('k-shares','Shares',kpi('Shares',k(h.shares),pl==='youtube'?'not reported':'tap for top posts',{k:'metric',m:'shares'},'share'))}
       ${W('k-eng','Engagement',kpi('Engagement',eng==null?'—':eng.toFixed(1)+'%','interactions ÷ views',{k:'metric',m:'eng'},'spark'))}
     </div>
-    ${(pl==='all'||pl==='instagram')&&SPL()?W('stories','Instagram stories card',`<div class="sec">${storiesCard()}</div>`):''}
+    ${pl==='instagram'&&SPL()?W('stories','Instagram stories card',`<div class="sec">${storiesCard()}</div>`):''}
     ${W('top','Top posts',sec('Top posts',rail(top,{ranked:true}),more('See all',{k:'metric',m:'views'})))}
     ${W('latest','Latest posts',sec('Latest posts',rail(latest,{today:true}),`<button class="link" data-t="content">All posts ${icon('chev')}</button>`))}
     <div class="sec g2 wrow">${W('c-daily','Chart: views per day',chartCard('daily'))}${pl==='youtube'?W('c-yt','Chart: YouTube views per day',chartCard('ytviews')):W('c-fol','Chart: new followers per day',chartCard('fgain'))}</div>
@@ -1699,7 +1736,7 @@ $('#infoBtn').onclick=()=>{const d=D()||{};
   $('#chkUpd').onclick=checkUpdate;const hi=$('#howInst');if(hi)hi.onclick=()=>{$('#sheetBody').innerHTML=installHelp()};
   $('#lockNow').onclick=()=>{store.del('vtg.key');st.data=null;closeSheet();render();showLock();};
 };
-$('#refreshBtn').onclick=()=>updateNow('refresh');
+$('#custBtn').onclick=()=>{if(st.page||!WPAGES[st.tab])return;custSheet();};
 
 /* ---------- update now · reply all (fires Alok's Claude scheduled tasks through a GitHub Action) ---------- */
 const GH={api:'https://api.github.com/repos/alokkr1995/alokkr1995.github.io',wf:'viralens-run.yml'};
