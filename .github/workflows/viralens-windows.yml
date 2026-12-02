@@ -1,0 +1,43 @@
+name: Build Viralens for Windows
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ "windows/**", ".github/workflows/viralens-windows.yml" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        working-directory: windows
+        run: npm install --no-audit --no-fund
+      - name: Build installer + portable exe
+        working-directory: windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win nsis portable --x64 --publish never
+      - name: List output
+        shell: bash
+        run: ls -la windows/dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: viralens-windows
+          name: Viralens for Windows
+          body: |
+            **Viralens-Setup.exe** — installs Viralens with a Start-menu and desktop icon (recommended).
+            **Viralens-Portable.exe** — runs without installing.
+            Windows may show "Windows protected your PC" the first time (the app isn't code-signed): click **More info → Run anyway**.
+            The app shows your live Viralens dashboard; data and new versions arrive by themselves. Build ${{ github.run_number }}.
+          files: |
+            windows/dist/Viralens-Setup.exe
+            windows/dist/Viralens-Portable.exe
+          make_latest: false

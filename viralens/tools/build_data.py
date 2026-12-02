@@ -14,6 +14,8 @@ RAW_DIR (any missing file is skipped):
   comments.json     {"youtube":[vidiq_video_comments threads],"instagram":{"<shortcode>":"<vidiq_instagram_comment_list text>"}}
   brands.json       {"items":[{"from","subject","date","snippet","url"}]}   (Gmail, brand / collab mail only)
   ads.json          {"connected":bool,"spent","impressions","reach","clicks","campaigns":[...]}
+  ig_split.json     raw vidiq_instagram_my_account_analytics native report (metrics views,reach,total_interactions,shares,
+                    replies,likes,comments,saves; breakdown media_product_type; total_value; last_30_days) -> stories vs reels vs ads
   (yt_daily/comments/brands/ads are cached in tools/extras.enc.json, so a run may skip them)
   post_log.csv      (local only) Kathalok post log: reel ids + links per platform
   scripts.json      (local only) [{"key","date","src","mtime","text"}] script candidates from E:
@@ -453,7 +455,7 @@ if os.path.exists(ext_path):
         extras = dec(rj(ext_path))
     except Exception as e:
         print("WARN: could not decrypt extras:", e)
-for name in ("yt_daily", "comments", "brands", "ads", "connect"):
+for name in ("yt_daily", "comments", "brands", "ads", "connect", "ig_split"):
     v = rj(os.path.join(RAW, name + ".json"))
     if v is not None:
         v["_at"] = NOW.isoformat()
@@ -487,6 +489,23 @@ for code, txt in (cm.get("instagram") or {}).items():
             "replied": int(m.group(3)) > 0, "liked": bool(m.group(5)), "url": "https://www.instagram.com/reel/%s/" % code})
 comments_out.sort(key=lambda c: c["date"] or "", reverse=True)
 ytd = extras.get("yt_daily") or {}
+
+def split_of(raw):
+    """native Meta report -> {"metric": {"STORY": n, "REEL": n, "AD": n, "POST": n, "total": n}}"""
+    if not raw:
+        return None
+    rep = raw.get("nativeReport") or raw
+    out = {}
+    for m in rep.get("data", []):
+        tv = m.get("total_value") or {}
+        row = {"total": tv.get("value")}
+        for b in tv.get("breakdowns", []):
+            for r in b.get("results", []):
+                row[(r.get("dimension_values") or ["?"])[0]] = max(0, r.get("value") or 0)
+        out[m.get("name")] = row
+    q = rep.get("query") or {}
+    return {"metrics": out, "since": q.get("since"), "until": q.get("until"), "_at": raw.get("_at")}
+ig_split = split_of(extras.get("ig_split"))
 
 data = {
     "app": "Viralens", "updated": NOW.isoformat(), "user": "Alok",
@@ -539,6 +558,8 @@ data = {
     "comments": comments_out, "commentsAt": cm.get("_at"),
     "brands": (extras.get("brands") or {}).get("items", []), "brandsAt": (extras.get("brands") or {}).get("_at"),
     "ads": extras.get("ads"), "connect": extras.get("connect") or {},
+    "igSplit": ig_split,
+    "schedule": {"refresh": ["08:23", "13:23", "18:23", "23:23"], "replies": ["10:13", "14:13", "19:13", "23:13"], "tz": "Asia/Kolkata"},
 }
 
 wj(cat_path, enc(catalog))

@@ -1,0 +1,47 @@
+name: Viralens run
+run-name: "Viralens ${{ inputs.task }}"
+
+# Started by the app's "Update now" / "Reply to all with Claude" buttons.
+# It fires the matching Claude scheduled task through its API trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "refresh (update data) or reply (reply to comments)"
+        required: true
+        default: refresh
+        type: choice
+        options: [refresh, reply]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: viralens-${{ inputs.task }}
+  cancel-in-progress: false
+
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Start the Claude task
+        env:
+          TASK: ${{ inputs.task }}
+          REFRESH_TOKEN: ${{ secrets.VIRALENS_REFRESH_TOKEN }}
+          REPLY_TOKEN: ${{ secrets.VIRALENS_REPLY_TOKEN }}
+        run: |
+          if [ "$TASK" = "reply" ]; then
+            ID=trig_01LdQWkKN6E3Hdm5o5ugLuuD; TOK="$REPLY_TOKEN"
+            TEXT="Started from the Viralens app (Reply to all now): work through every unreplied comment right now, exactly as your saved instructions say."
+          else
+            ID=trig_01YQawPzxDys3C1upTxVArLt; TOK="$REFRESH_TOKEN"
+            TEXT="Started from the Viralens app (Update now): do a normal refresh run right now."
+          fi
+          if [ -z "$TOK" ]; then echo "::error::The secret for '$TASK' is not set (VIRALENS_REFRESH_TOKEN / VIRALENS_REPLY_TOKEN)."; exit 1; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST "https://api.anthropic.com/v1/claude_code/routines/$ID/fire" \
+            -H "Authorization: Bearer $TOK" -H "anthropic-version: 2023-06-01" -H "Content-Type: application/json" \
+            -d "$(jq -n --arg t "$TEXT" '{text:$t}')")
+          echo "Claude answered HTTP $code ($(jq -r '.type // .error.type // "?"' out.json 2>/dev/null))"
+          if [ "$code" != "200" ]; then jq -r '.error.message // empty' out.json 2>/dev/null; exit 1; fi
+          echo "### Claude task '$TASK' started" >> "$GITHUB_STEP_SUMMARY"
