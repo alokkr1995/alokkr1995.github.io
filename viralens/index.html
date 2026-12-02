@@ -603,7 +603,7 @@ button.link svg{width:14px;height:14px}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.0.0';
+const APP_VERSION='5.1.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -649,7 +649,7 @@ const TABS=[['dash','Home'],['today','Today'],['content','Posts'],['inbox','Inbo
 const VLABEL={viral:'Viral',strong:'Strong',average:'Average',weak:'Weak',early:'New'};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const startTab=(()=>{const h=location.hash.slice(1);return h==='overview'?'dash':TABS.some(t=>t[0]===h)?h:'dash'})();
-const st={data:null,tab:startTab,page:null,plat:store.get('vl.plat')||'all',channel:store.get('vl.ch')||'kathalok',series:'all',verdict:'all',sort:'newest',q:'',
+const st={data:null,tab:startTab,page:null,plat:'all',channel:store.get('vl.ch')||'kathalok',series:'all',verdict:'all',sort:'newest',q:'',
   view:store.get('vl.view')||'grid',metric:'avg',group:'series',race:null,h2h:[null,null],trendKey:'followers',inbox:'comments',cfilter:'all',ptype:'reels'};
 
 /* ---------- format ---------- */
@@ -727,7 +727,7 @@ function nav(){
   $('#sideNav').innerHTML=h;$('#bottomNav').innerHTML=h;
   $$('#sideNav [data-t],#bottomNav [data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 }
-function go(t){st.tab=t;st.page=null;history.replaceState({vl:'root',p:null},'','#'+t);render();window.scrollTo({top:0});}
+function go(t){st.tab=t;st.page=null;st.plat='all';store.set('vl.plat','all');history.replaceState({vl:'root',p:null},'','#'+t);render();window.scrollTo({top:0});}
 function openPage(p){closeSheetNow();history.pushState({vl:'page',p},'','#'+st.tab+'/'+p.k);st.page=p;render();window.scrollTo({top:0});}
 function back(){history.back();}
 window.addEventListener('popstate',e=>{
@@ -735,7 +735,10 @@ window.addEventListener('popstate',e=>{
   const p=e.state&&e.state.p||null;
   if(JSON.stringify(p)!==JSON.stringify(st.page)){st.page=p;render();window.scrollTo({top:0});}
 });
-function setPlat(p){st.plat=p;store.set('vl.plat',p);st.series='all';st.race=null;st.h2h=[null,null];render();}
+function setPlat(p){st.plat=p;store.set('vl.plat',p);st.series='all';st.race=null;st.h2h=[null,null];
+  if(st.page){st.page=null;closeSheetNow();history.replaceState({vl:'root',p:null},'','#'+st.tab);window.scrollTo({top:0});}
+  if(p!=='youtube'&&p!=='all')st.ptype='reels';
+  render();}
 /* ---------- swipe left / right anywhere to switch All → Instagram → YouTube → Facebook ---------- */
 const PLAT_ORDER=['all','instagram','youtube','facebook'];
 function drawSwipeHint(){const h=$('#swHint');if(h)h.innerHTML=PLAT_ORDER.map(p=>`<i class="${st.plat===p?'on':''}"></i>`).join('');}
@@ -820,15 +823,21 @@ function PS(plat=st.plat){
 // YouTube library (long videos, private, scheduled)
 const isoDur=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||'')||[];const t=(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);return t>=3600?Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'):Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
 const ytStatus=v=>v.status==='public'?'Public':v.scheduled&&new Date(v.scheduled)>new Date()&&new Date(v.scheduled).getFullYear()<=new Date().getFullYear()?'Scheduled':v.status==='unlisted'?'Unlisted':'Private';
-function ytPoster(v){const stt=ytStatus(v);
+const ytStat=id=>(D().ytVideoStats||{})[id];
+const wh=m=>m==null?'—':(m/60<10?(m/60).toFixed(1):Math.round(m/60))+' h';
+const mmss=sec=>sec==null?'—':Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0');
+function ytPoster(v){const stt=ytStatus(v);const a=ytStat(v.id);
   return `<button class="poster yt ${v.type}" data-yt="${esc(v.id)}"><div class="ph" style="background-image:url('${esc(v.thumb||'')}')"><span class="ytst ${stt.toLowerCase()}">${stt==='Public'?'':icon(stt==='Scheduled'?'clock':'lock')}${stt}</span><span class="dur">${isoDur(v.duration)}</span>
-    <div class="ov"><b>${k(v.views)}</b><small>views</small></div></div><div class="pt">${esc(v.title)}</div><div class="pd">${stt==='Scheduled'?'goes live '+ago(v.scheduled):dshort(v.published)}</div></button>`;}
+    <div class="ov"><b>${k(v.views)}</b><small>views</small></div></div><div class="pt">${esc(v.title)}</div><div class="pd">${stt==='Scheduled'?'goes live '+ago(v.scheduled):dshort(v.published)+(a?' · '+wh(a.minutes)+' watched':v.type==='long'&&stt==='Public'?' · watch time soon':'')}</div></button>`;}
 function ytSheet(id){const v=(D().ytLibrary||[]).find(x=>x.id===id);if(!v)return;const stt=ytStatus(v);
   sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dhead ytd"><div class="th" style="background-image:url('${esc(v.thumb||'')}')"></div><div><div class="eyebrow">YouTube · ${v.type==='long'?'long video':v.type==='short'?'Short':v.type} · ${isoDur(v.duration)}</div><div class="t" style="margin-top:8px">${esc(v.title)}</div>
       <div style="margin-top:10px"><span class="ytst inl ${stt.toLowerCase()}">${stt}</span></div>
       <div class="muted" style="font-size:12.5px;margin-top:8px">${stt==='Scheduled'?'Goes live '+new Date(v.scheduled).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Uploaded '+new Date(v.published).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</div></div></div>
     <div class="mini" style="margin-top:16px"><div><span>Views</span><b>${full(v.views)}</b></div><div><span>Likes</span><b>${full(v.likes)}</b></div><div><span>Comments</span><b>${full(v.comments)}</b></div></div>
+    ${(()=>{const a=ytStat(v.id);return a?`<div class="mini" style="margin-top:10px"><div><span>Watch hours</span><b>${(a.minutes/60).toFixed(a.minutes<600?1:0)}</b></div><div><span>Avg watched</span><b>${mmss(a.avgSec)}</b></div><div><span>Avg % watched</span><b>${a.avgPct.toFixed(0)}%</b></div><div><span>Subs gained</span><b>+${full(a.subs)}</b></div></div>
+      <div class="note">Watch time from YouTube Analytics · checked ${ago(D().ytVideoStatsAt)}. YouTube reports it 2–3 days late, so the newest days are still coming in.</div>`
+      :`<div class="note">${stt==='Public'?'Watch hours aren’t in yet — YouTube reports watch time 2–3 days after a video goes live, so it shows here after the next nightly refresh once YouTube has it.':'No watch time — nobody has watched it yet.'}</div>`;})()}
     ${stt!=='Public'?`<div class="note">${stt==='Scheduled'?'YouTube will publish it on its own at that time.':'Only you can see this video — its views are from you or people you sent the link to.'}</div>`:''}
     <div class="plinks" style="margin-top:14px">${v.status==='public'?`<a class="youtube" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${PF.youtube}Watch on YouTube</a>`:''}<a class="youtube" href="https://studio.youtube.com/video/${esc(v.id)}/edit" target="_blank" rel="noopener">${PF.youtube}Open in YouTube Studio</a></div>`);}
 const pieceById=id=>PS().find(p=>p.id===id)||D().pieces.find(p=>p.id===id);
@@ -1085,7 +1094,7 @@ dash(){
       ${W('t-earn','Earnings',tile({icon:'earnings',label:'Earnings',value:inr(pl==='all'?e.total:(e.byPlatform||{})[pl]||0),sub:e.entries.length?`${e.entries.length} payments`:'Nothing earned yet',open:{k:'earn'}}))}
       ${W('t-cmt','Comments',tile({icon:'chat',label:'Comments',value:full(cm.length),sub:cm.length?(open?`<span class="warn">${open} not replied</span>`:'<span class="up">All replied</span>'):'—',open:{k:'inbox',t:'comments'}}))}
       ${pl!=='youtube'?W('t-story','Instagram stories',SPL()?tile({icon:'spark',label:'Stories · 30 days',value:full(sv),sub:`${full(spv('reach','STORY'))} reached · ${full(spv('replies'))} replies`,open:{k:'stories'}}):''):''}
-      ${pl!=='instagram'&&pl!=='facebook'?W('t-long','YouTube long videos',tile({icon:'film',label:'Long videos',value:full(longs.length),sub:`${pub.length} public · ${longs.length-pub.length} private · ${k(sum(longs,v=>v.views))} views`,open:{k:'library'}})):''}
+      ${pl!=='instagram'&&pl!=='facebook'?W('t-long','YouTube long videos',tile({icon:'film',label:'Long videos',value:full(longs.length),sub:`${pub.length} public · ${longs.length-pub.length} private · ${k(sum(longs,v=>v.views))} views · ${wh(sum(longs,v=>(ytStat(v.id)||{}).minutes||0))} watched`,open:{k:'library'}})):''}
       ${W('t-dm','Messages (DMs)',tile({icon:'dm',label:'Messages',value:'—',sub:'<span class="warn">Needs direct Instagram link</span>',open:{k:'inbox',t:'dms'}}))}
       ${W('t-brand','Brand emails',tile({icon:'mail',label:'Brand emails',value:full((d.brands||[]).length),sub:(d.brands||[]).length?'collab / sponsorship mail':'No brand mail yet',open:{k:'inbox',t:'brands'}}))}
       ${W('t-ads','Ads',tile({icon:'ad',label:'Ads',value:ads.connected?inr(ads.spent):'—',sub:ads.connected?`${k(ads.reach)} reached`:'<span class="warn">Not connected</span>',open:{k:'ads'}}))}
@@ -1279,6 +1288,7 @@ besttime(){
       <div class="note">Each box = typical views for posts published on that day at that hour; the small number is how many posts. Swipe sideways to see every hour.</div></div>`)}`;},
 library(){const lib=(D().ytLibrary||[]);const longs=lib.filter(v=>v.type==='long'),priv=lib.filter(v=>v.status!=='public');
   return `${backHead('YouTube library',`Long videos and everything private or scheduled${D().ytLibraryAt?' · checked '+ago(D().ytLibraryAt):''}`)}
+    <div class="tiles">${tile({icon:'film',label:'Long videos',value:full(longs.length),sub:`${longs.filter(v=>v.status==='public').length} public`,cls:'hero'})}${tile({icon:'eye',label:'Long video views',value:full(sum(longs,v=>v.views))})}${tile({icon:'clock',label:'Long watch hours',value:(sum(longs,v=>(ytStat(v.id)||{}).minutes||0)/60).toFixed(1),sub:'YouTube needs 3,000–4,000 a year'})}${tile({icon:'clock',label:'All watch hours',value:Math.round(sum(Object.values(D().ytVideoStats||{}),a=>a.minutes)/60),sub:'Shorts + long, since Sep'})}</div>
     ${sec('Long videos',`<div class="pgrid wide">${longs.map(ytPoster).join('')||'<div class="empty">No long videos.</div>'}</div>`)}
     ${sec('Private & scheduled',`<div class="pgrid wide">${priv.map(ytPoster).join('')||'<div class="empty">Nothing private.</div>'}</div>`)}`;},
 chart(p){const c=CHARTS[p.id];if(!c)return PAGES.missing();
