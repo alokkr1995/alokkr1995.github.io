@@ -612,6 +612,24 @@ body.editing [data-wg]>*:first-child,body.editing .tiles .tile,body.editing .kpi
 .wx svg{width:15px;height:15px;stroke:#fff;stroke-width:2.6;fill:none}
 @keyframes wxin{from{transform:scale(0)}to{transform:scale(1)}}
 body.editing .wg-out>*{animation:wgout .26s ease-in forwards!important}
+
+/* ---- v5.4: three sizes, balanced rows, smooth rearranging ---- */
+.tiles,.kpis,.wrow{display:flex!important;flex-wrap:wrap;--gp:10px;gap:var(--gp);--cols:2}
+@media(min-width:1600px){.tiles,.kpis,.wrow{--gp:14px}}
+.tiles>.wg,.kpis>.wg,.wrow>.wg{display:contents}
+.tiles .tile,.kpis .kpi,.wrow>.wg>*,.wrow>.card{flex:1 1 calc((100% - (var(--cols) - 1)*var(--gp))/var(--cols))!important;min-width:0;box-sizing:border-box}
+.wrow:not(:has(>.wg)){display:none!important}
+.tiles.tmid .tile{min-height:auto;padding:14px 15px}
+.tiles.tmid .tile .n{font-size:clamp(22px,4.6vw,28px);margin-top:10px}
+.tiles.tmid .tile .d{font-size:12px}
+@media(min-width:1200px){
+  .tiles.tbig .tile{min-height:clamp(170px,12vw,250px)}
+  .tiles.tmid .tile{padding:clamp(14px,1vw,20px)}.tiles.tmid .tile .n{font-size:clamp(26px,2vw,42px)}.tiles.tmid .tile .l{font-size:clamp(11.5px,.75vw,14px)}.tiles.tmid .tile .d{font-size:clamp(12px,.8vw,15px)}
+  .kpis .kpi .n{font-size:clamp(20px,1.5vw,32px)}
+}
+.kpis .kpi{padding:12px 14px}.kpis .kpi .n{font-size:20px}
+.ibtn.cust{display:grid;place-items:center;padding:0}.ibtn.cust svg{width:18px;height:18px;display:block;margin:0}
+body.flipping [data-wg]>*{animation:none!important}
 </style>
 </head>
 <body>
@@ -654,7 +672,7 @@ body.editing .wg-out>*{animation:wgout .26s ease-in forwards!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.3.0';
+const APP_VERSION='5.4.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -683,7 +701,7 @@ const I={
  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
- sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="15" cy="6" r="2.2" fill="var(--s1)"/><circle cx="9" cy="12" r="2.2" fill="var(--s1)"/><circle cx="15" cy="18" r="2.2" fill="var(--s1)"/>',
+ sliders:'<path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="15" r="2.3" style="fill:var(--s1)"/><circle cx="12" cy="9" r="2.3" style="fill:var(--s1)"/><circle cx="18" cy="15" r="2.3" style="fill:var(--s1)"/>',
  film:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l4 2.5-4 2.5z"/>',
  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -842,11 +860,16 @@ function W(id,label,html,cls=''){const pg=st.page?null:st.tab;
   return `<div class="wg ${cls} ${WNEW===id?'wg-new':''}" data-wg="${id}">${html}</div>`;}
 function editBar(){if(!st.edit||st.page)return '';const pg=st.tab,h=hiddenW();const hid=[...(WREG[pg]||new Map())].filter(([id])=>h[pg+':'+id]);
   return `<div class="editbar"><div class="eb1"><div><b>Customise ${WPAGES[pg]}</b><small>Tap ✕ on a box to hide it · tap a hidden box below to bring it back</small></div>
-    <div class="ebb"><button class="btn ghost sm" data-ereset>Reset to default</button><button class="btn sm" data-edone>Done</button></div></div>
+    <div class="ebb">${UNDO.some(u=>u.pg===pg)?'<button class="btn ghost sm" data-eundo>↶ Undo</button>':''}<button class="btn ghost sm" data-ereset>Reset to default</button><button class="btn sm" data-edone>Done</button></div></div>
     ${hid.length?`<div class="chips wrap hidtray">${hid.map(([id,l])=>`<button class="chip addw" data-show="${id}">＋ ${esc(l)}</button>`).join('')}</div>`:''}</div>`;}
 function custSheet(){st.edit=!st.edit;document.body.classList.toggle('editing',st.edit);render();window.scrollTo({top:0,behavior:'smooth'});}
-function hideW(id){const h=hiddenW();h[st.tab+':'+id]=1;store.set('vl.hide',JSON.stringify(h));const el=$(`[data-wg="${id}"]`);if(el){el.classList.add('wg-out');setTimeout(render,260);}else render();}
-function showW(id){const h=hiddenW();delete h[st.tab+':'+id];store.set('vl.hide',JSON.stringify(h));WNEW=id;render();
+const UNDO=[];
+function hideW(id){const h=hiddenW();h[st.tab+':'+id]=1;store.set('vl.hide',JSON.stringify(h));UNDO.push({pg:st.tab,id});
+  const lbl=((WREG[st.tab]||new Map()).get(id))||'box';const el=$(`[data-wg="${id}"]`);
+  const go=()=>{flipRender(render);toast(`Hidden: ${lbl}`,()=>undoHide(),'Undo');};
+  if(el){el.classList.add('wg-out');setTimeout(go,230);}else go();}
+function undoHide(){const u=UNDO.pop();if(!u)return;if(u.pg!==st.tab){const h=hiddenW();delete h[u.pg+':'+u.id];store.set('vl.hide',JSON.stringify(h));return;}showW(u.id);$('#toast').classList.remove('show');}
+function showW(id){const h=hiddenW();delete h[st.tab+':'+id];store.set('vl.hide',JSON.stringify(h));WNEW=id;flipRender(render);
   setTimeout(()=>{const el=$(`[data-wg="${id}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'});},60);setTimeout(()=>{WNEW=null;},1300);}
 
 /* ---------- data layer ---------- */
@@ -1058,7 +1081,24 @@ function chartCard(id,opts={}){const c=CHARTS[id];
     <div class="sec-h" style="margin-bottom:4px"><div><h2>${opts.big?'':(opts.title||c.title)}</h2></div>${opts.big?'':`<span class="xp">${icon('expand')}</span>`}</div>
     ${opts.extra||''}<div class="cv" data-chart="${id}" ${opts.big?'data-big="1"':''}></div>
     <div class="legend">${(id==='race'?'':plats().map(p=>`<span><i style="background:${PCOL[p]}"></i>${PNAME[p]}</span>`).join(''))}${opts.big?'<span class="muted">Drag across the chart to read each day</span>':'<span class="muted">Slide a finger to read · tap to open</span>'}</div></div>`;}
-function drawCharts(){
+function layoutGroups(){const w=innerWidth;
+  const MAX={big:w<700?2:w<1100?2:4,mid:w<700?2:w<1100?3:4,kpis:w<700?2:w<1100?3:6,wrow:w<980?1:2};
+  $$('#view .tiles,#view .kpis,#view .wrow').forEach(g=>{const kind=g.classList.contains('kpis')?'kpis':g.classList.contains('wrow')?'wrow':g.classList.contains('tbig')?'big':'mid';
+    const n=[...g.querySelectorAll(':scope>.wg>*:first-child,:scope>.tile,:scope>.kpi,:scope>.card')].filter(x=>!x.classList.contains('wx')).length;
+    if(!n)return;const mx=MAX[kind];const rows=Math.ceil(n/mx);g.style.setProperty('--cols',Math.ceil(n/rows));});}
+let FLIP_ON=false;
+function flipRender(fn){
+  const before={};$$('#view [data-wg]').forEach(w=>{const el=w.firstElementChild;if(el)before[w.dataset.wg]=el.getBoundingClientRect();});
+  fn();
+  document.body.classList.add('flipping');
+  $$('#view [data-wg]').forEach(w=>{const el=w.firstElementChild,b=before[w.dataset.wg];if(!el||!b)return;const a=el.getBoundingClientRect();
+    const dx=b.left-a.left,dy=b.top-a.top,sx=b.width/a.width,sy=b.height/a.height;
+    if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01)return;
+    el.style.transformOrigin='0 0';el.style.transition='none';el.style.transform=`translate(${dx}px,${dy}px) scale(${sx},${sy})`;el.getBoundingClientRect();
+    el.style.transition='transform .52s cubic-bezier(.32,.72,0,1)';el.style.transform='';});
+  setTimeout(()=>{$$('#view [data-wg]>*').forEach(el=>{el.style.transition='';el.style.transformOrigin='';});document.body.classList.remove('flipping');},560);
+}
+function drawCharts(){layoutGroups();
   $$('[data-chart]').forEach(el=>{if(el.dataset.big){const top=el.getBoundingClientRect().top+window.scrollY;const nav=($('#bottomNav').offsetHeight||70)+28;
       el.style.height=Math.max(300,Math.round(innerHeight-top-nav-64))+'px';}
     const W=Math.max(el.clientWidth,260),H=Math.max(el.clientHeight,200);const c=CHARTS[el.dataset.chart];if(!c)return;
@@ -1114,7 +1154,7 @@ function render(){
   if(st.edit&&!st.page&&WPAGES[st.tab])html=html.replace('</h1>','</h1>').replace(/(<div class="ph">[\s\S]*?<\/div><\/div>)/,'$1'+editBar());
   v.innerHTML=html;
   v.firstElementChild&&v.firstElementChild.classList.add('fade');
-  bind();requestAnimationFrame(drawCharts);
+  bind();layoutGroups();requestAnimationFrame(drawCharts);
 }
 const TITLES={dash:'Dashboard',today:'Today',content:'Posts',inbox:'Inbox',compare:'Compare',earnings:'Earnings'};
 const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span>${platTag()} · updated ${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span>${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button>${WPAGES[st.tab]?`<button class="ibtn cust" data-cust title="Choose what this page shows">${icon('sliders')}</button>`:''}</div></div>`;
@@ -1150,26 +1190,28 @@ dash(){
   const sv=spv('views','STORY');
   return `<section>
     ${pageHead()}
-    <div class="tiles">
+    <div class="tiles tbig">
       ${W('t-fol','Followers / subscribers',tile({icon:'users',label:fLabel,value:full(h.followers),sub:(h.gained30?`<span class="up">+${full(h.gained30)}</span> in 30 days`:'')+(h.fToday?` · <span class="up">+${full(h.fToday)} today</span>`:''),brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).followers,l:PNAME[p]+(p==='youtube'?' subs':'')})):null,open:{k:'followers'},cls:'hero'}))}
       ${W('t-views','Total views',tile({icon:'eye',label:'Total views',value:full(h.total),sub:pl==='youtube'&&d.ytSplit?`Shorts ${full(d.ytSplit.shorts[0])} · Long videos ${full(sum(longs,v=>v.views))}`:'All time',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).total})):null,open:{k:'views'}}))}
       ${W('t-today','Views today',tile({icon:'bolt',label:'Views today',value:full(h.today),sub:h.yesterday!=null?(h.today>=h.yesterday?`<span class="up">Ahead of yesterday (${full(h.yesterday)})</span>`:`Yesterday: ${full(h.yesterday)}`):'',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).today})):null,open:{k:'todayv'}}))}
       ${W('t-earn','Earnings',tile({icon:'earnings',label:'Earnings',value:inr(pl==='all'?e.total:(e.byPlatform||{})[pl]||0),sub:e.entries.length?`${e.entries.length} payments`:'Nothing earned yet',brk:pl==='all'?['youtube','instagram','facebook'].map(p=>({p,v:(e.byPlatform||{})[p]||0,f:inr})):null,open:{k:'earn'}}))}
     </div>
+    <div class="sec tiles tmid">
+      ${W('t-week','Last 7 days',tile({icon:'cal',label:`Last ${h.weekDays||7} days`,value:full(h.week),sub:'views gained',open:{k:'week'}}))}
+      ${W('t-cmt','Comment inbox',tile({icon:'chat',label:'Comment inbox',value:full(cm.length),sub:cm.length?(open?`<span class="warn">${open} not replied</span>`:'<span class="up">all replied</span>'):'—',open:{k:'inbox',t:'comments'}}))}
+      ${pl!=='youtube'&&SPL()?W('t-story','Instagram stories',tile({icon:'spark',label:'Stories · 30 days',value:full(sv),sub:`${full(spv('reach','STORY'))} reached · ${full(spv('replies'))} replies`,open:{k:'stories'}})):''}
+      ${pl!=='instagram'&&pl!=='facebook'?W('t-long','YouTube long videos',tile({icon:'film',label:'Long videos',value:full(longs.length),sub:`${pub.length} public · ${wh(sum(longs,v=>(ytStat(v.id)||{}).minutes||0))} watched`,open:{k:'library'}})):''}
+      ${W('t-dm','Messages (DMs)',tile({icon:'dm',label:'Messages',value:'—',sub:'<span class="warn">needs Instagram link</span>',open:{k:'inbox',t:'dms'}}))}
+      ${W('t-brand','Brand emails',tile({icon:'mail',label:'Brand emails',value:full((d.brands||[]).length),sub:(d.brands||[]).length?'collab / sponsorship mail':'none yet',open:{k:'inbox',t:'brands'}}))}
+      ${W('t-ads','Ads',tile({icon:'ad',label:'Ads',value:ads.connected?inr(ads.spent):'—',sub:ads.connected?`${k(ads.reach)} reached`:'<span class="warn">not connected</span>',open:{k:'ads'}}))}
+    </div>
     <div class="sec kpis">
-      ${W('t-week','Last 7 days',kpi(`Last ${h.weekDays||7} days`,k(h.week),'views gained',{k:'week'},'cal'))}
       ${W('k-posts','Posts',kpi('Posts',full(h.posts),pl==='all'?'unique reels':'on '+PNAME[pl],{k:'metric',m:'views'},'content'))}
       ${W('k-avg','Avg views / post',kpi('Avg / post',k(avg),'views',{k:'metric',m:'views'},'eye'))}
       ${W('k-likes','Likes',kpi('Likes',k(h.likes),'tap for top posts',{k:'metric',m:'likes'},'heart'))}
       ${W('k-cmts','Comments (count)',kpi('Comments',k(h.comments),'tap for top posts',{k:'metric',m:'comments'},'chat'))}
       ${W('k-shares','Shares',kpi('Shares',k(h.shares),pl==='youtube'?'not reported':'tap for top posts',{k:'metric',m:'shares'},'share'))}
       ${W('k-eng','Engagement',kpi('Engagement',eng==null?'—':eng.toFixed(1)+'%','interactions ÷ views',{k:'metric',m:'eng'},'spark'))}
-      ${W('t-cmt','Comment inbox',kpi('Comment inbox',full(cm.length),cm.length?(open?`<span class="warn">${open} not replied</span>`:'<span class="up">all replied</span>'):'—',{k:'inbox',t:'comments'},'chat'))}
-      ${pl!=='youtube'&&SPL()?W('t-story','Instagram stories',kpi('Stories · 30d',k(sv),`${full(spv('reach','STORY'))} reached`,{k:'stories'},'spark')):''}
-      ${pl!=='instagram'&&pl!=='facebook'?W('t-long','YouTube long videos',kpi('Long videos',full(longs.length),`${pub.length} public · ${wh(sum(longs,v=>(ytStat(v.id)||{}).minutes||0))} watched`,{k:'library'},'film')):''}
-      ${W('t-dm','Messages (DMs)',kpi('Messages','—','<span class="warn">needs Instagram link</span>',{k:'inbox',t:'dms'},'dm'))}
-      ${W('t-brand','Brand emails',kpi('Brand emails',full((d.brands||[]).length),(d.brands||[]).length?'collab mail':'none yet',{k:'inbox',t:'brands'},'mail'))}
-      ${W('t-ads','Ads',kpi('Ads',ads.connected?inr(ads.spent):'—',ads.connected?`${k(ads.reach)} reached`:'<span class="warn">not connected</span>',{k:'ads'},'ad'))}
     </div>
     <div class="sec g2 wrow">${W('c-daily','Chart: views per day',chartCard('daily'))}${pl==='youtube'?W('c-yt','Chart: YouTube views per day',chartCard('ytviews')):W('c-fol','Chart: new followers per day',chartCard('fgain'))}</div>
     ${(pl==='all'||pl==='instagram')&&SPL()?W('stories','Instagram stories card',`<div class="sec">${storiesCard()}</div>`):''}
@@ -1556,8 +1598,9 @@ function bind(){
   v.querySelectorAll('[data-cust]').forEach(b=>b.onclick=custSheet);
   v.querySelectorAll('[data-hide]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();hideW(b.dataset.hide)});
   v.querySelectorAll('[data-show]').forEach(b=>b.onclick=e=>{e.stopPropagation();showW(b.dataset.show)});
+  v.querySelectorAll('[data-eundo]').forEach(b=>b.onclick=()=>undoHide());
   v.querySelectorAll('[data-edone]').forEach(b=>b.onclick=()=>{st.edit=false;document.body.classList.remove('editing');render();});
-  v.querySelectorAll('[data-ereset]').forEach(b=>b.onclick=()=>{const h=hiddenW();Object.keys(h).filter(x=>x.startsWith(st.tab+':')).forEach(x=>delete h[x]);store.set('vl.hide',JSON.stringify(h));render();toast('Back to the default layout',null);});
+  v.querySelectorAll('[data-ereset]').forEach(b=>b.onclick=()=>{const h=hiddenW();Object.keys(h).filter(x=>x.startsWith(st.tab+':')).forEach(x=>delete h[x]);store.set('vl.hide',JSON.stringify(h));UNDO.length=0;flipRender(render);toast('Back to the default layout',null);});
   v.querySelectorAll('[data-yt]').forEach(b=>b.onclick=e=>{e.stopPropagation();ytSheet(b.dataset.yt)});
   v.querySelectorAll('[data-ptype]').forEach(b=>b.onclick=()=>{st.ptype=b.dataset.ptype;render()});
   v.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{st.metric=b.dataset.metric;render()});
