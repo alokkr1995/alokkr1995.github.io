@@ -16,7 +16,8 @@ RAW_DIR (any missing file is skipped):
   ads.json          {"connected":bool,"spent","impressions","reach","clicks","campaigns":[...]}
   ig_split.json     raw vidiq_instagram_my_account_analytics native report (metrics views,reach,total_interactions,shares,
                     replies,likes,comments,saves; breakdown media_product_type; total_value; last_30_days) -> stories vs reels vs ads
-  (yt_daily/comments/brands/ads are cached in tools/extras.enc.json, so a run may skip them)
+  yt_library.json   {"videos":[vidiq_user_videos items: all long videos (any privacy) + every private/unlisted/scheduled video]}
+  (yt_daily/comments/brands/ads/yt_library are cached in tools/extras.enc.json, so a run may skip them)
   post_log.csv      (local only) Kathalok post log: reel ids + links per platform
   scripts.json      (local only) [{"key","date","src","mtime","text"}] script candidates from E:
   hourly_performance.csv (local only, used once to seed history)
@@ -558,6 +559,12 @@ data = {
     "comments": comments_out, "commentsAt": cm.get("_at"),
     "brands": (extras.get("brands") or {}).get("items", []), "brandsAt": (extras.get("brands") or {}).get("_at"),
     "ads": extras.get("ads"), "connect": extras.get("connect") or {},
+    "followerSnaps": [{"t": x["t"], **x["f"]} for x in hist["snapshots"] if x.get("f")][-400:],
+    "ytLibrary": [{"id": v.get("videoId"), "title": v.get("title"), "status": v.get("privacyStatus"), "type": v.get("videoType"),
+                   "published": v.get("publishedAt"), "scheduled": v.get("scheduledPublishAt"), "duration": v.get("duration"),
+                   "views": v.get("viewCount") or 0, "likes": v.get("likeCount") or 0, "comments": v.get("commentCount") or 0,
+                   "thumb": v.get("thumbnailUrl")} for v in (extras.get("yt_library") or {}).get("videos", [])],
+    "ytLibraryAt": (extras.get("yt_library") or {}).get("_at"),
     "igSplit": ig_split,
     "schedule": {"refresh": ["08:23", "13:23", "18:23", "23:23"], "replies": ["10:13", "14:13", "19:13", "23:13"], "tz": "Asia/Kolkata"},
 }

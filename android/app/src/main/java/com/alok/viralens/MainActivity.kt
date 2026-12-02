@@ -41,7 +41,7 @@ class MainActivity : AppCompatActivity() {
             setSupportMultipleWindows(false)
             javaScriptCanOpenWindowsAutomatically = false
             cacheMode = if (isOnline()) WebSettings.LOAD_DEFAULT else WebSettings.LOAD_CACHE_ELSE_NETWORK
-            userAgentString = "$userAgentString ViralensAndroid/${BuildConfigLite.VERSION}"
+            userAgentString = "$userAgentString ViralensAndroid/${BuildConfigLite.VERSION} build/${appBuild()}"
         }
 
         web.webChromeClient = WebChromeClient()
@@ -84,10 +84,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     @Suppress("DEPRECATION")
+    private fun appBuild(): Long = try {
+        val pi = packageManager.getPackageInfo(packageName, 0)
+        if (android.os.Build.VERSION.SDK_INT >= 28) pi.longVersionCode else pi.versionCode.toLong()
+    } catch (e: Exception) { 0L }
+
+    @Suppress("DEPRECATION")
     private fun isOnline(): Boolean {
         val cm = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
         return cm.activeNetworkInfo?.isConnected == true
     }
 }
 
-object BuildConfigLite { const val VERSION = "4.1" }
+object BuildConfigLite { const val VERSION = "5.0" }

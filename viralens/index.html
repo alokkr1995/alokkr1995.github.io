@@ -500,6 +500,67 @@ button.link svg{width:14px;height:14px}
 .swhint i{width:6px;height:6px;border-radius:50%;background:var(--line2);transition:.25s}
 .swhint i.on{width:18px;border-radius:4px;background:var(--ac)}
 @media(min-width:980px){.swhint{display:none}}
+
+/* ---- v5: customisable widgets, YouTube library, best-time page, bigger desktop type ---- */
+.tiles{display:flex!important;flex-wrap:wrap;gap:10px}
+.tiles>.wg{display:contents}
+.tiles .tile{flex:1 1 calc(50% - 7px);min-width:0}
+@media(min-width:900px){.tiles .tile{flex:1 1 calc(25% - 11px)}}
+.wg{display:block;min-width:0}
+.wrow:has(>.wg:only-child){grid-template-columns:1fr}
+.wrow:not(:has(>.wg)){display:none}
+@keyframes wgin{0%{opacity:0;transform:scale(.92) translateY(14px)}55%{opacity:1;transform:scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes wgglow{0%,40%{box-shadow:0 0 0 2px var(--ac),0 0 34px var(--tint)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes wgout{to{opacity:0;transform:scale(.94)}}
+.wg-new>*{animation:wgin .62s cubic-bezier(.2,.8,.2,1) both}
+.wg-new .card,.wg-new.card,.wg-new>.card{animation:wgin .62s cubic-bezier(.2,.8,.2,1) both,wgglow 1.6s ease-out .2s}
+.wg-out>*{animation:wgout .26s ease-in forwards}
+.ibtn.cust{width:36px;height:36px}.ibtn.cust svg{width:17px;height:17px}
+.cust{display:flex;flex-direction:column}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.crow:last-child{border-bottom:0}
+.crow input{position:absolute;opacity:0;pointer-events:none}
+.crow .sw{width:44px;height:26px;border-radius:99px;background:var(--s3);position:relative;flex:none;transition:.25s}
+.crow .sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s cubic-bezier(.2,.8,.2,1)}
+.crow input:checked+.sw{background:var(--acg)}.crow input:checked+.sw::after{transform:translateX(18px)}
+.bt{cursor:pointer}.bt .go{width:16px;height:16px;color:var(--tx3)}
+.explain p{font-size:13.5px;line-height:1.65;color:var(--tx2);margin:0 0 8px}.explain b{color:var(--tx)}
+.heat{border-collapse:separate;border-spacing:3px;font-size:11px;min-width:100%}
+.heat th{color:var(--tx3);font-weight:600;padding:2px}.heat td:first-child{color:var(--tx2);font-weight:700;padding-right:6px;white-space:nowrap}
+.heat td i{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:42px;border-radius:8px;font-style:normal;font-weight:700;color:#fff}
+.heat td i small{font-size:9px;font-weight:600;opacity:.75}
+.seg2.ptype{margin-bottom:12px}.seg2.ptype button{font-size:12.5px;padding:10px 6px}
+.poster.yt{width:220px}.poster.yt .ph{aspect-ratio:16/9}
+.poster.yt .pt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600;font-size:12.5px;line-height:1.35}
+.pgrid.wide{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important}
+.pgrid.wide .poster.yt{width:auto}
+.poster.yt.short .ph{aspect-ratio:9/16}
+.ytst{position:absolute;left:8px;top:8px;z-index:1;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff}
+.ytst svg{width:11px;height:11px}.ytst.public{display:none}.ytst.scheduled{background:rgba(245,182,91,.92);color:#1a1206}.ytst.private,.ytst.unlisted{background:rgba(30,30,36,.85)}
+.ytst.inl{position:static}.ytst.inl.public{display:inline-flex;background:var(--ytg)}
+.dur{position:absolute;right:8px;top:8px;z-index:1;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff}
+.poster.yt .vdot{display:none}
+.ytd .th{aspect-ratio:16/9;width:150px;height:auto}
+.apkbar{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:14px;background:var(--tint);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);font-size:13px}
+.apkbar img{width:36px;height:36px;border-radius:9px}.apkbar div{flex:1}.apkbar b{display:block}
+@media(min-width:1200px){
+  body{font-size:15px}
+  .tile{min-height:clamp(140px,10vw,210px);padding:clamp(16px,1.25vw,26px)}
+  .tile .n{font-size:clamp(34px,2.75vw,62px);margin-top:clamp(12px,1vw,20px)}
+  .tile .l{font-size:clamp(12px,.82vw,15.5px)}.tile .d{font-size:clamp(12.5px,.88vw,16px)}
+  .tile .ico{width:clamp(28px,2vw,40px);height:clamp(28px,2vw,40px)}.tile .ico svg{width:clamp(16px,1.1vw,22px);height:clamp(16px,1.1vw,22px)}
+  .spk,.spk svg{height:clamp(30px,2.4vw,48px)}
+  .kpi{padding:clamp(14px,1.1vw,22px)}.kpi .n{font-size:clamp(26px,2vw,42px)}.kpi .l{font-size:clamp(10.5px,.78vw,14px)}.kpi .d{font-size:clamp(11.5px,.8vw,14.5px)}
+  .pcard{padding:clamp(16px,1.3vw,26px)}.pcard .pn{font-size:clamp(30px,2.5vw,52px)}.pcard .pm{font-size:clamp(11.5px,.8vw,14.5px)}.pcard .pm b{font-size:clamp(16px,1.3vw,26px)}
+  .h1{font-size:clamp(30px,2.3vw,46px)}.sec-h h2{font-size:clamp(17px,1.2vw,23px)}
+  .poster{width:clamp(150px,9.5vw,210px)}.poster .ov b{font-size:clamp(20px,1.45vw,30px)}.poster .pt{font-size:clamp(12.5px,.85vw,15px)}
+  .poster.yt{width:clamp(220px,15vw,320px)}
+  .row2{grid-template-columns:clamp(52px,3.6vw,70px) 1fr auto}.row2 .th{width:clamp(52px,3.6vw,70px);height:clamp(70px,4.8vw,94px)}
+  .row2 .t{font-size:clamp(13.5px,.95vw,17px)}.row2 .rt b{font-size:clamp(18px,1.3vw,26px)}
+  .bar .tt{font-size:clamp(13px,.9vw,16px)}.chart .cv{min-height:clamp(220px,15vw,340px)}
+  .seg button{font-size:clamp(13px,.9vw,16px);padding:clamp(9px,.7vw,13px) 12px}
+}
+.live{font-style:normal;color:#7FD48B;font-size:9px;margin-left:4px;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -528,7 +589,7 @@ button.link svg{width:14px;height:14px}
       <button class="chsel" id="chBtn"><span class="av" id="chAv">क</span><span id="chName">The Katha Lok</span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="sp"></div>
       <button class="ibtn" id="installBtn" title="Install" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></button>
-      <button class="ibtn mob" id="refreshBtn" title="Update now"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
+      <button class="ibtn mob" id="refreshBtn" title="Refresh now"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
       <button class="ibtn mob" id="infoBtn" title="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></button>
     </header>
     <div class="seg" id="platBar"></div>
@@ -542,7 +603,7 @@ button.link svg{width:14px;height:14px}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='4.2.0';
+const APP_VERSION='5.0.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -571,6 +632,10 @@ const I={
  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+ film:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l4 2.5-4 2.5z"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
 };
 const PF={
  all:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -585,7 +650,7 @@ const VLABEL={viral:'Viral',strong:'Strong',average:'Average',weak:'Weak',early:
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const startTab=(()=>{const h=location.hash.slice(1);return h==='overview'?'dash':TABS.some(t=>t[0]===h)?h:'dash'})();
 const st={data:null,tab:startTab,page:null,plat:store.get('vl.plat')||'all',channel:store.get('vl.ch')||'kathalok',series:'all',verdict:'all',sort:'newest',q:'',
-  view:store.get('vl.view')||'grid',metric:'avg',group:'series',race:null,h2h:[null,null],trendKey:'followers',inbox:'comments',cfilter:'all'};
+  view:store.get('vl.view')||'grid',metric:'avg',group:'series',race:null,h2h:[null,null],trendKey:'followers',inbox:'comments',cfilter:'all',ptype:'reels'};
 
 /* ---------- format ---------- */
 const nf=new Intl.NumberFormat('en-IN');
@@ -597,7 +662,9 @@ function k(n){if(n==null||isNaN(n))return '—';n=+n;const a=Math.abs(n);
 const full=n=>n==null||isNaN(n)?'—':nf.format(Math.round(n));
 const inr=n=>'₹'+nf.format(Math.round(n||0));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function ago(iso){if(!iso)return '—';const d=(Date.now()-new Date(iso))/1e3;if(d<60)return'just now';if(d<3600)return Math.floor(d/60)+' min ago';if(d<86400)return Math.floor(d/3600)+' h ago';return Math.floor(d/86400)+' days ago';}
+function ago(iso){if(!iso)return '—';const t=new Date(iso),n=new Date();const tm=t.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const dd=Math.round((day(n)-day(t))/864e5);
+  return dd<=0?tm:dd===1?'yesterday '+tm:t.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+tm;}
 const dshort=iso=>new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const dday=iso=>new Date(iso).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 const tshort=iso=>new Date(iso).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
@@ -636,7 +703,7 @@ async function load(manual){
     catch(e){store.del('vtg.key');showLock('Your access key changed — enter the new one.');}
   }
   rb.classList.remove('spin');
-  if(manual&&st.data)toast('Up to date · data from '+ago(st.data.updated),null);
+  if(manual&&st.data)toast('Up to date · last refreshed '+ago(st.data.updated),null);
   $('#splash').classList.add('hide');
 }
 function showLock(msg){$('#lock').style.display='flex';$('#lockErr').textContent=msg||'';setTimeout(()=>$('#lockIn').focus(),200);}
@@ -672,19 +739,53 @@ function setPlat(p){st.plat=p;store.set('vl.plat',p);st.series='all';st.race=nul
 /* ---------- swipe left / right anywhere to switch All → Instagram → YouTube → Facebook ---------- */
 const PLAT_ORDER=['all','instagram','youtube','facebook'];
 function drawSwipeHint(){const h=$('#swHint');if(h)h.innerHTML=PLAT_ORDER.map(p=>`<i class="${st.plat===p?'on':''}"></i>`).join('');}
-function swipeTo(p,dir){setPlat(p);const v=$('#view');v.classList.remove('sw-l','sw-r');void v.offsetWidth;v.classList.add(dir>0?'sw-l':'sw-r');setTimeout(()=>v.classList.remove('sw-l','sw-r'),380);drawSwipeHint();}
-(function(){let sx=0,sy=0,t0=0,ok=false;
+function swipeTo(p,dir){const v=$('#view');
+  // slide the current page out, swap the platform, slide the new page in from the other side
+  v.style.transition='transform .2s cubic-bezier(.4,0,1,1),opacity .2s';v.style.transform=`translate3d(${-dir*38}%,0,0)`;v.style.opacity='0';
+  setTimeout(()=>{setPlat(p);v.style.transition='none';v.style.transform=`translate3d(${dir*38}%,0,0)`;v.style.opacity='0';void v.offsetWidth;
+    v.style.transition='transform .34s cubic-bezier(.2,.8,.2,1),opacity .3s';v.style.transform='none';v.style.opacity='1';drawSwipeHint();
+    setTimeout(()=>{v.style.transition='';v.style.transform='';v.style.opacity='';},360);},190);}
+(function(){let sx=0,sy=0,t0=0,on=false,lock=0,dx=0;const v=()=>$('#view');
   const blocked=t=>t.closest('.cv,.rail,.tw,.chips:not(.wrap),.seg,.seg2,input,select,textarea,.sheet,.lock,[data-noswipe]');
-  document.addEventListener('touchstart',e=>{ok=false;if(e.touches.length!==1||!st.data)return;const t=e.target;
-    if(!t.closest('main')||blocked(t))return;const x=e.touches[0].clientX;if(x<24||x>innerWidth-24)return;
-    ok=true;sx=x;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
-  document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const c=e.changedTouches[0];const dx=c.clientX-sx,dy=c.clientY-sy;
-    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>900)return;
-    if($('#sheet').classList.contains('show'))return;
-    const i=PLAT_ORDER.indexOf(st.plat)+(dx<0?1:-1);if(i<0||i>=PLAT_ORDER.length)return;
-    swipeTo(PLAT_ORDER[i],dx<0?1:-1);},{passive:true});
+  const canGo=d=>{const i=PLAT_ORDER.indexOf(st.plat)+d;return i>=0&&i<PLAT_ORDER.length;};
+  document.addEventListener('touchstart',e=>{on=false;lock=0;dx=0;if(e.touches.length!==1||!st.data)return;const t=e.target;
+    if(!t.closest('main')||blocked(t)||$('#sheet').classList.contains('show'))return;const x=e.touches[0].clientX;if(x<18||x>innerWidth-18)return;
+    on=true;sx=x;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!on)return;const x=e.touches[0].clientX,y=e.touches[0].clientY;dx=x-sx;const dy=y-sy;
+    if(!lock){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3)lock=1;else if(Math.abs(dy)>10){on=false;return;}else return;}
+    e.preventDefault();const edge=!canGo(dx<0?1:-1);const m=edge?dx*.22:dx;   // rubber-band at the ends
+    const el=v();el.style.transition='none';el.style.transform=`translate3d(${m}px,0,0)`;el.style.opacity=String(1-Math.min(.45,Math.abs(m)/innerWidth));},{passive:false});
+  document.addEventListener('touchend',()=>{if(!on||!lock){on=false;return;}on=false;const el=v();const fast=Math.abs(dx)/(Date.now()-t0)>.45;
+    const d=dx<0?1:-1;
+    if((Math.abs(dx)>innerWidth*.22||(fast&&Math.abs(dx)>40))&&canGo(d)){const i=PLAT_ORDER.indexOf(st.plat)+d;
+      el.style.transition='transform .18s ease-in,opacity .18s';el.style.transform=`translate3d(${-d*innerWidth*.5}px,0,0)`;el.style.opacity='0';
+      setTimeout(()=>{setPlat(PLAT_ORDER[i]);el.style.transition='none';el.style.transform=`translate3d(${d*innerWidth*.4}px,0,0)`;void el.offsetWidth;
+        el.style.transition='transform .34s cubic-bezier(.2,.8,.2,1),opacity .3s';el.style.transform='none';el.style.opacity='1';drawSwipeHint();
+        setTimeout(()=>{el.style.transition='';el.style.transform='';el.style.opacity='';},360);},170);}
+    else{el.style.transition='transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s';el.style.transform='none';el.style.opacity='1';setTimeout(()=>{el.style.transition='';el.style.transform='';el.style.opacity='';},320);}},{passive:true});
 })();
 
+
+/* ---------- customisable pages: every block is a widget you can hide or bring back ---------- */
+const WPAGES={dash:'Home',today:'Today',content:'Posts',inbox:'Inbox',compare:'Compare',earnings:'Earn'};
+const WREG={};let WNEW=null;
+const hiddenW=()=>{try{return JSON.parse(store.get('vl.hide')||'{}')}catch(e){return {}}};
+function W(id,label,html,cls=''){const pg=st.page?null:st.tab;
+  if(pg){(WREG[pg]=WREG[pg]||new Map()).set(id,label);if(hiddenW()[pg+':'+id])return '';}
+  if(!html)return '';return `<div class="wg ${cls} ${WNEW===id?'wg-new':''}" data-wg="${id}">${html}</div>`;}
+function custSheet(){const pg=st.tab;const list=[...(WREG[pg]||new Map())];
+  const draw=()=>{const h=hiddenW();return list.map(([id,l])=>`<label class="crow"><span>${esc(l)}</span><input type="checkbox" data-wid="${id}" ${h[pg+':'+id]?'':'checked'}><i class="sw"></i></label>`).join('');};
+  sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3>Customise ${WPAGES[pg]}</h3><p style="margin:4px 0 14px">Switch boxes on or off. The page rearranges itself and remembers your choice on this device.</p>
+    <div class="cust" id="custList">${draw()}</div>
+    <div class="btns" style="justify-content:flex-start;margin-top:16px"><button class="btn" data-closesheet>Done</button><button class="btn ghost" id="custReset">Reset to default</button></div>`);
+  const wire=()=>$$('#custList [data-wid]').forEach(c=>c.onchange=()=>{const h=hiddenW(),key=pg+':'+c.dataset.wid;
+    if(c.checked){delete h[key];store.set('vl.hide',JSON.stringify(h));WNEW=c.dataset.wid;render();
+      setTimeout(()=>{const el=$(`[data-wg="${WNEW}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'});},60);setTimeout(()=>{WNEW=null;},1200);}
+    else{h[key]=1;store.set('vl.hide',JSON.stringify(h));const el=$(`[data-wg="${c.dataset.wid}"]`);if(el){el.classList.add('wg-out');setTimeout(render,280);}else render();}});
+  wire();
+  $('#custReset').onclick=()=>{const h=hiddenW();Object.keys(h).filter(x=>x.startsWith(pg+':')).forEach(x=>delete h[x]);store.set('vl.hide',JSON.stringify(h));render();$('#custList').innerHTML=draw();wire();toast('Back to the default layout',null);};
+}
 
 /* ---------- data layer ---------- */
 const D=()=>st.data;
@@ -716,6 +817,20 @@ function PS(plat=st.plat){
   }
   if(plat===st.plat)_pc={k:key,v:arr};return arr;
 }
+// YouTube library (long videos, private, scheduled)
+const isoDur=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||'')||[];const t=(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);return t>=3600?Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'):Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+const ytStatus=v=>v.status==='public'?'Public':v.scheduled&&new Date(v.scheduled)>new Date()&&new Date(v.scheduled).getFullYear()<=new Date().getFullYear()?'Scheduled':v.status==='unlisted'?'Unlisted':'Private';
+function ytPoster(v){const stt=ytStatus(v);
+  return `<button class="poster yt ${v.type}" data-yt="${esc(v.id)}"><div class="ph" style="background-image:url('${esc(v.thumb||'')}')"><span class="ytst ${stt.toLowerCase()}">${stt==='Public'?'':icon(stt==='Scheduled'?'clock':'lock')}${stt}</span><span class="dur">${isoDur(v.duration)}</span>
+    <div class="ov"><b>${k(v.views)}</b><small>views</small></div></div><div class="pt">${esc(v.title)}</div><div class="pd">${stt==='Scheduled'?'goes live '+ago(v.scheduled):dshort(v.published)}</div></button>`;}
+function ytSheet(id){const v=(D().ytLibrary||[]).find(x=>x.id===id);if(!v)return;const stt=ytStatus(v);
+  sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="dhead ytd"><div class="th" style="background-image:url('${esc(v.thumb||'')}')"></div><div><div class="eyebrow">YouTube · ${v.type==='long'?'long video':v.type==='short'?'Short':v.type} · ${isoDur(v.duration)}</div><div class="t" style="margin-top:8px">${esc(v.title)}</div>
+      <div style="margin-top:10px"><span class="ytst inl ${stt.toLowerCase()}">${stt}</span></div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px">${stt==='Scheduled'?'Goes live '+new Date(v.scheduled).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Uploaded '+new Date(v.published).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</div></div></div>
+    <div class="mini" style="margin-top:16px"><div><span>Views</span><b>${full(v.views)}</b></div><div><span>Likes</span><b>${full(v.likes)}</b></div><div><span>Comments</span><b>${full(v.comments)}</b></div></div>
+    ${stt!=='Public'?`<div class="note">${stt==='Scheduled'?'YouTube will publish it on its own at that time.':'Only you can see this video — its views are from you or people you sent the link to.'}</div>`:''}
+    <div class="plinks" style="margin-top:14px">${v.status==='public'?`<a class="youtube" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${PF.youtube}Watch on YouTube</a>`:''}<a class="youtube" href="https://studio.youtube.com/video/${esc(v.id)}/edit" target="_blank" rel="noopener">${PF.youtube}Open in YouTube Studio</a></div>`);}
 const pieceById=id=>PS().find(p=>p.id===id)||D().pieces.find(p=>p.id===id);
 function headline(pl){
   const d=D(),t=d.today;
@@ -739,10 +854,19 @@ function headline(pl){
     fToday:parts.some(x=>x.fToday!=null)?add('fToday'):null,gained30:add('gained30'),earn:d.earnings.total||0};
 }
 // follower gains per day, per platform (Instagram from Instagram's daily series, YouTube from YouTube Analytics)
+const istDate=iso=>new Date(new Date(iso).getTime()+330*6e4).toISOString().slice(0,10);
+function snapDays(){ // last follower count Viralens saw on each day (it reads the counts 4x a day)
+  const out={};(D().followerSnaps||[]).forEach(x=>{const dt=istDate(x.t);out[dt]=Object.assign(out[dt]||{},{instagram:x.instagram??(out[dt]||{}).instagram,youtube:x.youtube??(out[dt]||{}).youtube,t:x.t});});return out;}
 function followerDays(){
   const d=D(),m={};
-  (d.igTrend||[]).forEach(x=>{(m[x.date]=m[x.date]||{date:x.date}).instagram=x.followers;});
+  const tr=d.igTrend||[];let lastNZ=-1;tr.forEach((x,i)=>{if(x.followers>0)lastNZ=i;});
+  tr.forEach((x,i)=>{(m[x.date]=m[x.date]||{date:x.date}).instagram=i>lastNZ?null:x.followers;});   // trailing zeros = Instagram hasn't reported those days yet
   (d.ytDaily||[]).forEach(x=>{(m[x.date]=m[x.date]||{date:x.date}).youtube=(x.subsGained||0)-(x.subsLost||0);});
+  // newest days: gain = our last reading that day minus our last reading the day before (platform reports arrive 1-3 days late)
+  const sd=snapDays(),days=Object.keys(sd).sort();
+  days.forEach((dt,i)=>{if(!i)return;const a=sd[days[i-1]],b=sd[dt];const r=m[dt]=m[dt]||{date:dt};r.src=r.src||{};
+    ['instagram','youtube'].forEach(p=>{if(a[p]!=null&&b[p]!=null){r[p]=b[p]-a[p];r.src[p]='viralens';}});
+    if(dt===istDate(new Date().toISOString()))r.partial=true;});
   return Object.values(m).sort((a,b)=>a.date.localeCompare(b.date));
 }
 function followerTotals(){ // running totals, worked back from today's counts
@@ -849,6 +973,8 @@ const CHARTS={
   reach:{title:'Instagram reach per day',sub:'Unique accounts reached each day',make:(W,H)=>{const t=D().igTrend;return lines(W,H,{labels:t.map(x=>dshort(x.date)),series:[{name:'Reach',color:PCOL.instagram,values:t.map(x=>x.reach)}],area:true});}},
   ytviews:{title:'YouTube views per day',sub:'From YouTube Analytics (2–3 days late) · with watch time',make:(W,H)=>{const t=D().ytDaily||[];return bars(W,H,{labels:t.map(x=>dshort(x.date)),series:[{name:'Views',color:PCOL.youtube,values:t.map(x=>x.views)}]});},
     table:()=>{const t=(D().ytDaily||[]).slice().reverse();return {head:['Day','Views','Watch hrs','Subs +','Likes'],rows:t.map(x=>[dday(x.date),full(x.views),(x.minutes/60).toFixed(1),'+'+full(x.subsGained-x.subsLost),full(x.likes)])};}},
+  serie:{title:'Views per episode',sub:'Each episode in the order it went live',make:(W,H)=>{const s=seriesOf().find(x=>x.name===st.serName);const it=s?s.items:[];
+    return bars(W,H,{labels:it.map((x,j)=>'Ep '+(j+1)+' · '+dshort(x.d)),series:[{name:'Views',color:st.plat==='all'?'#D3B37A':PCOL[st.plat],values:it.map(x=>x.v)}],stacked:false});}},
   race:{title:'Series race',sub:'Views per episode, in posting order (log scale)',make:(W,H)=>{const cols=RACE_COLS;
     const ss=seriesOf().filter(s=>st.race.includes(s.name));const n=Math.max(...ss.map(s=>s.items.length),1);
     return lines(W,H,{labels:Array.from({length:n},(_,j)=>'Episode '+(j+1)),series:ss.map(s=>({name:s.name,color:cols[st.race.indexOf(s.name)%cols.length],values:Array.from({length:n},(_,j)=>s.items[j]?s.items[j].v:null)})),dots:true,log:true});}},
@@ -898,7 +1024,7 @@ function platBar(){
 function render(){
   const v=$('#view');const d=D();
   document.body.dataset.plat=st.plat;
-  $('#sideFoot').innerHTML=d?`<button class="sfrow" data-upd>${icon('cal')}<span>Data updated<br><b>${ago(d.updated)}</b> · next ${tshort(nextSlot(SCHED().refresh).toISOString())}</span></button>
+  $('#sideFoot').innerHTML=d?`<button class="sfrow" data-upd>${icon('cal')}<span>Last refreshed<br><b>${ago(d.updated)}</b> · next ${tshort(nextSlot(SCHED().refresh).toISOString())}</span></button>
     <button class="sfrow" id="sideSet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg><span>Settings</span></button>
     <div class="ver">v${APP_VERSION} · beta</div>`:'';
   $$('#sideFoot [data-upd]').forEach(b=>b.onclick=updSheet);const ss=$('#sideSet');if(ss)ss.onclick=()=>$('#infoBtn').onclick();
@@ -916,7 +1042,7 @@ function render(){
   bind();requestAnimationFrame(drawCharts);
 }
 const TITLES={dash:'Dashboard',today:'Today',content:'Posts',inbox:'Inbox',compare:'Compare',earnings:'Earnings'};
-const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Update times">${PF[st.plat]||''}<span>${platTag()} · ${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span>${jobBusy('refresh')?'Updating…':'Update now'}</span></button></div></div>`;
+const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span>${platTag()} · updated ${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span>${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button>${WPAGES[st.tab]?`<button class="ibtn cust" data-cust title="Choose what this page shows">${icon('sliders')}</button>`:''}</div></div>`;
 const backHead=(t,sub)=>`<div class="bh"><button class="backbtn" data-back>${icon('back')}<span>Back</span></button><div><h1 class="h1">${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
 function notConnected(p){const c=(D().connect||{})[p];
   return `<div class="card pad sec nc ${p}"><div class="ic">${PF[p]||PF.all}</div><h2>${PNAME[p]} isn't connected yet</h2>
@@ -945,43 +1071,49 @@ dash(){
   const e=d.earnings,ads=d.ads||{};
   const ser=seriesOf().filter(s=>s.name!=='Other');const maxV=Math.max(...ser.map(s=>s.views),1);
   const hrs=hoursOf(),maxH=Math.max(...hrs.map(x=>x.median),1),best=[...hrs].filter(x=>x.n>=3).sort((a,b)=>b.median-a.median)[0];
+  const lib=D().ytLibrary||[],longs=lib.filter(v=>v.type==='long'),pub=longs.filter(v=>v.status==='public');
+  const sv=spv('views','STORY');
   return `<section>
     ${pageHead()}
     <div class="tiles">
-      ${tile({icon:'users',label:fLabel,value:full(h.followers),sub:(h.gained30?`<span class="up">+${full(h.gained30)}</span> in 30 days`:'')+(h.fToday?` · <span class="up">+${full(h.fToday)} today</span>`:''),spark:fsp,open:{k:'followers'},cls:'hero'})}
-      ${tile({icon:'eye',label:'Total views',value:full(h.total),sub:pl==='youtube'&&d.ytSplit?`Shorts ${k(d.ytSplit.shorts[0])} · Long ${k(d.ytSplit.long[0])}`:'All time',split,open:{k:'views'}})}
-      ${tile({icon:'bolt',label:'Views today',value:full(h.today),sub:h.yesterday!=null?(h.today>=h.yesterday?`<span class="up">Ahead of yesterday (${k(h.yesterday)})</span>`:`Yesterday: ${k(h.yesterday)}`):'',split:tsplit,open:{k:'todayv'}})}
-      ${tile({icon:'cal',label:`Last ${h.weekDays||7} days`,value:full(h.week),sub:'Views gained',spark:vsp,open:{k:'week'}})}
+      ${W('t-fol','Followers / subscribers',tile({icon:'users',label:fLabel,value:full(h.followers),sub:(h.gained30?`<span class="up">+${full(h.gained30)}</span> in 30 days`:'')+(h.fToday?` · <span class="up">+${full(h.fToday)} today</span>`:''),spark:fsp,open:{k:'followers'},cls:'hero'}))}
+      ${W('t-views','Total views',tile({icon:'eye',label:'Total views',value:full(h.total),sub:pl==='youtube'&&d.ytSplit?`Shorts ${k(d.ytSplit.shorts[0])} · Long videos ${k(sum(longs,v=>v.views))}`:'All time',split,open:{k:'views'}}))}
+      ${W('t-today','Views today',tile({icon:'bolt',label:'Views today',value:full(h.today),sub:h.yesterday!=null?(h.today>=h.yesterday?`<span class="up">Ahead of yesterday (${k(h.yesterday)})</span>`:`Yesterday: ${k(h.yesterday)}`):'',split:tsplit,open:{k:'todayv'}}))}
+      ${W('t-week','Last 7 days',tile({icon:'cal',label:`Last ${h.weekDays||7} days`,value:full(h.week),sub:'Views gained',spark:vsp,open:{k:'week'}}))}
     </div>
     <div class="tiles four sec">
-      ${tile({icon:'earnings',label:'Earnings',value:inr(pl==='all'?e.total:(e.byPlatform||{})[pl]||0),sub:e.entries.length?`${e.entries.length} payments`:'Nothing earned yet',open:{k:'earn'}})}
-      ${tile({icon:'chat',label:'Comments',value:full(cm.length),sub:cm.length?(open?`<span class="warn">${open} not replied</span>`:'<span class="up">All replied</span>'):'—',open:{k:'inbox',t:'comments'}})}
-      ${tile({icon:'mail',label:'Brands & DMs',value:full((d.brands||[]).length),sub:(d.brands||[]).length?'brand emails':'No brand mail yet',open:{k:'inbox',t:'brands'}})}
-      ${tile({icon:'ad',label:'Ads',value:ads.connected?inr(ads.spent):'—',sub:ads.connected?`${k(ads.reach)} reached`:'<span class="warn">Not connected</span>',open:{k:'ads'}})}
+      ${W('t-earn','Earnings',tile({icon:'earnings',label:'Earnings',value:inr(pl==='all'?e.total:(e.byPlatform||{})[pl]||0),sub:e.entries.length?`${e.entries.length} payments`:'Nothing earned yet',open:{k:'earn'}}))}
+      ${W('t-cmt','Comments',tile({icon:'chat',label:'Comments',value:full(cm.length),sub:cm.length?(open?`<span class="warn">${open} not replied</span>`:'<span class="up">All replied</span>'):'—',open:{k:'inbox',t:'comments'}}))}
+      ${pl!=='youtube'?W('t-story','Instagram stories',SPL()?tile({icon:'spark',label:'Stories · 30 days',value:full(sv),sub:`${full(spv('reach','STORY'))} reached · ${full(spv('replies'))} replies`,open:{k:'stories'}}):''):''}
+      ${pl!=='instagram'&&pl!=='facebook'?W('t-long','YouTube long videos',tile({icon:'film',label:'Long videos',value:full(longs.length),sub:`${pub.length} public · ${longs.length-pub.length} private · ${k(sum(longs,v=>v.views))} views`,open:{k:'library'}})):''}
+      ${W('t-dm','Messages (DMs)',tile({icon:'dm',label:'Messages',value:'—',sub:'<span class="warn">Needs direct Instagram link</span>',open:{k:'inbox',t:'dms'}}))}
+      ${W('t-brand','Brand emails',tile({icon:'mail',label:'Brand emails',value:full((d.brands||[]).length),sub:(d.brands||[]).length?'collab / sponsorship mail':'No brand mail yet',open:{k:'inbox',t:'brands'}}))}
+      ${W('t-ads','Ads',tile({icon:'ad',label:'Ads',value:ads.connected?inr(ads.spent):'—',sub:ads.connected?`${k(ads.reach)} reached`:'<span class="warn">Not connected</span>',open:{k:'ads'}}))}
     </div>
-    <div class="sec kpis">
+    ${W('kpis','Likes, comments, shares, engagement',`<div class="sec kpis">
       ${kpi('Posts',full(h.posts),pl==='all'?'unique reels':'on '+PNAME[pl],{k:'metric',m:'views'},'content')}${kpi('Avg / post',k(avg),'views',{k:'metric',m:'views'},'eye')}
       ${kpi('Likes',k(h.likes),'tap for top posts',{k:'metric',m:'likes'},'heart')}${kpi('Comments',k(h.comments),'tap for top posts',{k:'metric',m:'comments'},'chat')}
       ${kpi('Shares',k(h.shares),pl==='youtube'?'not reported':'tap for top posts',{k:'metric',m:'shares'},'share')}${kpi('Engagement',eng==null?'—':eng.toFixed(1)+'%','interactions ÷ views',{k:'metric',m:'eng'},'spark')}
-    </div>
-    ${pl==='all'?sec('Platforms',`<div class="pcards">${['instagram','youtube','facebook'].map(p=>{const x=connected(p)?headline(p):null;
+    </div>`)}
+    ${pl==='all'?W('plats','Platform cards',sec('Platforms',`<div class="pcards">${['instagram','youtube','facebook'].map(p=>{const x=connected(p)?headline(p):null;
       return `<button class="card pcard ${p}" data-setplat="${p}"><div class="top">${pchip(p)}<b>${PNAME[p]}</b>${icon('chev','go')}</div>
         ${x?`<div class="pn">${full(x.followers)}<small>${p==='youtube'?'subscribers':'followers'}</small></div><div class="pm"><span><b>${k(x.total)}</b>views</span><span><b>${k(x.today)}</b>today</span><span><b>${full(x.posts)}</b>posts</span></div>`
-        :`<div class="pn" style="font-size:16px;opacity:.8">Not connected</div><div class="pm"><span>Tap to connect</span></div>`}</button>`;}).join('')}</div>`):''}
-    <div class="sec g2">${chartCard('daily')}${pl==='youtube'?chartCard('ytviews'):chartCard('fgain')}</div>
-    ${(pl==='all'||pl==='instagram')&&SPL()?`<div class="sec">${storiesCard()}</div>`:''}
-    ${sec('Top posts',rail(top,{ranked:true}),more('See all',{k:'metric',m:'views'}))}
-    ${sec('Latest posts',rail(latest,{today:true}),`<button class="link" data-t="content">All posts ${icon('chev')}</button>`)}
-    <div class="sec g2">
-      <div class="card pad"><div class="sec-h"><h2>Series ranking</h2><span class="muted s">total views</span></div>
+        :`<div class="pn" style="font-size:16px;opacity:.8">Not connected</div><div class="pm"><span>Tap to connect</span></div>`}</button>`;}).join('')}</div>`)):''}
+    <div class="sec g2 wrow">${W('c-daily','Chart: views per day',chartCard('daily'))}${pl==='youtube'?W('c-yt','Chart: YouTube views per day',chartCard('ytviews')):W('c-fol','Chart: new followers per day',chartCard('fgain'))}</div>
+    ${(pl==='all'||pl==='instagram')&&SPL()?W('stories','Instagram stories card',`<div class="sec">${storiesCard()}</div>`):''}
+    ${W('top','Top posts',sec('Top posts',rail(top,{ranked:true}),more('See all',{k:'metric',m:'views'})))}
+    ${W('latest','Latest posts',sec('Latest posts',rail(latest,{today:true}),`<button class="link" data-t="content">All posts ${icon('chev')}</button>`))}
+    ${pl!=='instagram'&&pl!=='facebook'&&longs.length?W('longs','YouTube long videos',sec('Long videos',`<div class="rail">${longs.map(ytPoster).join('')}</div>`,more('All',{k:'library'}))):''}
+    <div class="sec g2 wrow">
+      ${W('series','Series ranking',`<div class="card pad"><div class="sec-h"><h2>Series ranking</h2><span class="muted s">total views · tap one</span></div>
         <div class="bars">${ser.slice(0,8).map((s,i)=>`<button class="bar" data-series="${esc(s.name)}"><div class="tt"><span>${i+1}. ${esc(s.name)}</span><span>${k(s.views)}</span></div>
           <div class="tr"><div class="fl" style="width:${Math.max(1.5,s.views/maxV*100)}%;animation-delay:${i*50}ms"></div></div>
-          <div class="meta">${s.pieces} posts · typical ${k(s.median)}${s.watched!=null?' · '+pct(s.watched)+' watched':''}</div></button>`).join('')||'<div class="empty">No series yet.</div>'}</div></div>
-      <div class="card pad"><div class="sec-h"><h2>Best time to post</h2></div>
-        <div class="sub" style="margin-top:-6px">Typical views by posting hour (IST)</div>
+          <div class="meta">${s.pieces} posts · typical ${k(s.median)}${s.watched!=null?' · '+pct(s.watched)+' watched':''}</div></button>`).join('')||'<div class="empty">No series yet.</div>'}</div></div>`)}
+      ${W('best','Best time to post',`<div class="card pad bt" data-open='${JSON.stringify({k:'besttime'})}'><div class="sec-h"><h2>Best time to post</h2>${icon('chev','go')}</div>
+        <div class="sub" style="margin-top:-6px">All days together · each bar = the middle (median) views of every post published in that hour, IST</div>
         <div class="hrs">${Array.from({length:24},(_,x)=>{const o=hrs.find(y=>y.hour===x);return o?`<div class="b ${best&&x===best.hour?'best':''} ${o.n<3?'thin':''}" title="${x}:00 · ${o.n} posts · typical ${k(o.median)}"><i style="height:${Math.max(4,o.median/maxH*100)}%"></i><span>${x}</span></div>`:''}).join('')}</div>
-        ${best?`<div class="hair"></div><div class="eyebrow" style="color:var(--ac)">Sweet spot</div><div style="font-size:16px;font-weight:700;margin-top:6px">${String(best.hour).padStart(2,'0')}:00 – ${String(best.hour+1).padStart(2,'0')}:00</div><div class="note">Typical ${k(best.median)} views from ${best.n} posts. Faded bars have fewer than 3 posts.</div>`:'<div class="note">Needs at least 3 posts in one hour slot.</div>'}
-      </div>
+        ${best?`<div class="hair"></div><div class="eyebrow" style="color:var(--ac)">Sweet spot</div><div style="font-size:16px;font-weight:700;margin-top:6px">${String(best.hour).padStart(2,'0')}:00 – ${String(best.hour+1).padStart(2,'0')}:00</div><div class="note">Typical ${k(best.median)} views from ${best.n} posts. Faded bars have fewer than 3 posts. Tap for the day-by-day view.</div>`:'<div class="note">Needs at least 3 posts in one hour slot.</div>'}
+      </div>`)}
     </div>
   </section>`;
 },
@@ -997,28 +1129,31 @@ today(){
     ${pageHead()}
     <div class="sub">${greet()}, ${esc(d.user)} · ${now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</div>
     <div class="tiles" style="margin-top:16px">
-      ${tile({icon:'bolt',label:'Views today',value:full(h.today),sub:h.yesterday!=null?`Yesterday: ${full(h.yesterday)}`:'',open:{k:'todayv'},cls:'hero'})}
-      ${tile({icon:'users',label:pl==='youtube'?'New subscribers':'New followers',value:h.fToday!=null?'+'+full(h.fToday):'—',sub:h.fToday!=null?'since midnight':'shows after the next refresh',open:{k:'followers'}})}
-      ${tile({icon:'content',label:'Posted today',value:String(posted.length),sub:posted.length?posted.map(p=>esc(p.series)).join(', '):'nothing yet',open:{k:'todayv'}})}
-      ${tile({icon:'users',label:pl==='youtube'?'Subscribers':'Followers',value:full(h.followers),sub:'right now',open:{k:'followers'}})}
+      ${W('t-today','Views today',tile({icon:'bolt',label:'Views today',value:full(h.today),sub:h.yesterday!=null?`Yesterday: ${full(h.yesterday)}`:'',open:{k:'todayv'},cls:'hero'}))}
+      ${W('t-newf','New followers today',tile({icon:'users',label:pl==='youtube'?'New subscribers':'New followers',value:h.fToday!=null?'+'+full(h.fToday):'—',sub:h.fToday!=null?'since midnight':'shows after the next refresh',open:{k:'followers'}}))}
+      ${W('t-posted','Posted today',tile({icon:'content',label:'Posted today',value:String(posted.length),sub:posted.length?posted.map(p=>esc(p.series)).join(', '):'nothing yet',open:{k:'todayv'}}))}
+      ${W('t-fol','Followers right now',tile({icon:'users',label:pl==='youtube'?'Subscribers':'Followers',value:full(h.followers),sub:'right now',open:{k:'followers'}}))}
     </div>
-    ${sec('Posted today',rail(posted,{today:true}))}
-    ${sec('Moving fastest',`<div class="card list">${movers.length?movers.map(p=>row(p,{right:p=>`<b class="up">+${k(p.today)}</b><small>today</small>`,bar:p=>p.today/mx*100})).join(''):'<div class="empty">No readings for today yet — check after the next refresh.</div>'}</div>`,`<span class="muted s">views gained today</span>`)}
-    <div class="sec g2e">
-      <div><div class="sec-h"><h2><span class="dotn"></span>Needs attention</h2><span class="muted s">posted 1–4 days ago</span></div>
-        <div class="card list">${attention.length?attention.map(p=>row(p,{why:'-'})).join(''):'<div class="empty">Nothing underperforming right now. 👍</div>'}</div></div>
-      <div><div class="sec-h"><h2><span class="dotp"></span>What's working</h2><span class="muted s">posted 1–4 days ago</span></div>
-        <div class="card list">${winners.length?winners.map(p=>row(p,{why:'+'})).join(''):'<div class="empty">No standout posts in the last 4 days yet.</div>'}</div></div>
+    ${W('posted','Posted today (posters)',sec('Posted today',rail(posted,{today:true})))}
+    ${W('movers','Moving fastest',sec('Moving fastest',`<div class="card list">${movers.length?movers.map(p=>row(p,{right:p=>`<b class="up">+${k(p.today)}</b><small>today</small>`,bar:p=>p.today/mx*100})).join(''):'<div class="empty">No readings for today yet — check after the next refresh.</div>'}</div>`,`<span class="muted s">views gained today</span>`))}
+    <div class="sec g2e wrow">
+      ${W('attn','Needs attention',`<div><div class="sec-h"><h2><span class="dotn"></span>Needs attention</h2><span class="muted s">posted 1–4 days ago</span></div>
+        <div class="card list">${attention.length?attention.map(p=>row(p,{why:'-'})).join(''):'<div class="empty">Nothing underperforming right now. 👍</div>'}</div></div>`)}
+      ${W('working',"What's working",`<div><div class="sec-h"><h2><span class="dotp"></span>What's working</h2><span class="muted s">posted 1–4 days ago</span></div>
+        <div class="card list">${winners.length?winners.map(p=>row(p,{why:'+'})).join(''):'<div class="empty">No standout posts in the last 4 days yet.</div>'}</div></div>`)}
     </div>
   </section>`;
 },
 content(){
   const all=PS();const ser=[...new Set(all.map(p=>p.series))].sort();
+  const lib=D().ytLibrary||[];const ptSeg=`<div class="seg2 ptype">${[['reels','Reels & Shorts',all.length],['long','Long videos',lib.filter(v=>v.type==='long').length],['private','Private & scheduled',lib.filter(v=>v.status!=='public').length]].map(([id,l,n])=>`<button class="${st.ptype===id?'on':''}" data-ptype="${id}">${l}<span>${n}</span></button>`).join('')}</div>`;
+  if(st.ptype!=='reels')return `<section>${pageHead()}${ptSeg}<div class="sub" id="pcount"></div><div id="plist" class="sec" style="margin-top:12px"></div></section>`;
   if(st.series!=='all'&&!ser.includes(st.series))st.series='all';
   return `<section>
     ${pageHead()}
+    ${ptSeg}
     <div class="searchbar">${icon('search')}<input id="q" type="search" placeholder="Search — Krishna, कृष्ण, Ram, KU07…" value="${esc(st.q)}" autocomplete="off"></div>
-    <div class="chips wrap" style="margin-top:12px"><button class="chip ${st.series==='all'?'on':''}" data-ser="all">All series</button>${ser.map(s=>`<button class="chip ${st.series===s?'on':''}" data-ser="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    ${W('serchips','Series filter chips',`<div class="chips wrap" style="margin-top:12px"><button class="chip ${st.series==='all'?'on':''}" data-ser="all">All series</button>${ser.map(s=>`<button class="chip ${st.series===s?'on':''}" data-ser="${esc(s)}">${esc(s)}</button>`).join('')}</div>`)}
     <div class="filters" style="margin-top:12px">
       <select class="sel" id="verSel"><option value="all">All results</option>${Object.entries(VLABEL).map(([v,l])=>`<option value="${v}" ${st.verdict===v?'selected':''}>${l}</option>`).join('')}</select>
       <select class="sel" id="sortSel">${[['newest','Newest'],['views','Most views'],['engagement','Most engagement'],['watched','Best retention'],['worst','Weakest first']].map(([v,l])=>`<option value="${v}" ${st.sort===v?'selected':''}>${l}</option>`).join('')}</select>
@@ -1030,7 +1165,9 @@ content(){
 },
 inbox(){
   const d=D(),cm=comments(),br=d.brands||[];const t=st.inbox;
-  const tabs=[['comments','Comments',cm.length],['dms','DMs',null],['brands','Brands',br.length]];
+  let tabs=[['comments','Comments',cm.length],['dms','DMs',null],['brands','Brands',br.length]];
+  tabs.forEach(([id,l])=>W('tab-'+id,l+' tab','x'));const hw=hiddenW();tabs=tabs.filter(([id])=>!hw['inbox:tab-'+id]);
+  if(tabs.length&&!tabs.some(x=>x[0]===st.inbox))st.inbox=tabs[0][0];
   let body='';
   if(t==='comments'){
     const list=cm.filter(c=>st.cfilter==='all'||(st.cfilter==='open'?!c.replied:c.replied));
@@ -1043,7 +1180,7 @@ inbox(){
     <div class="clist">${list.map(commentCard).join('')||'<div class="card empty">No comments here.</div>'}</div>`;
   }else if(t==='dms'){
     body=`<div class="card pad nc instagram"><div class="ic">${icon('dm')}</div><h2>Instagram DMs</h2>
-      <p>None of the connected tools (vidIQ, Metricool, Windsor) can read Instagram messages yet — Instagram only gives DM access to approved business inbox apps. YouTube has no DMs.</p>
+      <p>No tool connected today (vidIQ, Metricool, Windsor) can read your Instagram messages or message requests — Instagram only lets an app read DMs when you link your account to that app directly. That's coming with <b>Viralens Connect</b> (sign in with Instagram inside this app); then this tab shows who wrote, what they wrote, new-message counts and a dot on the Inbox icon. YouTube has no DMs.</p>
       <div class="btns"><a class="btn" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">${PF.instagram} Open Instagram inbox</a></div>
       <div class="note">Brand offers that come by email show up under <b>Brands</b>.</div></div>`;
   }else{
@@ -1081,7 +1218,7 @@ compare(){
   const noRet=st.plat==='youtube'&&isPct;
   return `<section>
     ${pageHead()}
-    <div class="sec card pad" style="margin-top:0">
+    ${W('measure','Measure & group',`<div class="sec card pad" style="margin-top:0">
       <div class="eyebrow" style="margin-bottom:8px">Measure</div>
       <div class="chips wrap">${Object.entries(M).map(([kk,[l]])=>`<button class="chip ${st.metric===kk?'on':''}" data-metric="${kk}">${l}</button>`).join('')}</div>
       <div class="eyebrow" style="margin:16px 0 8px">Group by</div>
@@ -1091,13 +1228,13 @@ compare(){
       <div class="bars">${rows.map((r,i)=>`<div class="bar"><div class="tt"><span>${esc(r.g)} <span class="muted" style="font-size:11.5px">· ${r.n} posts</span></span><span>${isPct?pct(r.v):k(r.v)}</span></div>
         <div class="tr"><div class="fl" style="width:${Math.max(1.5,r.v/maxR*100)}%;animation-delay:${i*40}ms"></div></div></div>`).join('')||`<div class="empty">${noRet?'YouTube doesn’t share watch % or swipe-away for Shorts here — switch to Instagram or All.':'No data for this combination yet.'}</div>`}</div>
       ${st.metric==='skip'&&rows.length?'<div class="note">Lower is better — fewer people swiped away in the first seconds.</div>':''}
-    </div>
-    <div class="sec card pad">
+    </div>`)}
+    ${W('race','Series race',`<div class="sec card pad">
       <div class="sec-h"><h2>Series race</h2><span><button class="link" data-race-all>All</button> · <button class="link" data-race-none>Clear</button></span></div>
       <div class="chips wrap" style="margin-bottom:10px">${ser.map(s=>{const i=st.race.indexOf(s.name);return `<button class="chip tog ${i>=0?'sel':''}" data-race="${esc(s.name)}" ${i>=0?`style="--c:${RACE_COLS[i%RACE_COLS.length]}"`:''}><i></i>${esc(s.name)} <span class="muted">${s.pieces}</span></button>`}).join('')}</div>
       ${st.race.length?`<div class="cv" data-chart="race" data-open='${JSON.stringify({k:'chart',id:'race'})}' style="min-height:240px"></div><div class="legend"><span class="muted">Slide a finger across to read each episode · tap to open it big</span></div>`:'<div class="empty">Pick one or more series above.</div>'}
-    </div>
-    <div class="sec card pad">
+    </div>`)}
+    ${W('h2h','Head to head',`<div class="sec card pad">
       <div class="sec-h"><h2>Head to head</h2><span class="muted s">${chosen.length} of ${H.length} picked · up to 10${chosen.length?' · <button class="link" data-h2h-clear>Reset</button>':''}</span></div>
       <div class="cmp">${H.map((p,i)=>slot(p,i)).join('')}</div>
       ${H.length<10?`<button class="addslot" data-h2h-add><span class="plus">+</span><span><b>Add another post</b><small>Compare up to 10 posts side by side (${H2H_L[H.length]} next)</small></span></button>`:''}
@@ -1105,7 +1242,7 @@ compare(){
         ${trow('Views',p=>p.views)}${trow('Likes',p=>p.likes)}${trow('Comments',p=>p.comments)}${trow('Shares',p=>p.shares)}${trow('Saves',p=>p.saves)}
         ${trow('Watched',p=>p.watchedPct,pct)}${trow('Swiped away',p=>p.skipRate,pct,true)}${trow('Length',p=>p.duration,v=>v==null?'—':v+'s',false,true)}
         <tr><td>Result</td>${chosen.map(c=>`<td>${vtag(c.p.verdict)}</td>`).join('')}</tr></tbody></table></div>${chosen.length>3?'<div class="note">Swipe the table sideways to see every post. The best number in each row is highlighted.</div>':''}`:'<div class="note">Pick at least two posts — the best number in each row is highlighted.</div>'}
-    </div>
+    </div>`)}
   </section>`;
 },
 earnings(){return PAGES.earn({},true);},
@@ -1114,6 +1251,36 @@ earnings(){return PAGES.earn({},true);},
 /* ---------- detail pages ---------- */
 const PAGES={
 missing:()=>backHead('Not found'),
+series(p){const s=seriesOf().find(x=>x.name===p.name);if(!s)return backHead(p.name)+'<div class="card empty">No posts in this series on '+platTag()+'.</div>';
+  st.serName=p.name;const ps=s.items.map(i=>pieceById(i.id)).filter(Boolean);const best=[...ps].sort((a,b)=>b.views-a.views)[0];const mx=Math.max(...ps.map(x=>x.views),1);
+  return `${backHead(p.name,`${s.pieces} posts · ${platTag()}`)}
+    <div class="tiles">${tile({icon:'eye',label:'Total views',value:full(s.views),cls:'hero'})}${tile({icon:'spark',label:'Typical episode',value:k(s.median),sub:'median views'})}
+      ${tile({icon:'bolt',label:'Best episode',value:k(best.views),sub:esc(best.title.slice(0,40))+'…'})}${tile({icon:'eye',label:'Watched',value:s.watched==null?'—':pct(s.watched),sub:'average'})}</div>
+    <div class="sec">${chartCard('serie')}</div>
+    ${sec('Episodes in order',rail(ps,{today:true}))}
+    ${sec('All episodes',`<div class="card list">${ps.map(x=>row(x,{bar:x=>x.views/mx*100})).join('')}</div>`)}`;},
+besttime(){
+  const ps=PS().filter(p=>p.verdict!=='early');const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const wd=x=>(new Date(x.date).getDay()+6)%7;
+  const g={};ps.forEach(p=>{const key=wd(p)+'-'+new Date(p.date).getHours();(g[key]=g[key]||[]).push(p.views);});
+  const hrsUsed=[...new Set(ps.map(p=>new Date(p.date).getHours()))].sort((a,b)=>a-b);
+  const cells=Object.values(g).map(med);const mx=Math.max(...cells,1);
+  const hrs=hoursOf(),best=[...hrs].filter(x=>x.n>=3).sort((a,b)=>b.median-a.median)[0];
+  const perDay=WD.map((n,i)=>{const opts=hrsUsed.map(h=>({h,v:g[i+'-'+h]})).filter(x=>x.v);if(!opts.length)return null;const b=opts.sort((a,c)=>med(c.v)-med(a.v))[0];return {n,h:b.h,m:med(b.v),c:b.v.length,total:sum(opts,x=>x.v.length)};});
+  return `${backHead('Best time to post',`${ps.length} posts older than 24 hours · ${platTag()} · IST`)}
+    <div class="card pad"><div class="eyebrow" style="margin-bottom:8px">How this is worked out</div>
+      <div class="explain"><p>1. Every post older than 24 hours is put in the hour it went live (IST). Newer posts are left out because they haven't had time to collect views.</p>
+      <p>2. For each hour we take the <b>median</b> views — the middle post — so one viral reel can't make an hour look better than it is.</p>
+      <p>3. The <b>all-days</b> answer mixes every day of the week. The grid below splits it by weekday, because the best hour on a Sunday can differ from a Tuesday.</p>
+      <p>4. Fewer than 3 posts in a slot = a guess, not a pattern. Those are shown faded. The answer firms up as you post at more different times.</p></div></div>
+    ${best?`<div class="tiles sec">${tile({icon:'clock',label:'Best hour · all days',value:String(best.hour).padStart(2,'0')+':00',sub:`typical ${k(best.median)} views · ${best.n} posts`,cls:'hero'})}</div>`:''}
+    ${sec('Best hour for each day',`<div class="card pad">${perDay.map((x,i)=>x?`<div class="kv"><span><b>${x.n}</b> · ${x.total} posts that day</span><b>${String(x.h).padStart(2,'0')}:00 <span class="muted s">· typical ${k(x.m)}${x.c<3?' · only '+x.c+' post'+(x.c>1?'s':''):''}</span></b></div>`:`<div class="kv"><span><b>${WD[i]}</b></span><span class="muted">no posts yet</span></div>`).join('')}</div>`)}
+    ${sec('Weekday × hour',`<div class="card pad"><div class="tw"><table class="heat"><thead><tr><th></th>${hrsUsed.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
+      ${WD.map((n,i)=>`<tr><td>${n}</td>${hrsUsed.map(h=>{const v=g[i+'-'+h];if(!v)return '<td></td>';const m=med(v);return `<td title="${n} ${h}:00 · ${v.length} posts · typical ${k(m)}"><i style="opacity:${v.length<3?.35:1};background:color-mix(in srgb,var(--ac) ${Math.round(15+85*m/mx)}%,transparent)">${k(m)}<small>${v.length}</small></i></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="note">Each box = typical views for posts published on that day at that hour; the small number is how many posts. Swipe sideways to see every hour.</div></div>`)}`;},
+library(){const lib=(D().ytLibrary||[]);const longs=lib.filter(v=>v.type==='long'),priv=lib.filter(v=>v.status!=='public');
+  return `${backHead('YouTube library',`Long videos and everything private or scheduled${D().ytLibraryAt?' · checked '+ago(D().ytLibraryAt):''}`)}
+    ${sec('Long videos',`<div class="pgrid wide">${longs.map(ytPoster).join('')||'<div class="empty">No long videos.</div>'}</div>`)}
+    ${sec('Private & scheduled',`<div class="pgrid wide">${priv.map(ytPoster).join('')||'<div class="empty">Nothing private.</div>'}</div>`)}`;},
 chart(p){const c=CHARTS[p.id];if(!c)return PAGES.missing();
   let extra='';
   const t=c.table?c.table():null;
@@ -1129,8 +1296,8 @@ followers(){
     <div class="pcards">${cards}</div>
     <div class="sec g2">${chartCard('fgain')}${chartCard('fcum')}</div>
     ${sec('Day by day',`<div class="card pad"><div class="tw"><table class="tbl"><thead><tr><th>Day</th>${plats().map(p=>`<th>${PNAME[p]}</th>`).join('')}${plats().length>1?'<th>Total</th>':''}</tr></thead><tbody>
-      ${followerDays().slice().reverse().filter(r=>plats().some(p=>r[p]!=null)).map(r=>`<tr><td>${dday(r.date)}</td>${plats().map(p=>`<td>${r[p]==null?'—':`<span class="${r[p]>0?'up':''}">${r[p]>0?'+':''}${full(r[p])}</span>`}</td>`).join('')}${plats().length>1?`<td><b>+${full(sum(plats(),p=>r[p]))}</b></td>`:''}</tr>`).join('')}</tbody></table></div>
-      <div class="note">Instagram reports new followers 1–2 days late and YouTube 2–3 days late, so the last couple of days fill in later.</div></div>`)}`;
+      ${followerDays().slice().reverse().filter(r=>plats().some(p=>r[p]!=null)).map(r=>`<tr><td>${dday(r.date)}</td>${plats().map(p=>`<td>${r[p]==null?`<span class="muted s">${(Date.now()-new Date(r.date))<4*864e5?'not reported yet':'—'}</span>`:`<span class="${r[p]>0?'up':''}">${r[p]>0?'+':''}${full(r[p])}</span>${r.src&&r.src[p]?'<i class="live" title="Counted by Viralens">●</i>':''}`}</td>`).join('')}${plats().length>1?`<td><b>+${full(sum(plats(),p=>r[p]))}</b>${r.partial?' <span class="muted s">so far</span>':''}</td>`:''}</tr>`).join('')}</tbody></table></div>
+      <div class="note"><b>Where these numbers come from.</b> Instagram and YouTube send their own day-by-day follower numbers, but 1–3 days late. So Viralens also reads your follower count itself at every refresh (4 times a day). Days marked <i class="live">●</i> are worked out from Viralens's own readings (last reading that day minus last reading the day before) — today's row keeps growing until midnight. Older days use the platforms' own reports. “Not reported yet” means the platform hasn't sent that day yet; it fills in by itself. “Followers over time” starts from today's real count and walks back day by day.</div></div>`)}`;
 },
 views(){
   const d=D(),ps=PS();
@@ -1180,19 +1347,19 @@ earn(p,asTab){
   const total=sum(mine,x=>+x.amount);
   const nm=x=>x==='brand deals'?'Brand deals':PNAME[x];
   return `${asTab?pageHead():backHead('Earnings','Where the money comes from')}
-    <div class="card tile hero earnhero"><div class="th2"><span class="ico">${icon('earnings')}</span><span class="l">${pl==='all'?'Total earned · all platforms':'Earned on '+PNAME[pl]}</span></div>
+    ${W('e-total','Total earned',`<div class="card tile hero earnhero"><div class="th2"><span class="ico">${icon('earnings')}</span><span class="l">${pl==='all'?'Total earned · all platforms':'Earned on '+PNAME[pl]}</span></div>
       <div class="n">${inr(total)}</div><div class="d">${mine.length?`${mine.length} payments`:'Nothing earned yet'}${pl==='all'&&total?' · '+all.map(x=>`${nm(x)} ${inr(sum(by(x),y=>+y.amount))}`).join(' · '):''}</div>
-      ${pl==='all'&&total?splitBar(all.map(x=>({l:nm(x),v:sum(by(x),y=>+y.amount),c:PCOL[x]||'var(--gold)'}))):''}</div>
-    <div class="sec pcards ${pls.length===1?'one':''}">${pls.map(x=>{const s=src(by(x));return `<div class="card pcard ${x.replace(' ','')} static"><div class="top">${PF[x]?pchip(x):icon('mail')}<b>${nm(x)}</b></div>
-      <div class="pn">${inr(sum(by(x),y=>+y.amount))}<small>${by(x).length?by(x).length+' payments':'nothing yet'}</small></div><div class="srcs">${s.map(([n,v])=>`<div class="kv"><span>${esc(n)}</span><b>${inr(v)}</b></div>`).join('')||'<div class="note">No income here yet. When money comes in (AdSense, a brand deal, bonuses), tell Claude the amount and source and it shows up here, split by source.</div>'}</div></div>`;}).join('')}</div>
-    ${pl==='all'||pl==='youtube'?sec('Road to YouTube money',`<div class="card pad">
+      ${pl==='all'&&total?splitBar(all.map(x=>({l:nm(x),v:sum(by(x),y=>+y.amount),c:PCOL[x]||'var(--gold)'}))):''}</div>`)}
+    ${W('e-plat','By platform',`<div class="sec pcards ${pls.length===1?'one':''}">${pls.map(x=>{const s=src(by(x));return `<div class="card pcard ${x.replace(' ','')} static"><div class="top">${PF[x]?pchip(x):icon('mail')}<b>${nm(x)}</b></div>
+      <div class="pn">${inr(sum(by(x),y=>+y.amount))}<small>${by(x).length?by(x).length+' payments':'nothing yet'}</small></div><div class="srcs">${s.map(([n,v])=>`<div class="kv"><span>${esc(n)}</span><b>${inr(v)}</b></div>`).join('')||'<div class="note">No income here yet. When money comes in (AdSense, a brand deal, bonuses), tell Claude the amount and source and it shows up here, split by source.</div>'}</div></div>`;}).join('')}</div>`)}
+    ${pl==='all'||pl==='youtube'?W('e-road','Road to YouTube money',sec('Road to YouTube money',`<div class="card pad">
       <div class="eyebrow" style="margin-bottom:10px">Level 1 · fan funding (memberships, Super Thanks)</div>
       ${prog('Subscribers',yt.followers,500)}${prog('Shorts views · last 90 days',sv||0,3e6,k)}<div class="or">or</div>${prog('Long-form watch hours · 12 months',lh||0,3000,v=>(+v).toFixed(v<10?1:0))}
       <div class="hair"></div><div class="eyebrow" style="margin-bottom:10px">Level 2 · ad revenue</div>
       ${prog('Subscribers',yt.followers,1000)}${prog('Shorts views · last 90 days',sv||0,1e7,k)}<div class="or">or</div>${prog('Long-form watch hours · 12 months',lh||0,4000,v=>(+v).toFixed(v<10?1:0))}
-      <div class="note">Both levels also need 3 public uploads in 90 days (you have far more). Shorts views here are from YouTube Analytics since 1 Sep, which covers your channel's whole life.</div></div>`):''}
+      <div class="note">Both levels also need 3 public uploads in 90 days (you have far more). Shorts views here are from YouTube Analytics since 1 Sep, which covers your channel's whole life.</div></div>`)):''}
     ${pl==='instagram'||pl==='facebook'?`<div class="note sec">${PNAME[pl]} has no fixed money threshold — income here comes from brand deals, bonuses and invite-only programmes.</div>`:''}
-    ${sec('Ledger',`<div class="card pad">${mine.length?mine.map(x=>`<div class="kv"><span>${esc(x.date)} · ${esc(x.platform)}${x.source?' · '+esc(x.source):''}${x.note?' · '+esc(x.note):''}</span><b>${inr(x.amount)}</b></div>`).join(''):`<div class="empty">No earnings logged${pl==='all'?'':' on '+PNAME[pl]} yet.</div>`}</div>`)}`;
+    ${W('e-ledger','Ledger',sec('Ledger',`<div class="card pad">${mine.length?mine.map(x=>`<div class="kv"><span>${esc(x.date)} · ${esc(x.platform)}${x.source?' · '+esc(x.source):''}${x.note?' · '+esc(x.note):''}</span><b>${inr(x.amount)}</b></div>`).join(''):`<div class="empty">No earnings logged${pl==='all'?'':' on '+PNAME[pl]} yet.</div>`}</div>`))}`;
 },
 stories(){
   const x=SPL();if(!x)return backHead('Stories')+'<div class="card empty">Story numbers show up after the next data update.</div>';
@@ -1247,7 +1414,13 @@ function matchQ(p,q){if(!q)return true;const hay=(p.title+' '+p.series+' '+p.id+
   const terms=[q];ALIAS.forEach(([e,h])=>{if(q.includes(e))terms.push(q.replace(e,h));if(q.includes(h))terms.push(q.replace(h,e));});
   return terms.some(t=>hay.includes(t));}
 function fillPosts(){
-  const el=$('#plist');if(!el)return;const all=PS();const q=st.q.trim().toLowerCase();
+  const el=$('#plist');if(!el)return;
+  if(st.tab==='content'&&!st.page&&st.ptype!=='reels'){const lib=(D().ytLibrary||[]).filter(v=>st.ptype==='long'?v.type==='long':v.status!=='public')
+      .sort((a,b)=>(b.scheduled||b.published||'').localeCompare(a.scheduled||a.published||''));
+    $('#pcount').innerHTML=st.ptype==='long'?`${lib.length} long videos on YouTube · ${k(sum(lib,v=>v.views))} views · ${lib.filter(v=>v.status!=='public').length} kept private`
+      :`${lib.length} YouTube videos not public yet — scheduled ones go live on their own, the rest stay private${D().ytLibraryAt?' · checked '+ago(D().ytLibraryAt):''}`;
+    el.innerHTML=lib.length?`<div class="pgrid wide">${lib.map(ytPoster).join('')}</div>`:'<div class="card empty">Nothing here.</div>';
+    el.querySelectorAll('[data-yt]').forEach(x=>x.onclick=()=>ytSheet(x.dataset.yt));return;}const all=PS();const q=st.q.trim().toLowerCase();
   let ps=all.filter(p=>(st.series==='all'||p.series===st.series)&&(st.verdict==='all'||p.verdict===st.verdict)&&matchQ(p,q));
   const S={newest:(a,b)=>b.date.localeCompare(a.date),views:(a,b)=>b.views-a.views,engagement:(a,b)=>(b.likes+b.comments+b.shares+b.saves)-(a.likes+a.comments+a.shares+a.saves),watched:(a,b)=>(b.watchedPct??-1)-(a.watchedPct??-1),worst:(a,b)=>a.vsMedian-b.vsMedian};
   ps.sort(S[st.sort]||S.newest);
@@ -1303,7 +1476,10 @@ function bind(){
   v.querySelectorAll('[data-updnow]').forEach(b=>b.onclick=()=>updateNow('refresh'));
   v.querySelectorAll('[data-replyall]').forEach(b=>b.onclick=()=>updateNow('reply'));
   v.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{st.channel=b.dataset.ch;store.set('vl.ch',st.channel);render();});
-  v.querySelectorAll('[data-series]').forEach(b=>b.onclick=()=>{st.series=b.dataset.series;st.q='';st.verdict='all';go('content')});
+  v.querySelectorAll('[data-series]').forEach(b=>b.onclick=()=>openPage({k:'series',name:b.dataset.series}));
+  v.querySelectorAll('[data-cust]').forEach(b=>b.onclick=custSheet);
+  v.querySelectorAll('[data-yt]').forEach(b=>b.onclick=e=>{e.stopPropagation();ytSheet(b.dataset.yt)});
+  v.querySelectorAll('[data-ptype]').forEach(b=>b.onclick=()=>{st.ptype=b.dataset.ptype;render()});
   v.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{st.metric=b.dataset.metric;render()});
   v.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{st.group=b.dataset.group;render()});
   v.querySelectorAll('[data-race]').forEach(b=>b.onclick=()=>{const n=b.dataset.race,i=st.race.indexOf(n);if(i>=0)st.race.splice(i,1);else st.race.push(n);render()});
@@ -1383,11 +1559,11 @@ function installHelp(){return `<h3>Install Viralens</h3><p style="margin-top:6px
  :'<li>Tap the <b>install icon</b> in the address bar, or the ⋮ menu.</li><li>Choose <b>Install app</b> / <b>Add to Home screen</b>.</li>'}</ol><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-closesheet>Got it</button><a class="btn ghost" href="install.html" target="_blank">All devices guide</a></div>`;}
 $('#infoBtn').onclick=()=>{const d=D()||{};
   sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3>Viralens <span class="beta">BETA</span></h3><p style="margin:4px 0 12px">See what goes viral — and why. Data refreshes 4 times a day (or tap Update now); the app updates itself when a new version ships.</p>
+  <h3>Viralens <span class="beta">BETA</span></h3><p style="margin:4px 0 12px">See what goes viral — and why. Data refreshes 4 times a day (or tap Refresh now); the app updates itself when a new version ships.</p>
   <div class="kv"><span>App version</span><b>v${APP_VERSION}</b></div>
   <div class="kv"><span>Data updated</span><b>${d.updated?new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—'}</b></div>
   <div class="kv"><span>Installed as app</span><b>${standalone?'Yes':'No'}</b></div>
-  <div class="kv"><span>Next data update</span><b>${D()?tshort(nextSlot(SCHED().refresh).toISOString()):'—'}</b></div>
+  <div class="kv"><span>Next refresh</span><b>${D()?tshort(nextSlot(SCHED().refresh).toISOString()):'—'}</b></div>
   <div class="kv"><span>Update key</span><b>${ghKey()?'Saved on this device ✓':'Not set'}</b></div>
   <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn" id="chkUpd">Check for update</button>
   ${standalone?'':'<button class="btn ghost" id="howInst">How to install</button>'}<button class="btn ghost" id="keyNow">${ghKey()?'Change':'Set'} update key</button><button class="btn ghost" id="lockNow">Lock this device</button></div>`);
@@ -1446,7 +1622,7 @@ async function pollJobs(){
     setJob(t,j);
   }
   if($('#sheet').classList.contains('show')&&$('#updBody'))$('#updBody').innerHTML=updBody();
-  $$('.updnow').forEach(b=>{b.classList.toggle('busy',jobBusy('refresh'));b.querySelector('span').textContent=jobBusy('refresh')?'Updating…':'Update now';});
+  $$('.updnow').forEach(b=>{b.classList.toggle('busy',jobBusy('refresh'));b.querySelector('span').textContent=jobBusy('refresh')?'Refreshing…':'Refresh now';});
   $$('.jdot').forEach(d=>d.className='jdot '+jobState('refresh'));
   $$('[data-replyall]').forEach(b=>{b.classList.toggle('busy',jobBusy('reply'));const sp=b.querySelector('span');if(sp)sp.textContent=jobBusy('reply')?'Claude is replying…':'Reply to all with Claude';});
   if(again)pollT=setTimeout(pollJobs,jobs20()?20e3:7e3);
@@ -1461,19 +1637,18 @@ function updBody(){
   const d=D()||{};const now=Date.now();
   const list=(t,lbl)=>{const td=daySlots(JOBS[t].slots()),nx=nextSlot(JOBS[t].slots());
     return `<div class="slots">${td.map(x=>`<span class="${x<now?'past':''} ${+x===+nx?'next':''}">${tshort(x.toISOString())}${+x===+nx?' · next':''}</span>`).join('')}${nx>td[td.length-1]?`<span class="next">${dday(nx.toISOString())} ${tshort(nx.toISOString())} · next</span>`:''}</div>`;};
-  return `${jobLine('refresh')}${jobLine('reply')}
-    <div class="kv"><span>Last data update</span><b>${d.updated?new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+' · '+ago(d.updated):'—'}</b></div>
+  return `${jobLine('refresh')}
+    <div class="kv"><span>Last refreshed</span><b>${d.updated?new Date(d.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+' · '+ago(d.updated):'—'}</b></div>
     <div class="kv"><span>Next data update</span><b>${tshort(nextSlot(SCHED().refresh).toISOString())} (in ${Math.max(1,Math.round((nextSlot(SCHED().refresh)-now)/6e4))>90?Math.round((nextSlot(SCHED().refresh)-now)/36e5*10)/10+' h':Math.max(1,Math.round((nextSlot(SCHED().refresh)-now)/6e4))+' min'})</b></div>
-    <div class="eyebrow" style="margin:16px 0 8px">Data updates today</div>${list('refresh')}
-    <div class="eyebrow" style="margin:16px 0 8px">Comment replies today</div>${list('reply')}
+    <div class="eyebrow" style="margin:16px 0 8px">Refreshes today</div>${list('refresh')}
     <div class="note">Fresh numbers land about 2 minutes after each start time. Instagram and YouTube themselves report some numbers late, so the newest hours keep filling in.</div>`;
 }
 function updSheet(){
   sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <h3>Updates</h3><p style="margin:4px 0 14px">When Viralens refreshes on its own, and a button to refresh right now.</p>
+    <h3>Data refresh</h3><p style="margin:4px 0 14px">When Viralens pulls fresh numbers on its own, and a button to pull them right now.</p>
     <div id="updBody">${updBody()}</div>
-    <div class="btns" style="justify-content:flex-start;margin-top:16px"><button class="btn" id="updGo">${jobBusy('refresh')?'Updating…':'Update now'}</button><button class="btn ghost" id="repGo">Reply to all comments now</button>${ghKey()?'':'<button class="btn ghost" id="keyGo">Set up update key</button>'}</div>`);
-  $('#updGo').onclick=()=>updateNow('refresh');$('#repGo').onclick=()=>updateNow('reply');const kg=$('#keyGo');if(kg)kg.onclick=()=>keySheet('refresh');
+    <div class="btns" style="justify-content:flex-start;margin-top:16px"><button class="btn" id="updGo">${jobBusy('refresh')?'Refreshing…':'Refresh now'}</button>${ghKey()?'':'<button class="btn ghost" id="keyGo">Set up update key</button>'}</div>`);
+  $('#updGo').onclick=()=>updateNow('refresh');const kg=$('#keyGo');if(kg)kg.onclick=()=>keySheet('refresh');
 }
 function keySheet(t){
   sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1505,6 +1680,13 @@ if('serviceWorker' in navigator){
     r.addEventListener('updatefound',()=>watch(r.installing));setInterval(()=>r.update(),30*60*1000);});
   let re=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!re){re=true;location.reload();}});
 }
+
+/* ---------- Android app: offer the newer APK when one exists (the home-screen icon only changes with a new APK) ---------- */
+async function apkCheck(){if(!isAndroidApp)return;const m=/ViralensAndroid\/[^ ]*(?: build\/(\d+))?/.exec(navigator.userAgent);const mine=m&&m[1]?+m[1]:0;
+  try{const r=await fetch('https://api.github.com/repos/alokkr1995/alokkr1995.github.io/releases?per_page=15');if(!r.ok)return;const rel=await r.json();
+    const b=rel.map(x=>/^viralens-build-(\d+)$/.exec(x.tag_name)).filter(Boolean).map(x=>+x[1]).sort((a,c)=>c-a)[0];
+    if(b&&b>mine&&store.get('vl.apkskip')!==String(b))toast('New Android app (new icon) is ready',()=>{store.set('vl.apkskip',String(b));location.href=`https://github.com/alokkr1995/alokkr1995.github.io/releases/download/viralens-build-${b}/Viralens.apk`;},'Download');}catch(e){}}
+setTimeout(apkCheck,4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){load(false);reg&&reg.update();}});
 setInterval(()=>load(false),15*60*1000);
 load(false).then(()=>{if(Object.keys(JOBS).some(t=>jobBusy(t)))pollJobs();});
