@@ -40,7 +40,7 @@ jobs:
           fi
           if [ -z "$TOK" ]; then echo "::error::The secret for '$TASK' is not set (VIRALENS_REFRESH_TOKEN / VIRALENS_REPLY_TOKEN)."; exit 1; fi
           code=$(curl -sS -o out.json -w '%{http_code}' -X POST "https://api.anthropic.com/v1/claude_code/routines/$ID/fire" \
-            -H "Authorization: Bearer $TOK" -H "anthropic-version: 2023-06-01" -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $TOK" -H "anthropic-version: 2023-06-01" -H "anthropic-beta: experimental-cc-routine-2026-04-01" -H "Content-Type: application/json" \
             -d "$(jq -n --arg t "$TEXT" '{text:$t}')")
           echo "Claude answered HTTP $code ($(jq -r '.type // .error.type // "?"' out.json 2>/dev/null))"
           if [ "$code" != "200" ]; then jq -r '.error.message // empty' out.json 2>/dev/null; exit 1; fi
