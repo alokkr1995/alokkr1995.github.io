@@ -729,7 +729,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.7.2';
+const APP_VERSION='5.7.3';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -1781,7 +1781,13 @@ const jobBusy=t=>{const j=job(t);return !!(j&&!j.done&&Date.now()-j.t<25*60e3);}
 const jobState=t=>{const j=job(t);if(!j)return '';if(jobBusy(t))return 'busy';return j.err?'err':(Date.now()-j.t<30*60e3?'ok':'');};
 const PH={sent:'Request sent — waiting for GitHub to start it…',queued:'Queued on GitHub…',starting:'Starting Claude…',
   claude:'Claude is collecting fresh numbers (usually 2–4 min)…',replying:'Claude is replying to unreplied comments on your computer…',done:'Done'};
+const CLAUDE_RUN='https://claude.ai/scheduled-task/trig_01YQawPzxDys3C1upTxVArLt';
 async function updateNow(t){
+  if(t==='refresh'){   // Claude doesn't offer a start key for this task, so the button opens it in Claude where "Run now" starts it
+    if(jobBusy(t)){updSheet();return;}
+    try{window.open(CLAUDE_RUN,'_blank','noopener');}catch(e){location.href=CLAUDE_RUN;}
+    setJob(t,{t:Date.now(),phase:'claude',run:'claude',via:'claude',since:D()&&D().updated});
+    toast('Tap “Run now” in Claude — fresh numbers land here in about 3 minutes',null);render();pollJobs();return;}
   if(!ghKey()){keySheet(t);return;}
   if(jobBusy(t)){updSheet();return;}
   try{
@@ -1796,6 +1802,7 @@ let pollT=null;
 async function pollJobs(){
   clearTimeout(pollT);let again=false;
   for(const t of Object.keys(JOBS)){const j=job(t);if(!j||j.done)continue;
+    if(j.via==='claude'&&Date.now()-j.t>12*60e3){j.done=true;j.err='No new numbers yet — was “Run now” tapped in Claude? The next scheduled run will catch up anyway.';setJob(t,j);continue;}
     if(Date.now()-j.t>25*60e3){j.done=true;j.err='Took too long — the next scheduled run will catch up.';setJob(t,j);continue;}
     again=true;
     try{
