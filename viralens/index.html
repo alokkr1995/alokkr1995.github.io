@@ -729,7 +729,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.7.1';
+const APP_VERSION='5.7.2';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -1803,10 +1803,11 @@ async function pollJobs(){
         const r=await ghFetch(`/actions/workflows/${GH.wf}/runs?event=workflow_dispatch&per_page=6`);
         if(r.ok){const runs=(await r.json()).workflow_runs||[];
           const run=runs.find(x=>new Date(x.created_at).getTime()>=j.t-90e3&&(!x.display_title||x.display_title.includes(t)));
+          if(!run&&Date.now()-j.t>3*60e3){j.done=true;j.err='GitHub never started the update — the app’s update key may be wrong or expired.';}
           if(run){j.run=run.html_url;
             if(run.status!=='completed')j.phase=run.status==='queued'?'queued':'starting';
             else if(run.conclusion==='success'){j.phase=t==='refresh'?'claude':'replying';j.started=Date.now();}
-            else{j.done=true;j.err='Claude couldn’t be started (GitHub step failed).';}}}
+            else{j.done=true;j.err='Claude couldn’t be started — the Claude start key isn’t set up on GitHub yet.';toast('Refresh didn’t start — the Claude start key is missing',null);}}}
       }
       if(t==='refresh'&&j.phase==='claude'){await load(false);if(D()&&j.since!==D().updated&&new Date(D().updated).getTime()>j.t-60e3){j.phase='done';j.done=true;j.fin=Date.now();toast('Fresh data is in ✓',null);}}
       if(t==='reply'&&j.phase==='replying'&&Date.now()-(j.started||j.t)>12*60e3){j.phase='done';j.done=true;j.fin=Date.now();}
