@@ -1,5 +1,5 @@
 /* Viralens service worker — bump VERSION on every release so installed apps update */
-const VERSION = '5.7.3';
+const VERSION = '5.8.0';
 const SHELL = `viralens-shell-${VERSION}`;
 const RUNTIME = 'viralens-runtime';
 const ASSETS = [
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // Live data + version: network first, fall back to last copy (works offline)
-  if (url.pathname.endsWith('/data.enc.json') || url.pathname.endsWith('/version.json')) {
+  if (url.pathname.endsWith('/data.enc.json') || url.pathname.endsWith('/version.json') || url.pathname.endsWith('/hourly.json')) {
     e.respondWith((async () => {
       try {
         const res = await fetch(req, { cache: 'no-store' });

@@ -687,6 +687,40 @@ body.flipping [data-wg]>*{animation:none!important}
 .tbig.snug1 .tile .n{margin-top:var(--g1)!important}.tbig.snug1 .tile .brk{padding-top:var(--g2)}.tbig.snug1 .tile .br{line-height:1.25}
 .tbig.snug2 .tile .split{display:none}.tbig.snug2 .tile .brk{padding-top:var(--g1)}
 .tbig.snug3 .tile .brk{gap:2px}.tbig.snug3 .tile .br{line-height:1.1}.tbig.snug3 .tile .d{font-size:11.5px;line-height:1.25}
+
+/* ---- v5.8: money privacy, popups, mail ---- */
+.mhid{letter-spacing:.06em;color:var(--mut,#8A857C)}
+.eyeb{margin-left:auto;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);flex:none;cursor:pointer}
+.eyeb .i{width:16px;height:16px}.th2 .eyeb+.go{margin-left:6px}
+.tile.money,.earnhero.money{background:radial-gradient(120% 90% at 0% 0%,rgba(46,160,103,.28),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(211,179,122,.2),transparent 60%),#0C1410!important;border-color:rgba(98,200,140,.35)!important}
+.tile.money .ico,.earnhero.money .ico{background:rgba(98,200,140,.16)!important;color:#7FE0A8!important}
+.tile.money .n,.earnhero.money .n{color:#B9F2CF}
+.tile.money .eyeb,.earnhero.money .eyeb{background:rgba(98,200,140,.14);border-color:rgba(98,200,140,.35);color:#9BE8BC}
+.pinbox{text-align:center;padding:6px 0 4px}.pinbox h3{margin:10px 0 4px}.pinbox p{margin:0 auto 14px;max-width:340px;color:var(--mut,#A39E93)}
+.pinic{width:52px;height:52px;margin:0 auto;border-radius:16px;display:grid;place-items:center;background:rgba(98,200,140,.14);color:#7FE0A8}.pinic .i{width:24px;height:24px}
+.pdots{display:flex;gap:16px;justify-content:center;margin:8px 0 6px}.pdots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}.pdots i.on{background:#7FE0A8;border-color:#7FE0A8}
+.pdots.shake{animation:pshake .4s}@keyframes pshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pinerr{min-height:20px;color:#FF6B6B;font-size:13px}
+.pad3{display:grid;grid-template-columns:repeat(3,72px);gap:13px;justify-content:center;margin:8px 0 12px}
+.pad3 button{height:60px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:inherit;font:600 22px/1 Manrope,system-ui,sans-serif}
+.pad3 button:active{background:rgba(98,200,140,.25)}
+.pinform{display:flex;gap:8px;max-width:340px;margin:0 auto}.pinform input{flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;font:inherit}
+.sheet{overscroll-behavior:contain}
+.cmt.mail .ch{gap:8px}.mk{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08)}
+.mk.bad{background:rgba(255,80,80,.16);color:#FF8A8A}.mk.good{background:rgba(98,200,140,.16);color:#8BE0AE}.mk.acct{background:rgba(143,163,192,.16);color:#B3C3DA}
+.cmt.mail.alert{border-color:rgba(255,90,90,.45)}
+
+.candlecard .cmini{height:150px}.candlecard .cmini svg{width:100%;height:100%}
+.czseg{margin-bottom:var(--g2)}
+.candlebig{padding:var(--g2) 0 var(--g2) var(--g2)}.cscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.cscroll .cv{position:relative}.cscroll svg{display:block;width:100%;height:100%}.cscroll [data-ci],.cscroll [data-vid]{cursor:pointer}
+.candlebig .legend{padding-right:var(--g2)}
+.cinfo{margin-top:var(--g2)}.cinfo .ch2{display:flex;gap:12px;align-items:center;margin-bottom:10px}.cinfo .ch2 img{width:44px;height:78px;object-fit:cover;border-radius:8px}
+.cinfo .ch2 small{display:block;color:#8A857C;margin-top:3px}.dn{color:#FF6B76}
+.crow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cchip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:inherit;font:inherit;font-size:12px}.cchip b{margin-left:6px;color:#26C281}
+.clist2{display:flex;flex-direction:column;gap:6px}.crowv{display:flex;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:inherit;font:inherit}
+.crowv img,.crowv>i{width:30px;height:52px;object-fit:cover;border-radius:6px;flex:none;background:#222}.crowv span{flex:1;min-width:0}.crowv b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crowv small{color:#8A857C;font-size:11.5px}
+.crowv em{font-style:normal;font-weight:800;color:#26C281}
 </style>
 </head>
 <body>
@@ -729,7 +763,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.7.3';
+const APP_VERSION='5.8.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -740,6 +774,8 @@ const I={
  earnings:'<path d="M7 5h10M7 9h10M7 5c5 0 5 8 0 8l7 7"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.8c1.7.8 2.8 2.5 3 5.2"/>',
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.4 0 10 7 10 7a17.6 17.6 0 01-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a10 10 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/>',
+ candle:'<path d="M6 3v3M6 15v6M18 3v6M18 17v4"/><rect x="4" y="6" width="4" height="9" rx="1"/><rect x="16" y="9" width="4" height="8" rx="1"/>',
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  heart:'<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6 4.3 4.3 0 0119.5 10c0 5.6-7.5 10-7.5 10z"/>',
@@ -786,7 +822,9 @@ function k(n){if(n==null||isNaN(n))return '—';n=+n;const a=Math.abs(n);
  if(a>=1e3)return(n/1e3).toFixed(a>=1e4?0:1).replace(/\.0$/,'')+'K';
  return nf.format(Math.round(n));}
 const full=n=>n==null||isNaN(n)?'—':nf.format(Math.round(n));
-const inr=n=>'₹'+nf.format(Math.round(n||0));
+const MONEY={open:false};
+const inr=n=>MONEY.open?'₹'+nf.format(Math.round(n||0)):'<span class="mhid">₹ ••••</span>';
+const eyeBtn=()=>`<span class="eyeb" data-eye data-noopen role="button" aria-label="${MONEY.open?'Hide money':'Show money'}">${icon(MONEY.open?'eyeoff':'eye')}</span>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ago(iso){if(!iso)return '—';const t=new Date(iso),n=new Date();const tm=t.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
   const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const dd=Math.round((day(n)-day(t))/864e5);
@@ -825,7 +863,7 @@ async function load(manual){
   if(blobCache){
     const key=await savedKey(blobCache.salt);
     if(!key){showLock();rb.classList.remove('spin');$('#splash').classList.add('hide');return;}
-    try{const nd=await decryptBlob(key,blobCache);const changed=!st.data||nd.updated!==st.data.updated;st.data=nd;hideLock();rb.classList.remove('spin');if(changed||manual)render();}
+    try{const nd=await decryptBlob(key,blobCache);const changed=!st.data||nd.updated!==st.data.updated;st.data=nd;hideLock();rb.classList.remove('spin');const hc=HOURLY&&HOURLY.snaps?HOURLY.snaps.length:-1;await loadHourly();if(changed||manual||(HOURLY&&HOURLY.snaps&&HOURLY.snaps.length!==hc&&st.page&&['candles','followers'].includes(st.page.k)))render();}
     catch(e){store.del('vtg.key');showLock('Your access key changed — enter the new one.');}
   }
   rb.classList.remove('spin');
@@ -890,7 +928,7 @@ function swipeTo(p,dir){slideSwap(dir,0,()=>{setPlat(p);drawSwipeHint();});}
 function platTap(p){if(p===st.plat)return;const d=PLAT_ORDER.indexOf(p)>PLAT_ORDER.indexOf(st.plat)?1:-1;swipeTo(p,d);}
 (function(){let sx=0,sy=0,t0=0,on=false,lock=0,dx=0,lastX=0,lastT=0,vel=0;const v=()=>$('#view');
   const blocked=t=>t.closest('.cv,.rail,.tw,.chips:not(.wrap),.seg,.seg2,input,select,textarea,.sheet,.lock,[data-noswipe]');
-  const canGo=d=>{const i=PLAT_ORDER.indexOf(st.plat)+d;return i>=0&&i<PLAT_ORDER.length;};
+  const canGo=d=>{if(st.page)return true;const i=PLAT_ORDER.indexOf(st.plat)+d;return i>=0&&i<PLAT_ORDER.length;};
   document.addEventListener('touchstart',e=>{on=false;lock=0;dx=0;vel=0;if(e.touches.length!==1||!st.data)return;const t=e.target;
     if(!t.closest('main')||blocked(t)||$('#sheet').classList.contains('show')||$('.ghostpage'))return;const x=e.touches[0].clientX;if(x<16||x>innerWidth-16)return;
     on=true;sx=lastX=x;sy=e.touches[0].clientY;t0=lastT=Date.now();},{passive:true});
@@ -901,7 +939,9 @@ function platTap(p){if(p===st.plat)return;const d=PLAT_ORDER.indexOf(p)>PLAT_ORD
     const el=v();el.style.transition='none';el.style.transform=`translate3d(${m}px,0,0)`;},{passive:false});
   document.addEventListener('touchend',()=>{if(!on||!lock){on=false;return;}on=false;const el=v();const d=dx<0?1:-1;
     const go=(Math.abs(dx)>innerWidth*.3||(Math.abs(vel)>.35&&Math.sign(vel)===Math.sign(dx)&&Math.abs(dx)>24))&&canGo(d);
-    if(go){const i=PLAT_ORDER.indexOf(st.plat)+d;slideSwap(d,dx,()=>{setPlat(PLAT_ORDER[i]);drawSwipeHint();});}
+    if(go&&st.page){el.style.transition='transform .28s cubic-bezier(.32,.72,0,1),opacity .28s';el.style.transform=`translate3d(${Math.sign(dx)*innerWidth}px,0,0)`;el.style.opacity='0';
+      setTimeout(()=>{history.back();setTimeout(()=>{el.style.transition='none';el.style.transform='';el.style.opacity='';requestAnimationFrame(()=>el.style.transition='');},60);},260);}
+    else if(go){const i=PLAT_ORDER.indexOf(st.plat)+d;slideSwap(d,dx,()=>{setPlat(PLAT_ORDER[i]);drawSwipeHint();});}
     else{el.style.transition='transform .45s cubic-bezier(.32,.72,0,1)';el.style.transform='translate3d(0,0,0)';setTimeout(()=>{el.style.transition='';el.style.transform='';},470);}},{passive:true});
 })();
 
@@ -1052,7 +1092,7 @@ function row(p,opts={}){
 }
 function tile(o){ // big clickable number card
   return `<button class="card tile ${o.cls||''}" ${o.open?`data-open='${JSON.stringify(o.open)}'`:''}>
-    <div class="th2"><span class="ico">${icon(o.icon)}</span><span class="l">${o.label}</span>${o.open?icon('chev','go'):''}</div>
+    <div class="th2"><span class="ico">${icon(o.icon)}</span><span class="l">${o.label}</span>${o.eye?eyeBtn():''}${o.open?icon('chev','go'):''}</div>
     <div class="n">${o.value}</div>${o.sub?`<div class="d">${o.sub}</div>`:''}${o.spark?`<div class="spk">${spark(o.spark)}</div>`:''}${o.split?splitBar(o.split):''}${o.brk?brk(o.brk):''}</button>`;
 }
 function brk(rows){rows=rows.filter(Boolean);if(!rows.length)return '';const t=sum(rows,r=>r.v)||1;
@@ -1155,6 +1195,158 @@ function fitBig(){
   for(const c of ['snug1','snug2','snug3']){if(g.getBoundingClientRect().bottom+scrollY<=nav.getBoundingClientRect().top-8)return;g.classList.add(c);}
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitBig();}catch(e){}});
+
+/* ---------- money privacy: every ₹ amount stays hidden until the 4-digit PIN is entered ---------- */
+const pinHash=async p=>ub64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('viralens-pin:'+p)));
+function moneyEye(){if(MONEY.open){MONEY.open=false;render();toast('Money hidden',null);return;}pinSheet(store.get('vl.pin')?'enter':'new');}
+function pinSheet(mode,first){
+  const T={enter:['Enter your PIN','Type your 4-digit PIN to show the money.'],new:['Set a money PIN','Pick a 4-digit PIN. You’ll type it each time you want to see the money.'],
+    confirm:['Type it once more','Same 4 digits again, to make sure.'],reset:['Forgot the PIN?','Type the app’s unlock key (the one you used when you first opened Viralens). Then you can set a new PIN.']}[mode];
+  let v='';
+  sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pinbox"><div class="pinic">${icon('lock')}</div><h3>${T[0]}</h3><p>${T[1]}</p>
+    ${mode==='reset'?`<form id="pinReset" class="pinform"><input id="pinKey" type="password" autocomplete="current-password" placeholder="Unlock key"><button class="btn">Check</button></form><div class="pinerr" id="pinErr"></div>`:
+    `<div class="pdots" id="pDots">${'<i></i>'.repeat(4)}</div><div class="pinerr" id="pinErr"></div>
+    <div class="pad3">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(x=>x===''?'<span></span>':`<button data-k="${x}">${x}</button>`).join('')}</div>
+    ${mode==='enter'?'<button class="link" id="pinForgot">Forgot PIN?</button>':''}`}</div>`);
+  const dots=()=>$$('#pDots i').forEach((d,i)=>d.classList.toggle('on',i<v.length));
+  const err=m=>{$('#pinErr').textContent=m;const b=$('#pDots');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');}if(navigator.vibrate)navigator.vibrate(60);};
+  const done=async()=>{
+    if(mode==='new'){pinSheet('confirm',v);return;}
+    if(mode==='confirm'){if(v!==first){v='';dots();err('Didn’t match — start again.');setTimeout(()=>pinSheet('new'),700);return;}
+      store.set('vl.pin',await pinHash(v));MONEY.open=true;closeSheet();render();toast('PIN set · money is showing',null);return;}
+    if(await pinHash(v)===store.get('vl.pin')){MONEY.open=true;closeSheet();render();}
+    else{v='';dots();err('Wrong PIN — try again.');}};
+  $$('#sheetBody [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(v.length<4)v+=k;$('#pinErr').textContent='';dots();if(v.length===4)setTimeout(done,120);});
+  const f=$('#pinForgot');if(f)f.onclick=()=>pinSheet('reset');
+  const rf=$('#pinReset');if(rf)rf.onsubmit=async e=>{e.preventDefault();
+    try{const k=await deriveKey($('#pinKey').value.trim(),blobCache.salt,blobCache.iter);const raw=ub64(await crypto.subtle.exportKey('raw',k));
+      if(raw===store.get('vtg.key')){store.del('vl.pin');pinSheet('new');}else $('#pinErr').textContent='That key didn’t match.';}
+    catch(e){$('#pinErr').textContent='That key didn’t match.';}};
+  if(mode!=='reset'){const kh=e=>{if(!$('#sheet').classList.contains('show')||!$('#pDots')){document.removeEventListener('keydown',kh);return;}
+    if(/^\d$/.test(e.key)&&v.length<4){v+=e.key;dots();if(v.length===4)setTimeout(done,120);}else if(e.key==='Backspace'){v=v.slice(0,-1);dots();}};
+    document.addEventListener('keydown',kh);}
+}
+// hide the money again whenever the app goes to the background
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&MONEY.open){MONEY.open=false;setTimeout(()=>{if(st.data)render();},50);}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(!b)return;e.preventDefault();e.stopPropagation();moneyEye();},true);
+
+/* ---------- followers as candles (stock-market style) ----------
+   Each candle = one period. Open = followers at the start, close = at the end, wick = the highest / lowest count Viralens read inside it.
+   Green = net gain, red = net loss. Dots under the candles = when a post went live; tap one to see which candles it fed. */
+let HOURLY=null;
+async function loadHourly(){try{const r=await fetch('hourly.json?'+Date.now(),{cache:'no-store'});if(r.ok)HOURLY=await r.json();}catch(e){}}
+const OFF=330*6e4,CZ=[['hour','Hour'],['day','Day'],['week','Week'],['month','Month'],['year','Year'],['all','All']];
+function bStart(t,z){const u=new Date(t+OFF);
+  if(z==='hour')return Math.floor((t+OFF)/36e5)*36e5-OFF;
+  if(z==='day')return Math.floor((t+OFF)/864e5)*864e5-OFF;
+  if(z==='week'){const d0=Math.floor((t+OFF)/864e5)*864e5;return d0-((u.getUTCDay()+6)%7)*864e5-OFF;}
+  if(z==='month')return Date.UTC(u.getUTCFullYear(),u.getUTCMonth(),1)-OFF;
+  return Date.UTC(u.getUTCFullYear(),0,1)-OFF;}
+function bNext(s0,z){const u=new Date(s0+OFF);
+  if(z==='hour')return s0+36e5;if(z==='day')return s0+864e5;if(z==='week')return s0+7*864e5;
+  if(z==='month')return Date.UTC(u.getUTCFullYear(),u.getUTCMonth()+1,1)-OFF;return Date.UTC(u.getUTCFullYear()+1,0,1)-OFF;}
+function bLabel(s0,z){const d=new Date(s0);
+  if(z==='hour')return d.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',timeZone:'Asia/Kolkata'});
+  if(z==='day')return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
+  if(z==='week')return 'Wk of '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
+  if(z==='month')return d.toLocaleDateString('en-IN',{month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+  return d.toLocaleDateString('en-IN',{year:'numeric',timeZone:'Asia/Kolkata'});}
+function fReadings(p,realOnly){  // every follower count Viralens has for one platform, oldest first: [time ms, count]
+  const m=new Map();
+  const tot=followerTotals();const snaps=(D().followerSnaps||[]);const first=snaps.length?new Date(snaps[0].t).getTime():Infinity;
+  if(!realOnly)tot.forEach(r=>{if(r[p]==null||r[p]<0)return;const t=new Date(r.date+'T23:59:00+05:30').getTime();if(t<first)m.set(t,r[p]);});
+  snaps.forEach(x=>{if(x[p]!=null)m.set(new Date(x.t).getTime(),x[p]);});
+  ((HOURLY&&HOURLY.snaps)||[]).forEach(x=>{if(x[p]!=null)m.set(new Date(x.t).getTime(),x[p]);});
+  return [...m.entries()].sort((a,b)=>a[0]-b[0]);}
+function valAt(rd,t){let v=null;for(const [tt,x] of rd){if(tt<=t)v=x;else{if(v==null)v=x;break;}}return v;}
+function candleData(z){
+  const ps=plats().filter(p=>p==='instagram'||p==='youtube');const RD={};ps.forEach(p=>RD[p]=fReadings(p,z==='hour'));
+  const times=[...new Set(ps.flatMap(p=>RD[p].map(r=>r[0])))].sort((a,b)=>a-b);
+  if(!times.length)return {z,c:[],ps};
+  if(z==='all'){const span=(times[times.length-1]-times[0])/864e5;z=span<=40?'day':span<=280?'week':'month';}
+  const tot=t=>sum(ps,p=>valAt(RD[p],t)||0);
+  const groups=new Map();times.forEach(t=>{const b=bStart(t,z);(groups.get(b)||groups.set(b,[]).get(b)).push(t);});
+  const c=[];let prevT=null;
+  [...groups.keys()].sort((a,b)=>a-b).forEach(b=>{const ts=groups.get(b);const t0=prevT??ts[0],t1=ts[ts.length-1];
+    const o=tot(t0),cl=tot(t1),vals=[o,...ts.map(tot)];
+    const pn={};ps.forEach(p=>{const a=valAt(RD[p],t0),bb=valAt(RD[p],t1);pn[p]=a!=null&&bb!=null?bb-a:0;});
+    c.push({s:b,e:bNext(b,z),t0,t1,o,c:cl,h:Math.max(...vals),l:Math.min(...vals),n:cl-o,pn,reads:ts.length});prevT=t1;});
+  return {z,c,ps};}
+/* which posts brought the followers in a candle: the period's net gain on each platform is split between that platform's posts
+   by the views each post picked up during the period (an estimate — platforms don't say who followed because of which post) */
+let VCURVE=null;
+function vCurves(){if(VCURVE&&VCURVE.at===D().updated)return VCURVE;const vs=D().viewSnaps||[];const cur={};
+  vs.forEach(([t,v])=>{const tm=new Date(t).getTime();for(const k in v)(cur[k]=cur[k]||[]).push([tm,v[k]]);});
+  return VCURVE={at:D().updated,cur};}
+function viewsAt(key,t,post){const a=vCurves().cur[key];if(t<=post)return 0;if(!a||!a.length)return null;
+  let p0=[post,0];for(const q of a){if(q[0]<=post)continue;if(q[0]>=t){const f=(t-p0[0])/((q[0]-p0[0])||1);return p0[1]+(q[1]-p0[1])*f;}p0=q;}return p0[1];}
+function attribute(cd){
+  const keys=[];PS().forEach(pc=>Object.entries(pc.platforms||{}).forEach(([p,x])=>{if(!cd.ps.includes(p)||!x.id)return;
+    keys.push({pc,p,key:(p==='instagram'?'ig:':'yt:')+x.id,post:new Date(x.date||pc.date).getTime()});}));
+  return cd.c.map(cn=>{const out=new Map();
+    cd.ps.forEach(p=>{const N=cn.pn[p]||0;if(N<=0)return;const g=keys.filter(k=>k.p===p).map(k=>{const a=viewsAt(k.key,cn.t0,k.post),b=viewsAt(k.key,cn.t1,k.post);return {k,g:a!=null&&b!=null?Math.max(0,b-a):0};});
+      const G=sum(g,x=>x.g);if(G<=0)return;g.forEach(x=>{if(x.g<=0)return;const v=N*x.g/G;const e=out.get(x.k.pc.id)||{pc:x.k.pc,est:0,views:0,by:{}};e.est+=v;e.views+=x.g;e.by[p]=(e.by[p]||0)+v;out.set(x.k.pc.id,e);});});
+    return [...out.values()].sort((a,b)=>b.est-a.est);});}
+const CUP='#26C281',CDN='#FF4D5E';
+function candleSvg(cd,W,H,o={}){const c=cd.c,n=c.length;const P={l:6,r:o.mini?6:52,t:o.mini?10:30,b:o.mini?6:62};
+  if(!n)return `<svg viewBox="0 0 ${W} ${H}"><text x="${W/2}" y="${H/2}" fill="#8A857C" font-size="13" text-anchor="middle" font-family="${FONT}">No readings yet</text></svg>`;
+  const slot=(W-P.l-P.r)/n,bw=Math.max(2,Math.min(22,slot*.62)),cx=i=>P.l+(i+.5)*slot;
+  const vis=o.range?c.slice(Math.max(0,o.range[0]),Math.min(n,o.range[1]+1)):c,vv=vis.length?vis:c;let lo=Math.min(...vv.map(x=>x.l)),hi=Math.max(...vv.map(x=>x.h));const pad=Math.max((hi-lo)*.08,1);lo-=pad;hi+=pad;
+  const y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);let out='';
+  if(!o.mini){for(let g=0;g<=4;g++){const v=lo+(hi-lo)*g/4,yy=y(v);out+=`<line x1="${P.l}" x2="${W-P.r+4}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 5"/><text x="${o.lx||W-4}" y="${yy+3.5}" fill="#8A857C" font-size="10" text-anchor="end" font-family="${FONT}" paint-order="stroke" stroke="#111114" stroke-width="4">${full(Math.round(v))}</text>`;}}
+  const sel=o.sel,selv=o.vsel;const at=o.attr||[];
+  c.forEach((x,i)=>{const up=x.n>0,flat=x.n===0,col=flat?'#9A958B':up?CUP:CDN,X=cx(i);
+    const yo=y(x.o),yc=y(x.c),top=Math.min(yo,yc),bh=Math.max(2,Math.abs(yo-yc));
+    if(!o.mini)out+=`<rect data-ci="${i}" x="${X-slot/2}" y="${P.t-20}" width="${slot}" height="${H-P.t-P.b+20}" fill="${sel===i?'rgba(255,255,255,.07)':'transparent'}"/>`;
+    out+=`<line x1="${X}" x2="${X}" y1="${y(x.h)}" y2="${y(x.l)}" stroke="${col}" stroke-width="1.4" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
+    out+=`<rect x="${X-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="1.5" fill="${col}" ${flat?'':''} pointer-events="none"/>`;
+    if(!o.mini&&(slot>=26||sel===i)&&selv==null)out+=`<text x="${X}" y="${y(x.h)-6}" fill="${col}" font-size="${slot>=34?10.5:9.5}" font-weight="700" text-anchor="middle" font-family="${FONT}" pointer-events="none">${x.n>0?'+':''}${full(x.n)}</text>`;});
+  if(!o.mini){const lane=H-P.b+16;out+=`<line x1="${P.l}" x2="${W-P.r}" y1="${lane}" y2="${lane}" stroke="rgba(255,255,255,.08)"/>`;
+    const step=Math.ceil(n/(W<480?4:W<900?7:10));c.forEach((x,i)=>{if(i%step===0||i===n-1)out+=`<text x="${cx(i)}" y="${H-8}" fill="#8A857C" font-size="10" text-anchor="middle" font-family="${FONT}">${esc(bLabel(x.s,cd.z))}</text>`;});
+    const posX=t=>{const i=c.findIndex(x=>t>=x.s&&t<x.e);if(i<0)return null;return cx(i)-slot/2+slot*(t-c[i].s)/(c[i].e-c[i].s);};
+    const dots=[];PS().forEach(pc=>{const t=new Date(pc.date).getTime();if(t<c[0].s||t>=c[n-1].e)return;const X=posX(t);if(X==null)return;
+      const pl=Object.keys(pc.platforms||{}).filter(p=>cd.ps.includes(p));if(!pl.length)return;dots.push({pc,X,col:pl.length>1?'#D3B37A':PCOL[pl[0]]});});
+    if(selv!=null){const d=dots.find(q=>q.pc.id===selv);if(d)at.forEach((list,i)=>{const e=list.find(q=>q.pc.id===selv);if(!e||e.est<.5)return;const X=cx(i),Y=y(c[i].h)-4;
+      out+=`<path d="M${d.X},${lane} C${d.X},${(lane+Y)/2} ${X},${(lane+Y)/2} ${X},${Y}" fill="none" stroke="${d.col}" stroke-width="1.5" stroke-dasharray="3 3" opacity=".85" pointer-events="none"/><g pointer-events="none"><rect x="${X-19}" y="${Y-19}" width="38" height="16" rx="8" fill="${d.col}"/><text x="${X}" y="${Y-7.5}" fill="#0B0B0C" font-size="10" font-weight="800" text-anchor="middle" font-family="${FONT}">+${full(Math.round(e.est))}</text></g>`;});}
+    dots.forEach(d=>{const on=d.pc.id===selv;out+=`<circle data-vid="${esc(d.pc.id)}" cx="${d.X}" cy="${lane}" r="${on?7:5}" fill="${d.col}" stroke="${on?'#fff':'#0B0B0C'}" stroke-width="${on?2:1.5}"/><circle data-vid="${esc(d.pc.id)}" cx="${d.X}" cy="${lane}" r="13" fill="transparent"/>`;});}
+  return `<svg viewBox="0 0 ${W} ${H}" ${o.mini?'preserveAspectRatio="none"':''}>${out}</svg>`;}
+function candleCard(){const cd=candleData('day');cd.c=cd.c.slice(-21);const last=cd.c[cd.c.length-1];
+  return `<div class="card chart candlecard" data-open='${JSON.stringify({k:'candles'})}'><div class="sec-h" style="margin-bottom:4px"><div><h2>${icon('candle')} Followers · candles</h2></div><span class="xp">${icon('expand')}</span></div>
+    <div class="cmini">${candleSvg(cd,600,170,{mini:1})}</div>
+    <div class="legend"><span><i style="background:${CUP}"></i>Net gain</span><span><i style="background:${CDN}"></i>Net loss</span>${last?`<span class="muted">Today ${last.n>0?'+':''}${full(last.n)}</span>`:''}<span class="muted">Tap to open · hour / day / week / month</span></div></div>`;}
+function candleInfo(cd,at){const c=cd.c,i=st.csel,vid=st.cvid;
+  if(vid!=null){const pc=pieceById(vid);if(!pc)return '';const per=at.map((l,j)=>({j,e:l.find(q=>q.pc.id===vid)})).filter(x=>x.e&&x.e.est>=.5);const tot=sum(per,x=>x.e.est);
+    return `<div class="card pad cinfo"><div class="ch2">${pc.thumb?`<img src="${esc(pc.thumb)}" alt="">`:''}<div><b>${esc(pc.title)}</b><small>${Object.keys(pc.platforms||{}).map(p=>PNAME[p]).join(' + ')} · went live ${dshort(pc.date)} ${tshort(pc.date)} · ${full(pc.views)} views</small></div></div>
+      <div class="mini sm6"><div><span>Followers it brought (est.)</span><b class="up">+${full(Math.round(tot))}</b></div><div><span>Candles it fed</span><b>${per.length}</b></div><div><span>Views</span><b>${full(pc.views)}</b></div></div>
+      ${per.length?`<div class="crow">${per.map(x=>`<button class="cchip" data-cj="${x.j}">${esc(bLabel(c[x.j].s,cd.z))}<b>+${full(Math.round(x.e.est))}</b></button>`).join('')}</div>`:'<div class="note">No follower gain matched to this post yet in this view.</div>'}
+      <div class="btns" style="margin-top:10px"><button class="btn sm ghost" data-p="${esc(pc.id)}">Open post</button><button class="btn sm ghost" data-cclear>Clear</button></div></div>`;}
+  if(i==null||!c[i]){const x=c[c.length-1];return `<div class="note">Tap a candle to see which posts brought those followers. Tap a dot (a post going live) to draw lines to every candle it fed, with how many followers it brought there.${x?` · Latest: <b class="${x.n>0?'up':x.n<0?'dn':''}">${x.n>0?'+':''}${full(x.n)}</b> (${esc(bLabel(x.s,cd.z))})`:''}</div>`;}
+  const x=c[i],list=at[i]||[];const dRow=cd.z==='day'?followerDays().find(r=>r.date===istDate(new Date(x.s+OFF/2).toISOString())):null;
+  const yd=cd.z==='day'?(D().ytDaily||[]).find(r=>r.date===istDate(new Date(x.s+1).toISOString())):null;
+  return `<div class="card pad cinfo"><div class="sec-h"><h2>${esc(bLabel(x.s,cd.z))}</h2><span class="${x.n>0?'up':x.n<0?'dn':''}" style="font-weight:800;font-size:18px">${x.n>0?'+':''}${full(x.n)}</span></div>
+    <div class="mini sm6"><div><span>Start</span><b>${full(x.o)}</b></div><div><span>End</span><b>${full(x.c)}</b></div><div><span>Highest</span><b>${full(x.h)}</b></div><div><span>Lowest</span><b>${full(x.l)}</b></div>
+    ${cd.ps.map(p=>`<div><span>${PNAME[p]}</span><b class="${x.pn[p]>0?'up':x.pn[p]<0?'dn':''}">${x.pn[p]>0?'+':''}${full(x.pn[p])}</b></div>`).join('')}
+    ${yd&&cd.ps.includes('youtube')?`<div><span>YouTube gained / lost</span><b>+${yd.subsGained} / −${yd.subsLost}</b></div>`:''}</div>
+    <div class="eyebrow" style="margin:12px 0 6px">Posts that brought these followers (estimate)</div>
+    ${list.length?`<div class="clist2">${list.slice(0,12).map(e=>`<button class="crowv" data-cv="${esc(e.pc.id)}">${e.pc.thumb?`<img src="${esc(e.pc.thumb)}" alt="">`:'<i></i>'}<span><b>${esc(e.pc.title)}</b><small>${dshort(e.pc.date)} · +${full(Math.round(e.views))} views in this period</small></span><em>+${full(Math.round(e.est))}</em></button>`).join('')}</div>`
+      :`<div class="note">${x.n<=0?'No net gain in this period, so no post is credited.':'No post views were recorded in this period.'}</div>`}
+    <div class="note s">Estimate: the period's net gain on each platform is split between that platform's posts by the views each one got in the period. Instagram and YouTube don't say which post made someone follow. Wicks show the highest and lowest count Viralens read in the period (${x.reads} reading${x.reads>1?'s':''}).</div></div>`;}
+
+function drawCandles(){const el=$('#cBig');if(!el)return;const cd=candleData(st.cz||'day');const at=attribute(cd);
+  const box=el.parentElement,vw=box.clientWidth,n=cd.c.length,slot=(st.cz==='hour'?30:34);const W=Math.max(vw,n*slot+58),top=box.getBoundingClientRect().top+scrollY,H=Math.max(300,Math.min(560,innerHeight-top-($('#bottomNav').offsetHeight||70)-90));
+  el.style.width=W+'px';el.style.height=H+'px';if(!drawCandles._keep)box.scrollLeft=box.scrollWidth;drawCandles._keep=false;
+  const paint=()=>{const sl=(W-58)/Math.max(n,1),i0=Math.floor(box.scrollLeft/sl),i1=Math.ceil((box.scrollLeft+vw-58)/sl);   // the price scale fits the candles on screen
+    el.innerHTML=candleSvg(cd,W,H,{sel:st.csel,vsel:st.cvid,attr:at,range:[i0,i1],lx:box.scrollLeft+vw-4});};
+  paint();let pt;box.onscroll=()=>{clearTimeout(pt);pt=setTimeout(paint,90);};
+  $('#cInfo').innerHTML=candleInfo(cd,at);
+  el.onclick=e=>{const v=e.target.closest('[data-vid]'),c=e.target.closest('[data-ci]');drawCandles._keep=true;
+    if(v){st.cvid=st.cvid===v.dataset.vid?null:v.dataset.vid;st.csel=null;}else if(c){const i=+c.dataset.ci;st.csel=st.csel===i?null:i;st.cvid=null;}else return;drawCandles();};
+  $$('#cInfo [data-cv]').forEach(b=>b.onclick=()=>{st.cvid=b.dataset.cv;st.csel=null;drawCandles._keep=true;drawCandles();});
+  $$('#cInfo [data-cj]').forEach(b=>b.onclick=()=>{st.csel=+b.dataset.cj;st.cvid=null;drawCandles._keep=true;drawCandles();});
+  const cl=$('#cInfo [data-cclear]');if(cl)cl.onclick=()=>{st.cvid=null;drawCandles._keep=true;drawCandles();};
+  $$('#cInfo [data-p]').forEach(b=>b.onclick=()=>openPiece(b.dataset.p));
+  $$('[data-cz]').forEach(b=>b.onclick=()=>{st.cz=b.dataset.cz;st.csel=null;st.cvid=null;render();});}
 let FLIP_ON=false;
 function flipRender(fn){
   const before={};$$('#view [data-wg]').forEach(w=>{const el=w.firstElementChild;if(el)before[w.dataset.wg]=el.getBoundingClientRect();});
@@ -1167,7 +1359,7 @@ function flipRender(fn){
     el.style.transition='transform .52s cubic-bezier(.32,.72,0,1)';el.style.transform='';});
   setTimeout(()=>{$$('#view [data-wg]>*').forEach(el=>{el.style.transition='';el.style.transformOrigin='';});document.body.classList.remove('flipping');},560);
 }
-function drawCharts(){layoutGroups();fitBig();
+function drawCharts(){layoutGroups();fitBig();drawCandles();
   $$('[data-chart]').forEach(el=>{if(el.dataset.big){const top=el.getBoundingClientRect().top+window.scrollY;const nav=($('#bottomNav').offsetHeight||70)+28;
       el.style.height=Math.max(300,Math.round(innerHeight-top-nav-64))+'px';}
     const W=Math.max(el.clientWidth,260),H=Math.max(el.clientHeight,200);const c=CHARTS[el.dataset.chart];if(!c)return;
@@ -1263,7 +1455,7 @@ dash(){
       ${W('t-fol','Followers / subscribers',tile({icon:'users',label:fLabel,value:full(h.followers),sub:(h.gained30?`<span class="up">+${full(h.gained30)}</span> in 30 days`:'')+(h.fToday?` · <span class="up">+${full(h.fToday)} today</span>`:''),brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).followers,l:PNAME[p]+(p==='youtube'?' subs':'')})):null,open:{k:'followers'},cls:'hero'}))}
       ${W('t-views','Total views',tile({icon:'eye',label:'Total views',value:full(h.total),spark:(()=>{let c=0;return dr.map(r=>c+=sum(plats(),p=>r[p]||0));})(),sub:pl==='youtube'&&d.ytSplit?`Shorts ${full(d.ytSplit.shorts[0])} · Long videos ${full(sum(longs,v=>v.views))}`:'All time',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).total})):null,open:{k:'views'}}))}
       ${W('t-today','Views today',tile({icon:'bolt',label:'Views today',value:full(h.today),spark:vsp.slice(-14),sub:h.yesterday!=null?(h.today>=h.yesterday?`<span class="up">Ahead of yesterday (${full(h.yesterday)})</span>`:`Yesterday: ${full(h.yesterday)}`):'',brk:pl==='all'?livePlats().map(p=>({p,v:headline(p).today})):null,open:{k:'todayv'}}))}
-      ${W('t-earn','Earnings',tile({icon:'earnings',label:'Earnings',value:inr(pl==='all'?e.total:(e.byPlatform||{})[pl]||0),sub:e.entries.length?`${e.entries.length} payments`:'Nothing earned yet',brk:pl==='all'?['youtube','instagram','facebook'].map(p=>({p,v:(e.byPlatform||{})[p]||0,f:inr})):null,open:{k:'earn'}}))}
+      ${W('t-earn','Earnings',tile({icon:'earnings',label:'Earnings',eye:1,cls:'money',value:inr(pl==='all'?e.total:(e.byPlatform||{})[pl]||0),sub:e.entries.length?`${e.entries.length} payments`:'Nothing earned yet',brk:pl==='all'?['youtube','instagram','facebook'].map(p=>({p,v:(e.byPlatform||{})[p]||0,f:inr})):null,open:{k:'earn'}}))}
     </div>
     <div class="sec tiles tmid">
       ${W('t-week','Last 7 days',tile({icon:'cal',label:`Last ${h.weekDays||7} days`,value:full(h.week),sub:'views gained',spark:vsp.slice(-7),open:{k:'week'}}))}
@@ -1272,7 +1464,7 @@ dash(){
       ${pl!=='instagram'&&pl!=='facebook'?W('t-long','YouTube long videos',tile({icon:'film',label:'Long videos',value:full(longs.length),sub:`${pub.length} public · ${wh(sum(longs,v=>(ytStat(v.id)||{}).minutes||0))} watched`,open:{k:'library'}})):''}
       ${W('t-dm','Messages (DMs)',tile({icon:'dm',label:'Messages',value:'—',sub:'<span class="warn">needs Instagram link</span>',open:{k:'inbox',t:'dms'}}))}
       ${W('t-brand','Brand emails',tile({icon:'mail',label:'Brand emails',value:full((d.brands||[]).length),sub:(d.brands||[]).length?'collab / sponsorship mail':'none yet',open:{k:'inbox',t:'brands'}}))}
-      ${W('t-ads','Ads',tile({icon:'ad',label:'Ads',value:ads.connected?inr(ads.spent):'—',sub:ads.connected?`${k(ads.reach)} reached`:'<span class="warn">not connected</span>',open:{k:'ads'}}))}
+      ${W('t-ads','Ads',tile({icon:'ad',label:'Ads',eye:1,value:ads.connected?inr(ads.spent):'—',sub:ads.connected?`${k(ads.reach)} reached`:'<span class="warn">not connected</span>',open:{k:'ads'}}))}
     </div>
     <div class="sec kpis">
       ${W('k-posts','Posts',kpi('Posts',full(h.posts),pl==='all'?'unique reels':'on '+PNAME[pl],{k:'metric',m:'views'},'content'))}
@@ -1348,7 +1540,8 @@ content(){
 },
 inbox(){
   const d=D(),cm=comments(),br=d.brands||[];const t=st.inbox;
-  let tabs=[['comments','Comments',cm.length],['dms','DMs',null],['brands','Brands',br.length]];
+  const ml=(d.mails||[]).filter(m=>st.plat==='all'||m.platform===st.plat);
+  let tabs=[['comments','Comments',cm.length],['dms','DMs',null],['mail','Mail',ml.length],['brands','Brands',br.length]];
   tabs.forEach(([id,l])=>W('tab-'+id,l+' tab','x'));const hw=hiddenW();tabs=tabs.filter(([id])=>!hw['inbox:tab-'+id]);
   if(tabs.length&&!tabs.some(x=>x[0]===st.inbox))st.inbox=tabs[0][0];
   let body='';
@@ -1366,6 +1559,11 @@ inbox(){
       <p>No tool connected today (vidIQ, Metricool, Windsor) can read your Instagram messages or message requests — Instagram only lets an app read DMs when you link your account to that app directly. That's coming with <b>Viralens Connect</b> (sign in with Instagram inside this app); then this tab shows who wrote, what they wrote, new-message counts and a dot on the Inbox icon. YouTube has no DMs.</p>
       <div class="btns"><a class="btn" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">${PF.instagram} Open Instagram inbox</a></div>
       <div class="note">Brand offers that come by email show up under <b>Brands</b>.</div></div>`;
+  }else if(t==='mail'){
+    const KB={alert:['Needs action','bad'],account:['Account','acct'],good:['Good news','good'],info:['Update','info']};
+    body=`<div class="note">Mail from Instagram, YouTube and Meta in your Gmail (alokkrgupta1995@gmail.com, read only — Claude checks it at every refresh) · checked ${ago(d.mailsAt)}. One-time login codes are never shown here.</div>
+    <div class="clist">${ml.map(m=>`<a class="card cmt mail ${m.kind}" href="${esc(m.url||'#')}" target="_blank" rel="noopener"><div class="ch"><span class="pchip sm ${m.platform}">${PF[m.platform]||''}</span><b>${esc(m.from)}</b><span class="mk ${KB[m.kind]?KB[m.kind][1]:'info'}">${(KB[m.kind]||KB.info)[0]}</span><span class="muted">${m.date?dshort(m.date)+' · '+tshort(m.date):''}</span></div>
+      <div class="ct"><b>${esc(m.subject)}</b>${m.snippet?'<br>'+esc(m.snippet):''}</div><div class="cf"><span class="btn sm">Open in Gmail</span></div></a>`).join('')||'<div class="card empty">No Instagram or YouTube mail in the last 45 days.</div>'}</div>`;
   }else{
     body=`<div class="note">Brand, collab and sponsorship emails from your Gmail inbox (promotions and newsletters are skipped) · checked ${ago(d.brandsAt)}.</div>
     <div class="clist">${br.map(b=>`<a class="card cmt" href="${esc(b.url||'#')}" target="_blank" rel="noopener"><div class="ch">${icon('mail','mi')}<b>${esc(b.from)}</b><span class="muted">${b.date?dshort(b.date):''}</span></div>
@@ -1473,6 +1671,14 @@ chart(p){const c=CHARTS[p.id];if(!c)return PAGES.missing();
   const t=c.table?c.table():null;
   return `${backHead(c.title,c.sub)}${chartCard(p.id,{big:true,extra})}
     ${t?sec('Every day',`<div class="card pad"><div class="tw"><table class="tbl"><thead><tr>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`):''}`;},
+candles(){
+  if(!st.cz)st.cz=(HOURLY&&(HOURLY.snaps||[]).length>=6)?'hour':'day';
+  return `${backHead('Followers · candles',`${platTag()} · green = net gain · red = net loss`)}
+    <div class="seg2 czseg">${CZ.map(([z,l])=>`<button class="${st.cz===z?'on':''}" data-cz="${z}">${l}</button>`).join('')}</div>
+    <div class="card chart candlebig"><div class="cscroll" data-noswipe><div class="cv" id="cBig"></div></div>
+      <div class="legend"><span><i style="background:${CUP}"></i>Net gain</span><span><i style="background:${CDN}"></i>Net loss</span><span><i style="background:${PCOL.instagram};border-radius:50%"></i>Instagram post</span><span><i style="background:${PCOL.youtube};border-radius:50%"></i>YouTube post</span><span><i style="background:#D3B37A;border-radius:50%"></i>Both</span></div></div>
+    <div id="cInfo"></div>${st.cz==='hour'&&!(HOURLY&&(HOURLY.snaps||[]).length)?'<div class="note">Hourly readings started on 6 Dec — until enough hours collect, each hour candle uses the readings Viralens has (at least 4 a day).</div>':''}`;
+},
 followers(){
   const d=D();
   const cards=['instagram','youtube','facebook'].filter(p=>st.plat==='all'||st.plat===p).map(p=>{const a=acct(p),x=connected(p)?headline(p):null;
@@ -1481,6 +1687,7 @@ followers(){
       :`<div class="pn" style="font-size:16px">Not connected</div><div class="pm"><button class="link" data-open='${JSON.stringify({k:'connect',p})}'>Connect ${icon('chev')}</button></div>`}</div>`;}).join('');
   return `${backHead('Followers & subscribers',`${platTag()} · tap a chart to open it big`)}
     <div class="pcards">${cards}</div>
+    <div class="sec">${candleCard()}</div>
     <div class="sec g2">${chartCard('fgain')}${chartCard('fcum')}</div>
     ${sec('Day by day',`<div class="card pad"><div class="tw"><table class="tbl"><thead><tr><th>Day</th>${plats().map(p=>`<th>${PNAME[p]}</th>`).join('')}${plats().length>1?'<th>Total</th>':''}</tr></thead><tbody>
       ${followerDays().slice().reverse().filter(r=>plats().some(p=>r[p]!=null)).map(r=>`<tr><td>${dday(r.date)}</td>${plats().map(p=>`<td>${r[p]==null?`<span class="muted s">${(Date.now()-new Date(r.date))<4*864e5?'not reported yet':'—'}</span>`:`<span class="${r[p]>0?'up':''}">${r[p]>0?'+':''}${full(r[p])}</span>${r.src&&r.src[p]?'<i class="live" title="Counted by Viralens">●</i>':''}`}</td>`).join('')}${plats().length>1?`<td><b>+${full(sum(plats(),p=>r[p]))}</b>${r.partial?' <span class="muted s">so far</span>':''}</td>`:''}</tr>`).join('')}</tbody></table></div>
@@ -1534,7 +1741,7 @@ earn(p,asTab){
   const total=sum(mine,x=>+x.amount);
   const nm=x=>x==='brand deals'?'Brand deals':PNAME[x];
   return `${asTab?pageHead():backHead('Earnings','Where the money comes from')}
-    ${W('e-total','Total earned',`<div class="card tile hero earnhero"><div class="th2"><span class="ico">${icon('earnings')}</span><span class="l">${pl==='all'?'Total earned · all platforms':'Earned on '+PNAME[pl]}</span></div>
+    ${W('e-total','Total earned',`<div class="card tile hero earnhero money"><div class="th2"><span class="ico">${icon('earnings')}</span><span class="l">${pl==='all'?'Total earned · all platforms':'Earned on '+PNAME[pl]}</span>${eyeBtn()}</div>
       <div class="n">${inr(total)}</div><div class="d">${mine.length?`${mine.length} payments`:'Nothing earned yet'}${pl==='all'&&total?' · '+all.map(x=>`${nm(x)} ${inr(sum(by(x),y=>+y.amount))}`).join(' · '):''}</div>
       ${pl==='all'&&total?splitBar(all.map(x=>({l:nm(x),v:sum(by(x),y=>+y.amount),c:PCOL[x]||'var(--gold)'}))):''}</div>`)}
     ${W('e-plat','By platform',`<div class="sec pcards ${pls.length===1?'one':''}">${pls.map(x=>{const s=src(by(x));return `<div class="card pcard ${x.replace(' ','')} static"><div class="top">${PF[x]?pchip(x):icon('mail')}<b>${nm(x)}</b></div>
@@ -1568,7 +1775,7 @@ inbox(p){st.inbox=p.t||'comments';st.page=null;history.replaceState({vl:'root',p
 ads(){
   const a=D().ads||{},c=(D().connect||{}).ads;
   return `${backHead('Ads','Paid boosts and campaigns')}
-    ${a.connected?`<div class="tiles">${tile({icon:'ad',label:'Spent',value:inr(a.spent),cls:'hero'})}${tile({icon:'eye',label:'Impressions',value:k(a.impressions)})}${tile({icon:'users',label:'Reach',value:k(a.reach)})}${tile({icon:'bolt',label:'Clicks',value:k(a.clicks)})}</div>
+    ${a.connected?`<div class="tiles">${tile({icon:'ad',label:'Spent',value:inr(a.spent),cls:'hero',eye:1})}${tile({icon:'eye',label:'Impressions',value:k(a.impressions)})}${tile({icon:'users',label:'Reach',value:k(a.reach)})}${tile({icon:'bolt',label:'Clicks',value:k(a.clicks)})}</div>
       ${sec('Campaigns',`<div class="card pad">${(a.campaigns||[]).map(x=>`<div class="kv"><span>${esc(x.name)} · ${esc(x.status||'')}</span><b>${inr(x.spent)}</b></div>`).join('')||'<div class="note">No campaigns in this period.</div>'}</div>`)}`
     :`<div class="card pad nc"><div class="ic">${icon('ad')}</div><h2>Ads aren't connected yet</h2>
       <p>I checked your Meta Ads through Metricool and it returned nothing — your ad account isn't linked there yet, so the boost you're running can't be read. Link it once and this page shows spend, reach, clicks and each boosted reel.</p>
@@ -1705,7 +1912,16 @@ function sheet(html){$('#sheetBody').innerHTML=html;$('#sheet').scrollTop=0;
 function closeSheetNow(){$('#sheet').classList.remove('show');$('#scrim').classList.remove('show');}
 function closeSheet(){if(sheetPushed){sheetPushed=false;history.back();}else closeSheetNow();}
 window.addEventListener('popstate',()=>{sheetPushed=false;});
-$('#scrim').onclick=closeSheet;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#scrim').onclick=closeSheet;
+/* while a popup is open the page behind it stays still */
+(function(){let y=0,locked=false;const sh=$('#sheet');
+  const sync=()=>{const open=sh.classList.contains('show');if(open===locked)return;locked=open;const b=document.body;
+    if(open){y=scrollY;b.style.position='fixed';b.style.top=-y+'px';b.style.left='0';b.style.right='0';b.style.width='100%';b.classList.add('sheetopen');}
+    else{b.style.position='';b.style.top='';b.style.left='';b.style.right='';b.style.width='';b.classList.remove('sheetopen');window.scrollTo(0,y);}};
+  new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['class']});
+  $('#scrim').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 $('#chBtn').onclick=()=>{const d=D();if(!d)return;
   sheet(`<button class="ibtn x" data-closesheet><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>

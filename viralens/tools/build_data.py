@@ -13,6 +13,7 @@ RAW_DIR (any missing file is skipped):
   yt_daily.json     {"rows":[[day,views,subsGained,subsLost,minutesWatched,likes,comments],...],"split":{"shorts":[views,minutes],"long":[views,minutes]},"long":[[id,date,views,likes,comments,title],...]}
   comments.json     {"youtube":[vidiq_video_comments threads],"instagram":{"<shortcode>":"<vidiq_instagram_comment_list text>"}}
   brands.json       {"items":[{"from","subject","date","snippet","url"}]}   (Gmail, brand / collab mail only)
+  mails.json        {"items":[{"from","subject","date","snippet","url","platform","kind"}]}   (Gmail, mail from Instagram/YouTube/Meta)
   ads.json          {"connected":bool,"spent","impressions","reach","clicks","campaigns":[...]}
   ig_split.json     raw vidiq_instagram_my_account_analytics native report (metrics views,reach,total_interactions,shares,
                     replies,likes,comments,saves; breakdown media_product_type; total_value; last_30_days) -> stories vs reels vs ads
@@ -457,7 +458,7 @@ if os.path.exists(ext_path):
         extras = dec(rj(ext_path))
     except Exception as e:
         print("WARN: could not decrypt extras:", e)
-for name in ("yt_daily", "comments", "brands", "ads", "connect", "ig_split"):
+for name in ("yt_daily", "comments", "brands", "ads", "connect", "ig_split", "mails"):
     v = rj(os.path.join(RAW, name + ".json"))
     if v is not None:
         v["_at"] = NOW.isoformat()
@@ -561,6 +562,10 @@ data = {
     "brands": (extras.get("brands") or {}).get("items", []), "brandsAt": (extras.get("brands") or {}).get("_at"),
     "ads": extras.get("ads"), "connect": extras.get("connect") or {},
     "followerSnaps": [{"t": x["t"], **x["f"]} for x in hist["snapshots"] if x.get("f")][-400:],
+    # per-post view readings over time (used to estimate which post brought which followers)
+    "viewSnaps": [[x["t"], x["v"]] for x in hist["snapshots"] if x["t"] >= (NOW - timedelta(days=45)).isoformat()],
+    # Instagram / YouTube / Facebook mail from Gmail (read only)
+    "mails": (extras.get("mails") or {}).get("items", []), "mailsAt": (extras.get("mails") or {}).get("_at"),
     "ytLibrary": [{"id": v.get("videoId"), "title": v.get("title"), "status": v.get("privacyStatus"), "type": v.get("videoType"),
                    "published": v.get("publishedAt"), "scheduled": v.get("scheduledPublishAt"), "duration": v.get("duration"),
                    "views": v.get("viewCount") or 0, "likes": v.get("likeCount") or 0, "comments": v.get("commentCount") or 0,
