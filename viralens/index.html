@@ -721,6 +721,7 @@ body.flipping [data-wg]>*{animation:none!important}
 .clist2{display:flex;flex-direction:column;gap:6px}.crowv{display:flex;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:inherit;font:inherit}
 .crowv img,.crowv>i{width:30px;height:52px;object-fit:cover;border-radius:6px;flex:none;background:#222}.crowv span{flex:1;min-width:0}.crowv b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crowv small{color:#8A857C;font-size:11.5px}
 .crowv em{font-style:normal;font-weight:800;color:#26C281}
+.pill.upd.live{border-color:rgba(38,194,129,.5)}.livetag{color:#26C281;font-weight:800;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -763,7 +764,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.8.1';
+const APP_VERSION='5.9.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -869,7 +870,26 @@ async function load(manual){
   rb.classList.remove('spin');
   if(manual&&st.data)toast('Up to date · last refreshed '+ago(st.data.updated),null);
   $('#splash').classList.add('hide');
+  goLive();
 }
+/* ---------- LIVE: numbers straight from the PC backend (E:\Viralens), every minute ---------- */
+const LIVE={url:null,at:0,ok:false,busy:false};
+async function goLive(){
+  if(LIVE.busy||!st.data)return;LIVE.busy=true;
+  try{
+    if(!LIVE.url||Date.now()-LIVE.at>10*60e3){const r=await fetch('live.json?'+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();LIVE.url=j.url||null;}}
+    if(LIVE.url){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
+      const r=await fetch(LIVE.url+'/live',{cache:'no-store',signal:ctl.signal});clearTimeout(tm);
+      if(r.ok){const b=await r.json();const key=await savedKey(b.salt);if(key){const nd=await decryptBlob(key,b);
+        const was=LIVE.ok;LIVE.ok=true;LIVE.at=Date.now();
+        if(!st.data.live||nd.live.at!==st.data.live.at||!was){st.data=nd;if(!st.edit&&!document.querySelector('.sheet.show'))render();}}}
+      else LIVE.ok=false;}
+  }catch(e){LIVE.ok=false;}
+  LIVE.busy=false;
+  const pill=$('.pill.upd');if(pill)pill.classList.toggle('live',LIVE.ok);
+}
+setInterval(()=>{if(!document.hidden)goLive();},60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)goLive();});
 function showLock(msg){$('#lock').style.display='flex';$('#lockErr').textContent=msg||'';setTimeout(()=>$('#lockIn').focus(),200);}
 function hideLock(){$('#lock').style.display='none';}
 $('#lockForm').onsubmit=async e=>{
@@ -1236,17 +1256,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(
    Green = net gain, red = net loss. Dots under the candles = when a post went live; tap one to see which candles it fed. */
 let HOURLY=null;
 async function loadHourly(){try{const r=await fetch('hourly.json?'+Date.now(),{cache:'no-store'});if(r.ok)HOURLY=await r.json();}catch(e){}}
-const OFF=330*6e4,CZ=[['hour','Hour'],['day','Day'],['week','Week'],['month','Month'],['year','Year'],['all','All']];
+const OFF=330*6e4,CZ=[['m15','15 min'],['hour','Hour'],['day','Day'],['week','Week'],['month','Month'],['year','Year'],['all','All']];
 function bStart(t,z){const u=new Date(t+OFF);
+  if(z==='m15')return Math.floor((t+OFF)/9e5)*9e5-OFF;
   if(z==='hour')return Math.floor((t+OFF)/36e5)*36e5-OFF;
   if(z==='day')return Math.floor((t+OFF)/864e5)*864e5-OFF;
   if(z==='week'){const d0=Math.floor((t+OFF)/864e5)*864e5;return d0-((u.getUTCDay()+6)%7)*864e5-OFF;}
   if(z==='month')return Date.UTC(u.getUTCFullYear(),u.getUTCMonth(),1)-OFF;
   return Date.UTC(u.getUTCFullYear(),0,1)-OFF;}
 function bNext(s0,z){const u=new Date(s0+OFF);
-  if(z==='hour')return s0+36e5;if(z==='day')return s0+864e5;if(z==='week')return s0+7*864e5;
+  if(z==='m15')return s0+9e5;if(z==='hour')return s0+36e5;if(z==='day')return s0+864e5;if(z==='week')return s0+7*864e5;
   if(z==='month')return Date.UTC(u.getUTCFullYear(),u.getUTCMonth()+1,1)-OFF;return Date.UTC(u.getUTCFullYear()+1,0,1)-OFF;}
 function bLabel(s0,z){const d=new Date(s0);
+  if(z==='m15')return d.toLocaleString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
   if(z==='hour')return d.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',timeZone:'Asia/Kolkata'});
   if(z==='day')return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
   if(z==='week')return 'Wk of '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
@@ -1258,10 +1280,11 @@ function fReadings(p,realOnly){  // every follower count Viralens has for one pl
   if(!realOnly)tot.forEach(r=>{if(r[p]==null||r[p]<0)return;const t=new Date(r.date+'T23:59:00+05:30').getTime();if(t<first)m.set(t,r[p]);});
   snaps.forEach(x=>{if(x[p]!=null)m.set(new Date(x.t).getTime(),x[p]);});
   ((HOURLY&&HOURLY.snaps)||[]).forEach(x=>{if(x[p]!=null)m.set(new Date(x.t).getTime(),x[p]);});
+  const ci={instagram:1,youtube:2,facebook:3}[p];(D().readings||[]).forEach(r=>{if(r[ci]!=null)m.set(new Date(r[0]).getTime(),r[ci]);});
   return [...m.entries()].sort((a,b)=>a[0]-b[0]);}
 function valAt(rd,t){let v=null;for(const [tt,x] of rd){if(tt<=t)v=x;else{if(v==null)v=x;break;}}return v;}
 function candleData(z){
-  const ps=plats().filter(p=>p==='instagram'||p==='youtube');const RD={};ps.forEach(p=>RD[p]=fReadings(p,z==='hour'));
+  const ps=plats().filter(p=>p==='instagram'||p==='youtube');const RD={};ps.forEach(p=>RD[p]=fReadings(p,z==='hour'||z==='m15'));
   const times=[...new Set(ps.flatMap(p=>RD[p].map(r=>r[0])))].sort((a,b)=>a-b);
   if(!times.length)return {z,c:[],ps};
   if(z==='all'){const span=(times[times.length-1]-times[0])/864e5;z=span<=40?'day':span<=280?'week':'month';}
@@ -1419,7 +1442,7 @@ function render(){
   bind();layoutGroups();fitBig();requestAnimationFrame(drawCharts);
 }
 const TITLES={dash:'Dashboard',today:'Today',content:'Posts',inbox:'Inbox',compare:'Compare',earnings:'Earnings'};
-const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span><em class="uw">${platTag()} · updated </em>${ago(D().updated)}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span class="unw">${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button></div></div>`;
+const pageHead=(t)=>`<div class="ph"><h1 class="h1">${t||TITLES[st.tab]}</h1><div class="phr"><button class="pill upd" data-upd title="Refresh times">${PF[st.plat]||''}<span>${D().live&&LIVE.ok?'<b class="livetag">● LIVE</b> '+tshort(D().live.at):`<em class="uw">${platTag()} · updated </em>${ago(D().updated)}`}</span><i class="jdot ${jobState('refresh')}"></i></button><button class="btn sm updnow ${jobBusy('refresh')?'busy':''}" data-updnow>${'<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>'}<span class="unw">${jobBusy('refresh')?'Refreshing…':'Refresh now'}</span></button></div></div>`;
 const backHead=(t,sub)=>`<div class="bh"><button class="backbtn" data-back>${icon('back')}<span>Back</span></button><div><h1 class="h1">${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
 function notConnected(p){const c=(D().connect||{})[p];
   return `<div class="card pad sec nc ${p}"><div class="ic">${PF[p]||PF.all}</div><h2>${PNAME[p]} isn't connected yet</h2>
@@ -1542,7 +1565,7 @@ content(){
 inbox(){
   const d=D(),cm=comments(),br=d.brands||[];const t=st.inbox;
   const ml=(d.mails||[]).filter(m=>st.plat==='all'||m.platform===st.plat);
-  let tabs=[['comments','Comments',cm.length],['dms','DMs',null],['mail','Mail',ml.length],['brands','Brands',br.length]];
+  let tabs=[['comments','Comments',cm.length],['dms','DMs',d.dms?d.dms.filter(m=>m.unread).length||null:null],['mail','Mail',ml.length],['brands','Brands',br.length]];
   tabs.forEach(([id,l])=>W('tab-'+id,l+' tab','x'));const hw=hiddenW();tabs=tabs.filter(([id])=>!hw['inbox:tab-'+id]);
   if(tabs.length&&!tabs.some(x=>x[0]===st.inbox))st.inbox=tabs[0][0];
   let body='';
@@ -1555,6 +1578,10 @@ inbox(){
     ${job('reply')?`<div class="jwrap">${jobLine('reply')}</div>`:''}
     <div class="note">Latest comments on recent reels · updated ${ago(d.commentsAt)}. To answer one yourself, tap <b>Reply</b> on it — it opens that comment in the app.</div>
     <div class="clist">${list.map(commentCard).join('')||'<div class="card empty">No comments here.</div>'}</div>`;
+  }else if(t==='dms'&&d.dms){
+    const dl=d.dms.filter(m=>st.plat==='all'||m.platform===st.plat);
+    body=`<div class="note">Instagram DMs and Facebook Page messages, read straight from Meta by your PC · checked ${ago(d.dmsAt)}.</div>
+    <div class="clist">${dl.map(m=>`<a class="card cmt" href="${m.platform==='instagram'?'https://www.instagram.com/direct/inbox/':'https://business.facebook.com/latest/inbox'}" target="_blank" rel="noopener"><div class="ch"><span class="pchip sm ${m.platform}">${PF[m.platform]||''}</span><b>${esc((m.with||[]).join(', ')||'Someone')}</b>${m.unread?`<span class="mk bad">${m.unread} new</span>`:''}<span class="muted">${m.updated?dshort(m.updated)+' · '+tshort(m.updated):''}</span></div><div class="ct">${m.from?'<b>'+esc(m.from)+':</b> ':''}${esc(m.last||'')}</div></a>`).join('')||'<div class="card empty">No messages.</div>'}</div>`;
   }else if(t==='dms'){
     body=`<div class="card pad nc instagram"><div class="ic">${icon('dm')}</div><h2>Instagram DMs</h2>
       <p>No tool connected today (vidIQ, Metricool, Windsor) can read your Instagram messages or message requests — Instagram only lets an app read DMs when you link your account to that app directly. That's coming with <b>Viralens Connect</b> (sign in with Instagram inside this app); then this tab shows who wrote, what they wrote, new-message counts and a dot on the Inbox icon. YouTube has no DMs.</p>
@@ -1562,7 +1589,7 @@ inbox(){
       <div class="note">Brand offers that come by email show up under <b>Brands</b>.</div></div>`;
   }else if(t==='mail'){
     const KB={alert:['Needs action','bad'],account:['Account','acct'],good:['Good news','good'],info:['Update','info']};
-    body=`<div class="note">Mail from Instagram, YouTube and Meta in your Gmail (alokkrgupta1995@gmail.com, read only — Claude checks it at every refresh) · checked ${ago(d.mailsAt)}. One-time login codes are never shown here.</div>
+    body=`<div class="note">Mail from Instagram, YouTube and Meta in your Gmail (alokkrgupta1995@gmail.com, read only${d.live?' — your PC checks it every 15 minutes':''}) · checked ${ago(d.mailsAt)}. One-time login codes are never shown here.</div>
     <div class="clist">${ml.map(m=>`<a class="card cmt mail ${m.kind}" href="${esc(m.url||'#')}" target="_blank" rel="noopener"><div class="ch"><span class="pchip sm ${m.platform}">${PF[m.platform]||''}</span><b>${esc(m.from)}</b><span class="mk ${KB[m.kind]?KB[m.kind][1]:'info'}">${(KB[m.kind]||KB.info)[0]}</span><span class="muted">${m.date?dshort(m.date)+' · '+tshort(m.date):''}</span></div>
       <div class="ct"><b>${esc(m.subject)}</b>${m.snippet?'<br>'+esc(m.snippet):''}</div><div class="cf"><span class="btn sm">Open in Gmail</span></div></a>`).join('')||'<div class="card empty">No Instagram or YouTube mail in the last 45 days.</div>'}</div>`;
   }else{

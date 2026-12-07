@@ -1,5 +1,5 @@
 /* Viralens service worker — bump VERSION on every release so installed apps update */
-const VERSION = '5.8.1';
+const VERSION = '5.9.0';
 const SHELL = `viralens-shell-${VERSION}`;
 const RUNTIME = 'viralens-runtime';
 const ASSETS = [
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // Live data + version: network first, fall back to last copy (works offline)
-  if (url.pathname.endsWith('/data.enc.json') || url.pathname.endsWith('/version.json') || url.pathname.endsWith('/hourly.json')) {
+  if (url.pathname.endsWith('/data.enc.json') || url.pathname.endsWith('/version.json') || url.pathname.endsWith('/hourly.json') || url.pathname.endsWith('/live.json')) {
     e.respondWith((async () => {
       try {
         const res = await fetch(req, { cache: 'no-store' });
@@ -44,6 +44,9 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
+
+  // the PC backend (live numbers): never cache
+  if (url.hostname.endsWith('trycloudflare.com')) return;
 
   // Fonts & thumbnails: stale-while-revalidate
   if (url.origin !== location.origin) {

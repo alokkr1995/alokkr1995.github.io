@@ -199,8 +199,8 @@ for r in igr.get("reels", []):
     if r.get("thumbnailUrl"):
         b["thumb"] = r["thumbnailUrl"]
 
-if not igr.get("reels") and PREV:
-    # direct mode (no vidIQ): Instagram's own pages don't show watch % / skip rate — keep the last known values
+if PREV:
+    # numbers a source can't give (watch % / skip rate on Instagram's API and pages): keep the last known values
     old = {v.get("id"): (pc, v) for pc in PREV.get("pieces", []) for pl, v in (pc.get("platforms") or {}).items() if pl == "instagram"}
     for k, b in posts.items():
         if b["platform"] != "instagram" or b["id"] not in old:
@@ -383,6 +383,16 @@ hist["snapshots"].append({"t": NOW.isoformat(), "v": {k: p["views"] for k, p in 
                           "f": {"instagram": ig_acc.get("latest", {}).get("followers"), "youtube": ch.get("subscribers")}})
 cut = (NOW - timedelta(days=45)).isoformat()
 hist["snapshots"] = sorted([s for s in hist["snapshots"] if s["t"] >= cut], key=lambda s: s["t"])
+# the PC backend builds every few minutes: keep every reading from the last 2 days, older ones one per hour
+recent = (NOW - timedelta(days=2)).isoformat()
+_kept, _hours = [], set()
+for s in hist["snapshots"]:
+    if s["t"] >= recent or s.get("seed"):
+        _kept.append(s); continue
+    h = s["t"][:13]
+    if h not in _hours:
+        _hours.add(h); _kept.append(s)
+hist["snapshots"] = _kept
 wj(hist_path, hist)
 
 midnight = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -472,6 +482,17 @@ def foll_at(platform, before):
 f_ig0, f_yt0 = foll_at("instagram", midnight.isoformat()), foll_at("youtube", midnight.isoformat())
 prev = [s for s in hist["snapshots"] if s["t"] < midnight.isoformat()]
 
+def thin_views():
+    """per-post view readings for the app: every 15 min for the last day, hourly before that"""
+    out, seen = [], set()
+    day = (NOW - timedelta(days=1)).isoformat()
+    for x in hist["snapshots"]:
+        key = (x["t"][:13] + ":" + str(int(x["t"][14:16]) // 15)) if x["t"] >= day else x["t"][:13]
+        if key in seen:
+            continue
+        seen.add(key); out.append([x["t"], x["v"]])
+    return out
+
 def ig_trend():
     if ig_acc.get("trend"):
         return [{"date": d, "reach": r, "followers": f} for d, r, f in ig_acc["trend"]]
@@ -497,7 +518,7 @@ if os.path.exists(ext_path):
         extras = dec(rj(ext_path))
     except Exception as e:
         print("WARN: could not decrypt extras:", e)
-for name in ("yt_daily", "comments", "brands", "ads", "connect", "ig_split", "mails"):
+for name in ("yt_daily", "comments", "brands", "ads", "connect", "ig_split", "mails", "yt_library", "yt_videos", "dms", "facebook"):
     v = rj(os.path.join(RAW, name + ".json"))
     if v is not None:
         v["_at"] = NOW.isoformat()
@@ -562,7 +583,10 @@ data = {
              {"platform": "youtube", "handle": ch.get("handle"), "url": "https://www.youtube.com/@the_kathalok", "connected": True,
               "followers": foll_yt, "views": ch.get("views"), "posts": ch.get("videos"),
               "trackedViews": plat_tot["youtube"]["views"], "trackedPosts": plat_tot["youtube"]["posts"]},
-             {"platform": "facebook", "handle": "Kathalok page", "url": None, "connected": False},
+             {"platform": "facebook", "handle": (extras.get("facebook") or {}).get("name") or "Kathalok page",
+              "url": (extras.get("facebook") or {}).get("url"), "connected": bool((extras.get("facebook") or {}).get("followers")),
+              "followers": (extras.get("facebook") or {}).get("followers"),
+              "views": sum((r.get("views") or 0) for r in (extras.get("facebook") or {}).get("reels", []))},
          ]},
         {"id": "eoa", "name": "Earn On Autopilot", "native": "", "status": "not connected", "tagline": "AI automation tutorials",
          "accounts": [{"platform": "youtube", "handle": "@EarnOnAutopilotAI", "connected": False},
@@ -600,11 +624,16 @@ data = {
     "comments": comments_out, "commentsAt": cm.get("_at"),
     "brands": (extras.get("brands") or {}).get("items", []), "brandsAt": (extras.get("brands") or {}).get("_at"),
     "ads": extras.get("ads"), "connect": extras.get("connect") or {},
-    "followerSnaps": [{"t": x["t"], **x["f"]} for x in hist["snapshots"] if x.get("f")][-400:],
+    "followerSnaps": [{"t": x["t"], **x["f"]} for x in hist["snapshots"] if x.get("f")][-2000:],
+    # minute-by-minute follower readings from the PC backend (thinned): [[time, instagram, youtube], ...]
+    "readings": (rj(os.path.join(RAW, "readings.json"), {}) or {}).get("rows", []),
     # per-post view readings over time (used to estimate which post brought which followers)
-    "viewSnaps": [[x["t"], x["v"]] for x in hist["snapshots"] if x["t"] >= (NOW - timedelta(days=45)).isoformat()],
+    "viewSnaps": thin_views(),
     # Instagram / YouTube / Facebook mail from Gmail (read only)
     "mails": (extras.get("mails") or {}).get("items", []), "mailsAt": (extras.get("mails") or {}).get("_at"),
+    # Instagram DMs + Facebook Page messages, and the Facebook Page (from the PC backend, Meta's own API)
+    "dms": (extras.get("dms") or {}).get("items"), "dmsAt": (extras.get("dms") or {}).get("_at"),
+    "facebook": extras.get("facebook"),
     "ytLibrary": [{"id": v.get("videoId"), "title": v.get("title"), "status": v.get("privacyStatus"), "type": v.get("videoType"),
                    "published": v.get("publishedAt"), "scheduled": v.get("scheduledPublishAt"), "duration": v.get("duration"),
                    "views": v.get("viewCount") or 0, "likes": v.get("likeCount") or 0, "comments": v.get("commentCount") or 0,
