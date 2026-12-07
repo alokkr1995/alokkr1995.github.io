@@ -763,7 +763,7 @@ body.flipping [data-wg]>*{animation:none!important}
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
 
 <script>
-const APP_VERSION='5.8.0';
+const APP_VERSION='5.8.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const I={
  dash:'<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
@@ -1286,7 +1286,8 @@ function attribute(cd){
     keys.push({pc,p,key:(p==='instagram'?'ig:':'yt:')+x.id,post:new Date(x.date||pc.date).getTime()});}));
   return cd.c.map(cn=>{const out=new Map();
     cd.ps.forEach(p=>{const N=cn.pn[p]||0;if(N<=0)return;const g=keys.filter(k=>k.p===p).map(k=>{const a=viewsAt(k.key,cn.t0,k.post),b=viewsAt(k.key,cn.t1,k.post);return {k,g:a!=null&&b!=null?Math.max(0,b-a):0};});
-      const G=sum(g,x=>x.g);if(G<=0)return;g.forEach(x=>{if(x.g<=0)return;const v=N*x.g/G;const e=out.get(x.k.pc.id)||{pc:x.k.pc,est:0,views:0,by:{}};e.est+=v;e.views+=x.g;e.by[p]=(e.by[p]||0)+v;out.set(x.k.pc.id,e);});});
+      const rate=k=>{const v=k.pc.platforms&&k.pc.platforms[k.p];return v&&v.follows!=null&&v.views>0?Math.max(v.follows/v.views,1e-4):null;};const rs=g.map(x=>rate(x.k)).filter(r=>r!=null),avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:1;g.forEach(x=>{x.w=x.g*(rate(x.k)??avg);});
+      const G=sum(g,x=>x.w);if(G<=0)return;g.forEach(x=>{if(x.g<=0)return;const v=N*x.w/G;const e=out.get(x.k.pc.id)||{pc:x.k.pc,est:0,views:0,by:{}};e.est+=v;e.views+=x.g;e.by[p]=(e.by[p]||0)+v;out.set(x.k.pc.id,e);});});
     return [...out.values()].sort((a,b)=>b.est-a.est);});}
 const CUP='#26C281',CDN='#FF4D5E';
 function candleSvg(cd,W,H,o={}){const c=cd.c,n=c.length;const P={l:6,r:o.mini?6:52,t:o.mini?10:30,b:o.mini?6:62};
@@ -1318,7 +1319,7 @@ function candleCard(){const cd=candleData('day');cd.c=cd.c.slice(-21);const last
 function candleInfo(cd,at){const c=cd.c,i=st.csel,vid=st.cvid;
   if(vid!=null){const pc=pieceById(vid);if(!pc)return '';const per=at.map((l,j)=>({j,e:l.find(q=>q.pc.id===vid)})).filter(x=>x.e&&x.e.est>=.5);const tot=sum(per,x=>x.e.est);
     return `<div class="card pad cinfo"><div class="ch2">${pc.thumb?`<img src="${esc(pc.thumb)}" alt="">`:''}<div><b>${esc(pc.title)}</b><small>${Object.keys(pc.platforms||{}).map(p=>PNAME[p]).join(' + ')} · went live ${dshort(pc.date)} ${tshort(pc.date)} · ${full(pc.views)} views</small></div></div>
-      <div class="mini sm6"><div><span>Followers it brought (est.)</span><b class="up">+${full(Math.round(tot))}</b></div><div><span>Candles it fed</span><b>${per.length}</b></div><div><span>Views</span><b>${full(pc.views)}</b></div></div>
+      <div class="mini sm6"><div><span>Followers it brought (est.)</span><b class="up">+${full(Math.round(tot))}</b></div><div><span>Candles it fed</span><b>${per.length}</b></div><div><span>${pc.follows!=null?'Follows from this post (all time)':'Views'}</span><b>${pc.follows!=null?full(pc.follows):full(pc.views)}</b></div></div>
       ${per.length?`<div class="crow">${per.map(x=>`<button class="cchip" data-cj="${x.j}">${esc(bLabel(c[x.j].s,cd.z))}<b>+${full(Math.round(x.e.est))}</b></button>`).join('')}</div>`:'<div class="note">No follower gain matched to this post yet in this view.</div>'}
       <div class="btns" style="margin-top:10px"><button class="btn sm ghost" data-p="${esc(pc.id)}">Open post</button><button class="btn sm ghost" data-cclear>Clear</button></div></div>`;}
   if(i==null||!c[i]){const x=c[c.length-1];return `<div class="note">Tap a candle to see which posts brought those followers. Tap a dot (a post going live) to draw lines to every candle it fed, with how many followers it brought there.${x?` · Latest: <b class="${x.n>0?'up':x.n<0?'dn':''}">${x.n>0?'+':''}${full(x.n)}</b> (${esc(bLabel(x.s,cd.z))})`:''}</div>`;}
@@ -1331,7 +1332,7 @@ function candleInfo(cd,at){const c=cd.c,i=st.csel,vid=st.cvid;
     <div class="eyebrow" style="margin:12px 0 6px">Posts that brought these followers (estimate)</div>
     ${list.length?`<div class="clist2">${list.slice(0,12).map(e=>`<button class="crowv" data-cv="${esc(e.pc.id)}">${e.pc.thumb?`<img src="${esc(e.pc.thumb)}" alt="">`:'<i></i>'}<span><b>${esc(e.pc.title)}</b><small>${dshort(e.pc.date)} · +${full(Math.round(e.views))} views in this period</small></span><em>+${full(Math.round(e.est))}</em></button>`).join('')}</div>`
       :`<div class="note">${x.n<=0?'No net gain in this period, so no post is credited.':'No post views were recorded in this period.'}</div>`}
-    <div class="note s">Estimate: the period's net gain on each platform is split between that platform's posts by the views each one got in the period. Instagram and YouTube don't say which post made someone follow. Wicks show the highest and lowest count Viralens read in the period (${x.reads} reading${x.reads>1?'s':''}).</div></div>`;}
+    <div class="note s">Estimate: the period's net gain on each platform is split between that platform's posts by the views each one got in the period, weighted by how many follows each post brings per view (Instagram reports each reel's follows). Wicks show the highest and lowest count Viralens read in the period (${x.reads} reading${x.reads>1?'s':''}).</div></div>`;}
 
 function drawCandles(){const el=$('#cBig');if(!el)return;const cd=candleData(st.cz||'day');const at=attribute(cd);
   const box=el.parentElement,vw=box.clientWidth,n=cd.c.length,slot=(st.cz==='hour'?30:34);const W=Math.max(vw,n*slot+58),top=box.getBoundingClientRect().top+scrollY,H=Math.max(300,Math.min(560,innerHeight-top-($('#bottomNav').offsetHeight||70)-90));

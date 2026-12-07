@@ -72,6 +72,14 @@ def dec(blob):
     pt = AESGCM(KEY).decrypt(base64.b64decode(blob["iv"]), base64.b64decode(blob["ct"]), None)
     return json.loads(zlib.decompress(pt))
 
+# the previous build: used to carry forward numbers this run could not read (watch %, skip rate, daily trend)
+PREV = {}
+try:
+    if os.path.exists(os.path.join(APP, "data.enc.json")):
+        PREV = dec(rj(os.path.join(APP, "data.enc.json")))
+except Exception as e:
+    print("WARN: previous data not readable:", e)
+
 def ist(ts):
     ts = ts.replace("+0000", "+00:00").replace("Z", "+00:00")
     ts = re.sub(r"\.\d+(?=[+-]\d\d:\d\d$)", "", ts)
@@ -169,6 +177,7 @@ for p in igp.get("posts", []):
         "views": m.get("views", 0) or 0, "reach": m.get("reach", 0) or 0, "likes": m.get("likes", 0) or 0,
         "comments": m.get("comments", 0) or 0, "shares": m.get("shares", 0) or 0, "saves": m.get("saved", 0) or 0,
         "url": p.get("permalink"), "thumb": p.get("thumbnail_url") or p.get("media_url"),
+        "follows": m.get("follows"), "viewers": m.get("viewers"),
     }
 igr = rj(os.path.join(RAW, "ig_reels.json"), {}) or {}
 for r in igr.get("reels", []):
@@ -189,6 +198,17 @@ for r in igr.get("reels", []):
     b["avgWatchS"] = round(r["avgWatchTimeMs"] / 1000, 1) if r.get("avgWatchTimeMs") else None
     if r.get("thumbnailUrl"):
         b["thumb"] = r["thumbnailUrl"]
+
+if not igr.get("reels") and PREV:
+    # direct mode (no vidIQ): Instagram's own pages don't show watch % / skip rate — keep the last known values
+    old = {v.get("id"): (pc, v) for pc in PREV.get("pieces", []) for pl, v in (pc.get("platforms") or {}).items() if pl == "instagram"}
+    for k, b in posts.items():
+        if b["platform"] != "instagram" or b["id"] not in old:
+            continue
+        opc, ov = old[b["id"]]
+        for f in ("watchedPct", "skipRate", "duration", "avgWatchS"):
+            if b.get(f) is None:
+                b[f] = ov.get(f) if ov.get(f) is not None else opc.get(f)
 
 yt = rj(os.path.join(RAW, "yt.json"), {}) or {}
 for vid, ts, views, likes, comments, title in yt.get("videos", []):
@@ -231,7 +251,7 @@ for k, p in sorted(posts.items(), key=lambda kv: kv[1]["date"]):
     pid = rid or k.replace(":", "-")
     pc = pieces.setdefault(pid, {"id": pid, "reelId": rid, "platforms": {}, "date": p["date"]})
     pc["platforms"][p["platform"]] = {f: p.get(f) for f in ("id", "url", "views", "likes", "comments", "shares", "saves",
-                                                                 "reach", "watchedPct", "skipRate", "duration", "avgWatchS", "date")}
+                                                                 "reach", "watchedPct", "skipRate", "duration", "avgWatchS", "date", "follows")}
     if p["platform"] == "instagram" or "title" not in pc:
         pc["title"] = p["title"]; pc["caption"] = p["caption"]
     if p.get("thumb") and (p["platform"] == "instagram" or not pc.get("thumb")):
@@ -270,6 +290,8 @@ for pid, pc in pieces.items():
         pc["platforms"]["facebook"] = {"url": catalog["links"][rid]["facebook"], "views": None}
     for f in ("views", "likes", "comments", "shares", "saves"):
         pc[f] = sum((v.get(f) or 0) for v in pc["platforms"].values())
+    fl = [v.get("follows") for v in pc["platforms"].values() if v.get("follows") is not None]
+    pc["follows"] = sum(fl) if fl else None
     ig = pc["platforms"].get("instagram", {})
     pc["watchedPct"], pc["skipRate"], pc["duration"] = ig.get("watchedPct"), ig.get("skipRate"), ig.get("duration")
     pc["hour"] = datetime.fromisoformat(pc["date"]).hour
@@ -450,6 +472,23 @@ def foll_at(platform, before):
 f_ig0, f_yt0 = foll_at("instagram", midnight.isoformat()), foll_at("youtube", midnight.isoformat())
 prev = [s for s in hist["snapshots"] if s["t"] < midnight.isoformat()]
 
+def ig_trend():
+    if ig_acc.get("trend"):
+        return [{"date": d, "reach": r, "followers": f} for d, r, f in ig_acc["trend"]]
+    # direct mode: keep the days we already had and add each new day's net follower change from our own readings
+    old = list(PREV.get("igTrend") or [])
+    have = {r["date"] for r in old}
+    closes = {}
+    for s in hist["snapshots"]:
+        v = (s.get("f") or {}).get("instagram")
+        if v is not None:
+            closes[s["t"][:10]] = v
+    days = sorted(closes)
+    for a, b in zip(days, days[1:]):
+        if b not in have and b < NOW.date().isoformat():
+            old.append({"date": b, "reach": 0, "followers": max(0, closes[b] - closes[a])})
+    return sorted(old, key=lambda r: r["date"])[-60:]
+
 # ---------------- extras: YouTube analytics, comments, brand mail, ads (cached between runs) ----------------
 ext_path = os.path.join(TOOLS, "extras.enc.json")
 extras = {}
@@ -548,7 +587,7 @@ data = {
         "baseline": prev[-1]["t"] if prev else None,
     },
     "daily": daily,
-    "igTrend": [{"date": d, "reach": r, "followers": f} for d, r, f in ig_acc.get("trend", [])],
+    "igTrend": ig_trend(),
     "benchmarks": {k: (r1(v) if isinstance(v, float) else v) for k, v in base.items()},
     "series": series, "hours": hours,
     "pieces": sorted(P, key=lambda p: p["date"], reverse=True),
