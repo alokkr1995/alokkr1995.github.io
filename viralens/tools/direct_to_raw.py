@@ -53,7 +53,13 @@ for g in grid:
     i = mid(g["sc"]); m = ins.get(g["sc"])
     ts = datetime.fromtimestamp(((i >> 23) + 1314220021721) / 1000, IST)
     if not m:
-        continue  # not read this run: build_data keeps nothing for it, so read every post each run
+        # not read this run: keep the numbers from the last build
+        opc = old_ig.get(g["sc"])
+        ov = ((opc or {}).get("platforms") or {}).get("instagram")
+        if not ov:
+            continue
+        m = {"views": ov.get("views"), "viewers": ov.get("reach"), "likes": ov.get("likes"), "comments": ov.get("comments"),
+             "shares": ov.get("shares"), "saves": ov.get("saves"), "follows": ov.get("follows")}
     vals = {"views": m.get("views"), "reach": m.get("viewers"), "likes": m.get("likes"), "comments": m.get("comments"),
             "shares": m.get("shares"), "saved": m.get("saves"), "follows": m.get("follows"), "viewers": m.get("viewers")}
     posts.append({"id": str(i), "media_product_type": "REELS" if g.get("reel") else "FEED",
@@ -64,10 +70,22 @@ for g in grid:
         for k, f in (("likes", "likes"), ("comments", "comments"), ("shares", "shares"), ("saves", "saves")):
             tot[k] += m.get(f) or 0
 wj("ig_posts.json", {"posts": posts})
+def gained30(now_f):
+    """net Instagram followers gained in the last 30 days, from our own follower readings"""
+    try:
+        snaps = json.load(open(os.path.join(APP, "tools", "history.json")))["snapshots"]
+    except Exception:
+        return 0
+    cut = (datetime.now(IST) - timedelta(days=30)).isoformat()
+    vals = [(s["t"], (s.get("f") or {}).get("instagram")) for s in snaps if (s.get("f") or {}).get("instagram") is not None]
+    before = [v for t, v in vals if t <= cut]
+    base = before[-1] if before else (vals[0][1] if vals else now_f)
+    return max(0, now_f - base)
+
 if acc.get("followers"):
     wj("ig_account.json", {"latest": {"followers": acc["followers"], "following": 0, "postCount": len(grid)},
                            "totals": {"views": acc.get("views30") or 0, "reach": acc.get("viewers30") or 0, **tot,
-                                      "followersGained": 0, "followersLost": 0,
+                                      "followersGained": gained30(acc["followers"]), "followersLost": 0,
                                       "profileVisits": acc.get("profileVisits30"), "linkTaps": acc.get("linkTaps30"),
                                       "interactions": acc.get("interactions30"), "engaged": acc.get("engaged30")},
                            "trend": []})

@@ -32,10 +32,11 @@ const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';const
 2. computer `{"action":"wait","duration":2}`
 3. javascript_tool:
 ```js
-for(let n=0;n<20&&!/Accounts engaged|Follows/.test(document.body.innerText);n++)await new Promise(r=>setTimeout(r,500));const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';const toSc=id=>{let n=BigInt(id),s='';while(n>0n){s=A[Number(n%64n)]+s;n/=64n;}return s;};const t=document.body.innerText.split('\n').map(x=>x.trim());const num=v=>v==null?null:+(String(v).replace(/[^\d]/g,''))||0;const after=k=>{const i=t.indexOf(k);return i>=0?num(t[i+1]):null};const dbl=k=>{for(let i=0;i<t.length-2;i++)if(t[i]===k&&t[i+1]===k)return num(t[i+2]);return null};JSON.stringify({sc:toSc(location.pathname.split('/')[3]),views:dbl('Views'),viewers:after('Viewers'),likes:after('Likes'),comments:after('Comments'),saves:after('Saves'),shares:after('Shares'),engaged:after('Accounts engaged'),follows:after('Follows')})
+for(let n=0;n<20&&!/Follows/.test(document.body.innerText);n++)await new Promise(r=>setTimeout(r,500));const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';const toSc=id=>{let n=BigInt(id),s='';while(n>0n){s=A[Number(n%64n)]+s;n/=64n;}return s;};const t=document.body.innerText.split('\n').map(x=>x.trim());const num=v=>v==null?null:+(String(v).replace(/[^\d]/g,''))||0;const after=k=>{const i=t.indexOf(k);return i>=0?num(t[i+1]):null};const dbl=k=>{for(let i=0;i<t.length-2;i++)if(t[i]===k&&t[i+1]===k)return num(t[i+2]);return null};JSON.stringify({sc:toSc(location.pathname.split('/')[3]),views:dbl('Views')??after('Views'),viewers:after('Viewers')??after('Reach'),likes:after('Likes'),comments:after('Comments'),saves:after('Saves'),shares:after('Shares'),engaged:after('Accounts engaged'),follows:after('Follows')})
 ```
 Collect every result into one JSON array (one object per post, keyed by `sc`). If a post returns views null, retry it once.
 (Media ids are long numbers that get masked in tool output, so always work with shortcodes.)
+To save time, read every post from the last 14 days each run, and all posts only in the 23:23 run — posts not read keep their last numbers.
 
 ## 3. Instagram account (last 30 days) → `ig_account.json`
 navigate `https://www.instagram.com/accounts/insights/?timeframe=30` then:
